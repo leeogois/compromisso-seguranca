@@ -13,13 +13,57 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
-  header{background:linear-gradient(135deg,var(--brand),#8e0b20);color:#fff;padding:18px 16px 56px}
-  header h1{font-size:18px;font-weight:700}
-  header p{font-size:12px;opacity:.85;margin-top:2px}
-  .wrap{max-width:720px;margin:-44px auto 0;padding:0 12px}
+  .top{max-width:720px;margin:0 auto;padding:18px 16px 6px;display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#8e0b20);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 10px rgba(200,16,46,.28);flex-shrink:0}
+  .top h1{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+  .top h1 span{color:var(--brand)}
+  .upd{font-size:12px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px}
+  .upd i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  .top select{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+  .wrap{max-width:720px;margin:6px auto 0;padding:0 12px}
+  .tabs{position:sticky;top:6px;z-index:5}
+  .kpi.click{cursor:pointer;position:relative;transition:transform .1s}
+  .kpi.click:active{transform:scale(.97)}
+  .kpi.click:after{content:'›';position:absolute;right:11px;top:7px;color:var(--muted);font-size:20px;font-weight:400}
+  .kpi.wide{grid-column:1/-1}
+  .sec{background:var(--card);border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .sec-h{display:flex;align-items:center;gap:10px}
+  .sec-h .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--bg);flex-shrink:0}
+  .sec-h h3{font-size:15px}
+  .sec-h p{font-size:11px;color:var(--muted)}
+  .sec-h .big{margin-left:auto;font-size:24px;font-weight:800}
+  .st{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .sec-h + .st{margin-top:10px}
+  .st .lb{flex:1;min-width:0}
+  .st .lb b{font-size:13px;font-weight:600;display:block}
+  .st .lb small{font-size:11px;color:var(--muted)}
+  .st .bar{margin-top:6px;height:5px}
+  .st .v{font-size:16px;font-weight:800;text-align:right;min-width:48px}
+  .st .go{color:var(--muted);font-size:18px}
+  .dist{display:flex;height:8px;border-radius:5px;overflow:hidden;margin-top:12px;gap:2px}
+  .dist i{display:block;height:100%}
+  .dleg{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+  .hint{font-size:11px;color:var(--muted);margin:6px 4px 0}
+  .ov{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+  .ov.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:82vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:8px 16px 28px;z-index:21;transform:translateY(105%);transition:transform .25s ease,visibility .25s;visibility:hidden}
+  .sheet.show{transform:none;visibility:visible}
+  .grab{width:42px;height:4px;background:var(--line);border-radius:4px;margin:4px auto 12px}
+  .sheet h3{font-size:17px}
+  .sheet .sub{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .grp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 2px;display:flex;align-items:center;gap:6px}
+  .grp .n{color:#fff;border-radius:6px;padding:1px 7px;font-size:11px}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .li .avatar{width:34px;height:34px;font-size:12px}
+  .li div{flex:1;min-width:0}
+  .li b{font-size:14px;display:block}
+  .li small{font-size:12px;color:var(--muted)}
+  .li .go{color:var(--muted);font-size:18px;flex:0}
+  .x{position:absolute;right:12px;top:10px;border:0;background:var(--bg);width:30px;height:30px;border-radius:50%;font-size:16px;color:var(--muted);cursor:pointer}
   .tabs{display:flex;background:var(--card);border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .tabs button{flex:1;border:0;background:none;padding:10px;font-size:14px;font-weight:600;color:var(--muted);border-radius:9px;cursor:pointer}
   .tabs button.active{background:var(--brand);color:#fff}
+  .filters.empty{display:none}
   .filters{background:var(--card);border-radius:12px;padding:12px;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
   .filters label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
   .filters select{width:100%;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
@@ -73,41 +117,57 @@
   .src{font-size:11px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
   .src a{color:var(--info)}
   .hidden{display:none}
-  .wa{display:flex;gap:8px;margin:16px 0 4px}
-  .wa button{flex:1;border:0;border-radius:10px;padding:12px 8px;font-size:14px;font-weight:700;background:#25d366;color:#fff;cursor:pointer}
-  .wa button.sec{flex:.6;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:9}
+  /* ===== Ranking ===== */
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}
+  .chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:4px}
+  .pod{background:var(--card);border-radius:12px;padding:12px 6px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+  .pod.p1{padding-top:18px;border:2px solid var(--brand2)}
+  .pod .md{font-size:24px;line-height:1}
+  .pod .avatar{margin:6px auto 4px;width:40px;height:40px;font-size:14px}
+  .pod.p1 .avatar{width:50px;height:50px;font-size:16px}
+  .pod .nm{font-size:12px;font-weight:700;line-height:1.25;min-height:30px}
+  .pod .pct{font-size:20px;font-weight:800;margin-top:2px}
+  .pod.p1 .pct{font-size:24px}
+  .rk{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .rk:last-child{border-bottom:0}
+  .rk .pos{width:24px;text-align:center;font-weight:800;color:var(--muted);font-size:14px;flex-shrink:0}
+  .rk .who{flex:1;min-width:0}
+  .rk .who b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk .who small{font-size:11px;color:var(--muted)}
+  .rk .bar{margin-top:6px;height:5px}
+  .rk .val{font-size:18px;font-weight:800;min-width:52px;text-align:right}
+  .parts{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .parts span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
   .stamp{background:var(--info-bg);color:var(--info);font-size:11px;text-align:center;padding:6px;border-radius:8px;margin-top:10px;line-height:1.5}
 </style>
 </head>
 <body>
-<header>
-  <h1>Painel de Compromissos de Segurança</h1>
-  <p id="hoje"></p>
-</header>
+<div class="top">
+  <div class="logo">🛡️</div>
+  <div><h1>Compromisso <span>Segurança</span></h1>
+    <div class="upd"><i></i>Atualizado em <b id="upd"></b></div></div>
+  <select id="fMes" onchange="render()"><option value="2026-12">Dez/2026</option></select>
+</div>
 
 <div class="wrap">
   <div class="tabs">
-    <button id="tInd" class="active" onclick="tab('ind')">Individual</button>
+    <button id="tRank" class="active" onclick="tab('rank')">🏆 Ranking</button>
+    <button id="tInd" onclick="tab('ind')">Individual</button>
     <button id="tGer" onclick="tab('ger')">Gerencial</button>
   </div>
 
-  <div class="filters">
-    <div><label>Unidade</label>
-      <select id="fUnidade" onchange="render()"><option>Cervejaria Rio de Janeiro</option></select></div>
-    <div><label>Área</label>
-      <select id="fArea" onchange="render()"><option>Packaging</option></select></div>
-    <div><label>Mês</label>
-      <select id="fMes" onchange="render()"><option value="2026-12">Dezembro/2026</option></select></div>
-    <div><label>Pilar</label>
-      <select id="fPilar" onchange="render()"><option>Safety Commitment</option></select></div>
-    <div class="full" id="boxNome"><label>Nome</label>
+  <div class="filters hidden" id="boxNome">
+    <div class="full"><label>Nome</label>
       <select id="fNome" onchange="render()"></select></div>
   </div>
-  <div class="stamp">📊 Dados reais do Power BI<br>DTO: base de 14/12/2026 12:00 · Monitoramento e Guardian: base de 15/12/2026</div>
 
-  <div id="vInd"></div>
+  <div id="vRank"></div>
+  <div id="vInd" class="hidden"></div>
   <div id="vGer" class="hidden"></div>
+  <div class="ov" id="ov" onclick="fecharLista()"></div>
+  <div class="sheet" id="sheet"><button class="x" onclick="fecharLista()">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
 
   <p class="src">Fontes:<br>
   <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/0296563845d052b77a0d?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">1 · G&amp;G DTO / OWD SAZ</a> (Plant Level · Rio de Janeiro · Packaging · 202612 · Safety Commitment)<br>
@@ -118,7 +178,8 @@
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
 const HOJE = new Date(2026,11,15);
-const PRAZOS = {dto1:7, dto2:15};
+const PRAZOS = {dto1:10, dto2:20};
+const ATUALIZADO = '15/12/2026';
 const LIMITE_DIAS_ACAO = 80;
 const META_GUARDIAN = {atos:2, recon:2};
 
@@ -761,30 +822,6 @@ const DADOS = [
   "acoes90Ind": 0
  },
  {
-  "nome": "Renan de Oliveira dos Santos",
-  "cargo": "Supervisor",
-  "unidade": "Cervejaria Rio de Janeiro",
-  "area": "Packaging",
-  "mes": "2026-12",
-  "owd": null,
-  "dtos": [],
-  "mon": {
-   "feitos": [
-    "2026-12-02",
-    "2026-12-09"
-   ],
-   "comAcoes": 2,
-   "totalAcoes": null,
-   "rotina": "Monitoramento Segurança Liderança"
-  },
-  "guardian": {
-   "atos": 2,
-   "recon": 4
-  },
-  "acoes80": [],
-  "acoes90Ind": 0
- },
- {
   "nome": "Renato Paulinha Machado Assis",
   "cargo": "Coordinator",
   "unidade": "Cervejaria Rio de Janeiro",
@@ -890,8 +927,7 @@ const D = s => new Date(s+"T00:00");
 function statusDTO(dto, diaPrazo, mes){
   const [a,m] = mes.split('-').map(Number);
   const prazo = new Date(a,m-1,diaPrazo);
-  if(dto) return D(dto.data)<=prazo ? {txt:"Realizado no prazo",cls:"ok",pts:1,cor:"var(--ok)"}
-                                    : {txt:"Realizado com atraso",cls:"warn",pts:.5,cor:"var(--warn)"};
+  if(dto) return {txt:"Realizado ✓",cls:"ok",pts:1,cor:"var(--ok)"};
   if(HOJE>prazo) return {txt:"Vencido",cls:"bad",pts:0,cor:"var(--bad)"};
   const dias = Math.round((prazo-HOJE)/864e5);
   return dias===0 ? {txt:"Vence hoje",cls:"bad",pts:0,cor:"var(--bad)"}
@@ -912,7 +948,8 @@ const ini = n => n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(p=>p[0]
 const $ = id => document.getElementById(id);
 const dtosOrd = p => [...p.dtos].sort((a,b)=>a.data.localeCompare(b.data));
 const corPct = v => v>=100?'var(--ok)':v>=50?'var(--warn)':'var(--bad)';
-const filtrados = () => DADOS.filter(p=>p.unidade===$('fUnidade').value && p.area===$('fArea').value && p.mes===$('fMes').value);
+const UNIDADE = "Cervejaria Rio de Janeiro", AREA_NOME = "Packaging";
+const filtrados = () => DADOS.filter(p=>p.unidade===UNIDADE && p.area===AREA_NOME && p.mes===$('fMes').value);
 
 function calc(p){
   const [d1,d2]=dtosOrd(p);
@@ -922,15 +959,21 @@ function calc(p){
   const monOk=sem.filter(s=>s.st==='ok').length;
   const semAcao=Math.max(p.mon.feitos.length-p.mon.comAcoes,0);
   const monCump=Math.max(monOk-semAcao,0);                           // semana só conta se teve ação
-  const monPct = vencidas.length? Math.round(monCump/vencidas.length*100):100;
+  // Monitoramento = compromisso SEMANAL: só a semana corrente conta (feito = 100%, não feito = 0%)
+  const semCorr = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  const monPct = semCorr ? (semCorr.st==='ok'?100:0) : 100;
   const dtoNE = p.owd===null;
-  const dtoPct = dtoNE? null : Math.round((s1.pts+s2.pts)/2*100);
+  // DTO: só conta o que já venceu ou já foi feito (DTO ainda no prazo não penaliza)
+  // DTO = compromisso MENSAL: 2 DTOs no mês (cada um vale 50%)
+  const dtoPct = dtoNE? null : Math.round(Math.min(p.dtos.length,2)/2*100);
+  const semAtual = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  const dtoFeitos = p.dtos.length;
   const g=p.guardian;
   const gPct = g? Math.round((Math.min(g.atos,META_GUARDIAN.atos)+Math.min(g.recon,META_GUARDIAN.recon))/(META_GUARDIAN.atos+META_GUARDIAN.recon)*100) : null;
   const gOk = g? (g.atos>=META_GUARDIAN.atos && g.recon>=META_GUARDIAN.recon) : null;
   const partes=[monPct].concat(dtoPct===null?[]:[dtoPct]).concat(gPct===null?[]:[gPct]);
   if(dtoNE){ s1.cls=s2.cls='off'; s1.cor=s2.cor='var(--off)'; s1.txt=s2.txt='n/e'; }
-  return {d1,d2,s1,s2,sem,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
+  return {d1,d2,s1,s2,sem,semAtual,dtoFeitos,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
 }
 
 // ====== INDIVIDUAL ======
@@ -975,7 +1018,7 @@ function renderInd(){
     <div class="card">
       <div class="commit">
         <div><h3>1 por semana · com ação</h3><p>${p.mon.rotina}</p></div>
-        <span class="badge ${c.monPct>=100?'ok':c.monPct>=50?'warn':'bad'}">${c.monCump}/${c.monDevidos} semanas</span>
+        <span class="badge ${c.monPct>=100?'ok':'bad'}">${c.monPct>=100?'Semana atual ✓':'Semana atual pendente'}</span>
       </div>
       <div class="weeks">
         ${c.sem.map(s=>`<div class="wk ${s.st}"><b>S${s.n}</b><span class="ic">${s.ic}</span>${s.txt}</div>`).join('')}
@@ -1012,151 +1055,190 @@ function renderInd(){
         <div class="bar" style="margin:6px 8px 0"><i style="width:${Math.min(v/m,1)*100||4}%;background:${v>=m?'var(--ok)':'var(--bad)'}"></i></div></div>`).join('')}
       </div>
       ${!c.gOk?`<p style="font-size:12px;color:var(--muted);margin-top:8px">Faltam: ${[Math.max(META_GUARDIAN.atos-p.guardian.atos,0)?Math.max(META_GUARDIAN.atos-p.guardian.atos,0)+' ato(s) inseguro(s)':null, Math.max(META_GUARDIAN.recon-p.guardian.recon,0)?Math.max(META_GUARDIAN.recon-p.guardian.recon,0)+' reconhecimento(s)':null].filter(Boolean).join(' e ')}</p>`:''}`}
-    </div>
-    <div class="wa">
-      <button onclick="enviarWA(textoPessoa('${p.nome}'))">📲 Enviar no WhatsApp</button>
-      <button class="sec" onclick="copiar(textoPessoa('${p.nome}'))">📋 Copiar texto</button>
     </div>`;
+}
+
+// ====== RANKING ======
+let CRIT = 'geral';
+const CRITERIOS = {
+  geral:{lb:'Geral', sub:'média de DTO (2 no mês) + monitoramento (semana atual) + Guardian (meta do mês)'},
+  dtoPct:{lb:'DTO', sub:'2 DTOs no mês · cada um vale 50%'},
+  monPct:{lb:'Monitoramento', sub:'monitoramento da semana atual · feito = 100%'},
+  gPct:{lb:'Guardian', sub:'2 atos + 2 reconhecimentos no mês · cada relato vale 25%'}
+};
+function setCrit(k){ CRIT=k; renderRank(); }
+function renderRank(){
+  const st = filtrados().map(p=>({p,c:calc(p)}));
+  const val = x => x.c[CRIT];
+  const comValor = st.filter(x=>val(x)!==null).sort((a,b)=>val(b)-val(a) || a.p.nome.localeCompare(b.p.nome));
+  const semValor = st.filter(x=>val(x)===null).sort((a,b)=>a.p.nome.localeCompare(b.p.nome));
+  // posição com empate (1,1,3…)
+  comValor.forEach((x,i)=>{ x.pos = i && val(x)===val(comValor[i-1]) ? comValor[i-1].pos : i+1; });
+  const nome2 = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+  const media = comValor.length ? Math.round(comValor.reduce((a,x)=>a+val(x),0)/comValor.length) : 0;
+  const cheios = comValor.filter(x=>val(x)>=100).length;
+  const abaixo = comValor.filter(x=>val(x)<50).length;
+  const medalha = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||'');
+  const pill = (lb,v) => v===null ? `<span class="off">${lb} n/e</span>`
+    : `<span style="background:${v>=100?'var(--ok-bg)':v>=50?'var(--warn-bg)':'var(--bad-bg)'};color:${corPct(v)}">${lb} ${v}%</span>`;
+  const top3 = comValor.slice(0,3);
+  const ordemPod = [top3[1],top3[0],top3[2]].filter(Boolean);
+  const pod = x => `<div class="pod ${x===top3[0]?'p1':''}" onclick="abrir('${x.p.nome}')">
+      <div class="md">${medalha(x.pos)}</div>
+      <div class="avatar">${ini(x.p.nome)}</div>
+      <div class="nm">${nome2(x.p.nome)}</div>
+      <div class="pct" style="color:${corPct(val(x))}">${val(x)}%</div></div>`;
+
+  $('vRank').innerHTML = `
+    <div class="chips">${Object.entries(CRITERIOS).map(([k,v])=>`<button class="${k===CRIT?'active':''}" onclick="setCrit('${k}')">${v.lb}</button>`).join('')}</div>
+
+    <div class="section-title">Pódio · ${CRITERIOS[CRIT].lb}</div>
+    <div class="podium">${ordemPod.map(pod).join('')}</div>
+
+    <div class="kpis" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
+      <div class="kpi"><small>Média</small><b style="color:${corPct(media)}">${media}%</b></div>
+      <div class="kpi"><small>Em 100%</small><b style="color:var(--ok)">${cheios}</b><span>de ${comValor.length}</span></div>
+      <div class="kpi"><small>Abaixo de 50%</small><b style="color:${abaixo?'var(--bad)':'var(--ok)'}">${abaixo}</b><span>de ${comValor.length}</span></div>
+    </div>
+
+    <div class="section-title">Classificação <span class="n">${st.length}</span></div>
+    <div class="card" style="padding:4px 12px">
+      ${comValor.map(x=>`
+      <div class="rk" onclick="abrir('${x.p.nome}')">
+        <div class="pos">${medalha(x.pos)||x.pos+'º'}</div>
+        <div class="who">
+          <b>${nome2(x.p.nome)}</b><small>${x.p.cargo}</small>
+          <div class="bar"><i style="width:${Math.max(val(x),3)}%;background:${corPct(val(x))}"></i></div>
+          ${CRIT==='geral'?`<div class="parts">${pill('DTO',x.c.dtoPct)}${pill('Monit.',x.c.monPct)}${pill('Guardian',x.c.gPct)}</div>`:''}
+        </div>
+        <div class="val" style="color:${corPct(val(x))}">${val(x)}%</div>
+      </div>`).join('')}
+      ${semValor.map(x=>`
+      <div class="rk" onclick="abrir('${x.p.nome}')" style="opacity:.6">
+        <div class="pos">–</div>
+        <div class="who"><b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · não encontrado na base</small></div>
+        <div class="val" style="color:var(--muted);font-size:13px">n/e</div>
+      </div>`).join('')}
+    </div>
+    <p class="legend">Critério: ${CRITERIOS[CRIT].sub}. Cor: <span style="color:var(--ok)">■</span> 100% · <span style="color:var(--warn)">■</span> 50–99% · <span style="color:var(--bad)">■</span> abaixo de 50%. Toque no nome para ver o individual.</p>`;
 }
 
 // ====== GERENCIAL ======
+const dot = (cor,t) => `<span class="dot" style="background:${cor}" title="${t||''}"></span>`;
+const semCor = s => ({ok:'var(--ok)',bad:'var(--bad)',info:'var(--info)',off:'var(--off)'}[s.st]);
+const nomeCurto = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+const time = () => filtrados().map(p=>({p,c:calc(p)}));
+const semanaAtual = () => SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+const dd = n => String(n).padStart(2,'0');
+
+// Listas para o "toque para ver quem está devendo"
+function lista(tipo){
+  const st=time(), sa=semanaAtual(), mm=$('fMes').value.split('-')[1];
+  const G=(t,cor,arr,det)=>({t,cor,itens:arr.map(x=>({x,det:det(x)}))});
+  const dtoG=(k,n)=>{
+    const s=x=>x.c[k], d=x=>x.c[k==='s1'?'d1':'d2'];
+    return [
+      G('Devendo · vencido','var(--bad)',st.filter(x=>!x.c.dtoNE&&s(x).cls==='bad'),x=>s(x).txt),
+      G('Ainda não feito · no prazo','var(--info)',st.filter(x=>!x.c.dtoNE&&s(x).cls==='info'),x=>s(x).txt),
+      G('Feito com atraso','var(--warn)',st.filter(x=>s(x).cls==='warn'),x=>'Feito em '+fmt(d(x).data)),
+      G('Feito no prazo','var(--ok)',st.filter(x=>s(x).cls==='ok'),x=>'Feito em '+fmt(d(x).data)+' · '+d(x).doc),
+      G('Não encontrado na base','var(--muted)',st.filter(x=>x.c.dtoNE),x=>'n/e')];
+  };
+  const L={
+    batido:{t:'Compromisso batido · 2 DTOs',sub:'Quem já fez os 2 DTOs no mês',g:[
+      G('Faltam DTOs','var(--bad)',st.filter(x=>x.c.dtoFeitos<2),x=>`${x.c.dtoFeitos}/2 feitos · falta ${2-x.c.dtoFeitos}`),
+      G('Batido ✓','var(--ok)',st.filter(x=>x.c.dtoFeitos>=2),x=>x.p.dtos.map(d=>fmt(d.data)).join(' e '))]},
+    dto1:{t:`DTO 1 · até ${dd(PRAZOS.dto1)}/${mm}`,sub:'Primeiro DTO do mês',g:dtoG('s1')},
+    dto2:{t:`DTO 2 · até ${dd(PRAZOS.dto2)}/${mm}`,sub:'Segundo DTO do mês',g:dtoG('s2')},
+    mon:{t:`Monitoramento · semana ${sa?sa.n:''}`,sub:sa?`Semana corrente: ${fmt(sa.ini)} a ${fmt(sa.fim)} · semanas passadas não contam`:'',g:[
+      G('Ainda não fez nesta semana','var(--bad)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st!=='ok'),x=>'Prazo até '+fmt(sa.fim)),
+      G('Feito ✓','var(--ok)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st==='ok'),x=>'Feito em '+x.c.semAtual.txt)]},
+    acoes:{t:`Ações abertas > ${LIMITE_DIAS_ACAO} dias`,sub:'Responsável ou quem abriu',g:[
+      G('Ações','var(--bad)',st.flatMap(x=>x.p.acoes80.map(a=>({...x,a}))),x=>`#${x.a.id} · ${x.a.dias} dias · ${x.a.status}<br>${x.a.desc}`),
+      G('Só no indicador > 90 dias (Power BI)','var(--warn)',st.filter(x=>x.p.acoes90Ind),x=>x.p.acoes90Ind+' ação(ões) – conferir no Power BI')]},
+    guardian:{t:'Guardian',sub:`Meta: ${META_GUARDIAN.atos} atos inseguros + ${META_GUARDIAN.recon} reconhecimentos`,g:[
+      G('Devendo','var(--bad)',st.filter(x=>x.p.guardian&&!x.c.gOk),x=>`Atos ${x.p.guardian.atos}/${META_GUARDIAN.atos} · Reconhec. ${x.p.guardian.recon}/${META_GUARDIAN.recon}`),
+      G('Cumprido ✓','var(--ok)',st.filter(x=>x.c.gOk),x=>`Atos ${x.p.guardian.atos} · Reconhec. ${x.p.guardian.recon}`),
+      G('Não encontrado no Guardian','var(--muted)',st.filter(x=>!x.p.guardian),x=>'n/e')]}
+  }[tipo];
+  $('sheetBody').innerHTML=`<h3>${L.t}</h3><p class="sub">${L.sub}</p>`+
+    L.g.filter(g=>g.itens.length).map(g=>`<div class="grp" style="color:${g.cor}">${g.t} <span class="n" style="background:${g.cor}">${g.itens.length}</span></div>`+
+      g.itens.map(({x,det})=>`<div class="li" onclick="fecharLista();abrir('${x.p.nome}')"><span class="avatar">${ini(x.p.nome)}</span>
+        <div><b>${nomeCurto(x.p.nome)}</b><small>${det}</small></div><span class="go">›</span></div>`).join('')).join('');
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function fecharLista(){ $('ov').classList.remove('show'); $('sheet').classList.remove('show'); }
+
 function renderGer(){
-  const L = filtrados();
-  const st = L.map(p=>({p, c:calc(p)}));
-  const ok1 = st.filter(x=>x.c.s1.cls==='ok').length, ok2 = st.filter(x=>x.c.s2.cls==='ok').length;
-  const monOkTot = st.reduce((a,x)=>a+x.c.monCump,0), monDevTot = st.reduce((a,x)=>a+x.c.monDevidos,0);
-  const ac80 = st.flatMap(x=>x.p.acoes80.map(a=>({...a, pessoa:x.p.nome})));
-  const ac90i = st.reduce((a,x)=>a+(x.p.acoes90Ind||0),0);
-  const ader = Math.round(st.reduce((a,x)=>a+x.c.geral,0)/L.length);
-  const dot = (cor,t) => `<span class="dot" style="background:${cor}" title="${t||''}"></span>`;
+  const st = time(), N = st.length, sa = semanaAtual(), mm=$('fMes').value.split('-')[1];
+  const media = k => { const v=st.map(x=>x.c[k]).filter(v=>v!==null); return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0; };
+  const cnt = f => st.filter(f).length;
   const pc = (a,b)=> b? (a/b*100).toFixed(1).replace('.',',')+'%' : '—';
-  const pend = st.map(x=>{
-    const it=[];
-    if(x.c.dtoNE) it.push('DTO: nome não encontrado na base');
-    if(x.c.s1.cls==='bad') it.push('DTO 1 '+x.c.s1.txt.toLowerCase());
-    if(x.c.s2.cls==='bad') it.push('DTO 2 '+x.c.s2.txt.toLowerCase());
-    const falt = x.c.sem.filter(s=>s.st==='bad').map(s=>'S'+s.n);
-    if(falt.length) it.push('monitoramento não feito em '+falt.join(', '));
-    if(x.c.semAcao) it.push(x.c.semAcao+' monitoramento(s) sem ação');
-    if(x.p.acoes80.length) it.push(x.p.acoes80.length+' ação(ões) > '+LIMITE_DIAS_ACAO+' dias');
-    if(x.p.acoes90Ind) it.push(x.p.acoes90Ind+' ação(ões) > 90 dias (indicador)');
-    if(x.p.guardian===null) it.push('Guardian: nome não encontrado');
-    else if(!x.c.gOk) it.push('Guardian '+x.p.guardian.atos+'/'+META_GUARDIAN.atos+' atos · '+x.p.guardian.recon+'/'+META_GUARDIAN.recon+' reconhec.');
-    return it.length?{nome:x.p.nome,it}:null;
-  }).filter(Boolean);
-  const semCor = s => ({ok:'var(--ok)',bad:'var(--bad)',info:'var(--info)',off:'var(--off)'}[s.st]);
+  const ader = media('geral');
+  const d100 = cnt(x=>x.c.geral>=100), d50 = cnt(x=>x.c.geral>=50&&x.c.geral<100), d0 = N-d100-d50;
+  const batido = cnt(x=>x.c.dtoFeitos>=2);
+  const f1 = cnt(x=>x.c.s1.cls==='ok'), v1 = cnt(x=>x.c.s1.cls==='bad');
+  const f2 = cnt(x=>x.c.s2.cls==='ok'), v2 = cnt(x=>x.c.s2.cls==='bad');
+  const monSem = cnt(x=>x.c.semAtual&&x.c.semAtual.st==='ok');
+  const nAc = st.reduce((a,x)=>a+x.p.acoes80.length+(x.p.acoes90Ind||0),0);
+  const gOk = cnt(x=>x.c.gOk), gNE = cnt(x=>!x.p.guardian);
+  const atos = st.reduce((a,x)=>a+(x.p.guardian?.atos||0),0), rec = st.reduce((a,x)=>a+(x.p.guardian?.recon||0),0);
+
+  const head = (ic,t,sub,pct) => `<div class="sec-h"><span class="ic">${ic}</span><div><h3>${t}</h3><p>${sub}</p></div>
+      ${pct===undefined?'':`<span class="big" style="color:${corPct(pct)}">${pct}%</span>`}</div>`;
+  const row = (onclk,lb,sub,a,b,corFix) => { const p=b?Math.round(a/b*100):0, cor=corFix||corPct(p);
+    return `<div class="st" onclick="${onclk}"><div class="lb"><b>${lb}</b><small>${sub}</small>
+      <div class="bar"><i style="width:${Math.max(p,3)}%;background:${cor}"></i></div></div>
+      <span class="v" style="color:${cor}">${a}/${b}</span><span class="go">›</span></div>`; };
 
   $('vGer').innerHTML = `
-    <div class="section-title">Meu time (${L.length} pessoas)</div>
-    <div class="kpis">
-      <div class="kpi"><small>Aderência geral</small><b style="color:${corPct(ader)}">${ader}%</b><span>DTO + monitoramento + Guardian</span></div>
-      <div class="kpi"><small>DTO 1 / DTO 2 no prazo</small><b>${ok1} / ${ok2}</b><span>de ${L.length} pessoas</span></div>
-      <div class="kpi"><small>Monitoramentos</small><b>${monOkTot}/${monDevTot}</b><span>semanas cumpridas até hoje</span></div>
-      <div class="kpi"><small>Ações > ${LIMITE_DIAS_ACAO} dias</small><b style="color:${ac80.length?'var(--bad)':'var(--ok)'}">${ac80.length}</b><span>abertas no time${ac90i?' + '+ac90i+' (indicador >90d)':''}</span></div>
-      <div class="kpi"><small>Guardian cumprido</small><b>${st.filter(x=>x.c.gOk).length}/${L.length}</b><span>${META_GUARDIAN.atos} atos + ${META_GUARDIAN.recon} reconhec.</span></div>
-      <div class="kpi"><small>Relatos no mês</small><b>${st.reduce((a,x)=>a+(x.p.guardian?.atos||0),0)} / ${st.reduce((a,x)=>a+(x.p.guardian?.recon||0),0)}</b><span>atos / reconhecimentos</span></div>
+    <div class="sec">
+      ${head('🎯','Aderência geral',`${N} pessoas · DTO + monitoramento + Guardian`,ader)}
+      <div class="dist">
+        ${d100?`<i style="flex:${d100};background:var(--ok)"></i>`:''}${d50?`<i style="flex:${d50};background:var(--warn)"></i>`:''}${d0?`<i style="flex:${d0};background:var(--bad)"></i>`:''}
+      </div>
+      <div class="dleg"><span>🟢 100%: <b>${d100}</b></span><span>🟡 50–99%: <b>${d50}</b></span><span>🔴 &lt;50%: <b>${d0}</b></span></div>
+      <div class="st" onclick="tab('rank')" style="margin-top:10px"><div class="lb"><b>Ver ranking completo</b></div><span class="go">›</span></div>
     </div>
 
-    ${pend.length?`<div class="section-title">Atenção</div>
-    <div class="card alert"><b style="font-size:14px">${pend.length} pessoa(s) com pendência</b>
-      <ul>${pend.map(x=>`<li><b>${x.nome.split(' ')[0]}</b>: ${x.it.join(' · ')}</li>`).join('')}</ul></div>`:''}
-
-    <div class="section-title">Detalhe por pessoa</div>
-    <div class="card" style="padding:8px 8px">
-      <table>
-        <tr><th>Nome</th><th class="c">DTO<br>1·2</th><th class="c">Monit.<br>S1·S2·S3</th><th class="c">Ações<br>&gt;80d</th><th class="c">Guardian<br>AI·Rec</th></tr>
-        ${st.sort((a,b)=>b.c.geral-a.c.geral).map(x=>`
-        <tr onclick="abrir('${x.p.nome}')" style="cursor:pointer">
-          <td>${x.p.nome.split(' ').slice(0,2).join(' ')}<small>${x.p.cargo} · ${x.c.geral}%</small></td>
-          <td class="c">${x.c.dtoNE?'<small>n/e</small>':dot(x.c.s1.cor,x.c.s1.txt)+' '+dot(x.c.s2.cor,x.c.s2.txt)}</td>
-          <td class="c">${x.c.sem.slice(0,3).map(s=>dot(semCor(s),'S'+s.n+' '+s.txt)).join(' ')}</td>
-          <td class="c"><b style="color:${(x.p.acoes80.length||x.p.acoes90Ind)?'var(--bad)':'var(--ok)'}">${x.p.acoes80.length+(x.p.acoes90Ind||0)}</b></td>
-          <td class="c">${x.p.guardian===null?'<small>n/e</small>':`<b style="color:${x.c.gOk?'var(--ok)':'var(--bad)'}">${x.p.guardian.atos}·${x.p.guardian.recon}</b>`}</td></tr>`).join('')}
-      </table>
-      <p class="legend">
-        ${dot('var(--ok)')} feito / no prazo &nbsp; ${dot('var(--warn)')} atrasado &nbsp; ${dot('var(--bad)')} vencido / não feito &nbsp; ${dot('var(--info)')} pendente no prazo<br>
-        Guardian: atos inseguros · reconhecimentos (meta 2·2) · n/e = não encontrado. Toque no nome para ver o individual.</p>
+    <div class="sec">
+      ${head('📋','DTO','Compromisso mensal · 2 DTOs no mês',media('dtoPct'))}
+      ${row("lista('batido')",'Compromisso batido (2 DTOs)',`${N-batido} pessoa(s) ainda sem os 2`,batido,N)}
+      ${row("lista('dto1')",`DTO 1 · até ${dd(PRAZOS.dto1)}/${mm}`,v1?`${v1} vencido(s)`:'todos em dia',f1,N)}
+      ${row("lista('dto2')",`DTO 2 · até ${dd(PRAZOS.dto2)}/${mm}`,v2?`${v2} vencido(s)`:`${N-f2} ainda no prazo`,f2,N)}
+      <p class="hint" style="margin-top:10px">Área toda (Packaging RJ): ${AREA.executado}/${AREA.previstos} OWD executados (${pc(AREA.executado,AREA.previstos)}) · ${AREA.lideresExec}/${AREA.lideres} líderes executando</p>
     </div>
 
-    ${ac80.length?`<div class="section-title">Ações abertas &gt; ${LIMITE_DIAS_ACAO} dias</div>
-    <div class="card">${ac80.map(a=>`<div class="act"><b>${a.pessoa.split(' ')[0]} · #${a.id} · ${a.dias} dias</b> · ${a.status}<br>${a.desc}<br>
-      <span>${a.papel} · ${a.outro} · venc. ${a.venc}</span></div>`).join('')}</div>`:''}
-
-    <div class="section-title">Packaging RJ – área toda (DTO)</div>
-    <div class="kpis">
-      <div class="kpi"><small>Líderes executando</small><b>${AREA.lideresExec}/${AREA.lideres}</b><span>${pc(AREA.lideresExec,AREA.lideres)} dos líderes</span></div>
-      <div class="kpi"><small>OWD executados</small><b>${AREA.executado}/${AREA.previstos}</b><span>${pc(AREA.executado,AREA.previstos)} do previsto</span></div>
-      <div class="kpi"><small>% OWD com saída</small><b>${pc(AREA.saidas,AREA.executado)}</b><span>${AREA.saidas} OWDs com saída</span></div>
-      <div class="kpi"><small>% saída c/ ação IAL</small><b>${pc(AREA.acoesIAL,AREA.saidas)}</b><span>${AREA.acoesIAL} com ação</span></div>
+    <div class="sec">
+      ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)})`:'Compromisso semanal',media('monPct'))}
+      ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
+      <div class="st" onclick="lista('acoes')"><div class="lb"><b>Ações abertas &gt; ${LIMITE_DIAS_ACAO} dias</b><small>${cnt(x=>x.p.acoes80.length||x.p.acoes90Ind)} pessoa(s) com ação antiga</small></div>
+        <span class="v" style="color:${nAc?'var(--bad)':'var(--ok)'}">${nAc}</span><span class="go">›</span></div>
     </div>
-    <div class="wa">
-      <button onclick="enviarWA(textoTime())">📲 Enviar resumo do time no WhatsApp</button>
-      <button class="sec" onclick="copiar(textoTime())">📋 Copiar texto</button>
-    </div>`;
-}
 
-// ====== WHATSAPP ======
-const primeiro = n => n.split(' ')[0];
-const ic = cls => ({ok:'✅',warn:'🟡',bad:'❌',info:'⏳',off:'⚪'}[cls]||'');
-const icD = s => s.txt==='Vence hoje' ? '⏰' : ic(s.cls);
-function textoPessoa(nome){
-  const p=DADOS.find(x=>x.nome===nome), c=calc(p), L=[];
-  L.push(`*Compromissos de Segurança – Dez/26*`);
-  L.push(`👤 *${p.nome}* · aderência ${c.geral}%`);
-  L.push('');
-  L.push('*1. DTO*');
-  if(c.dtoNE) L.push('⚪ Não encontrado na base de DTO Packaging');
-  else { L.push(`${icD(c.s1)} DTO 1 (até 07): ${c.d1?fmt(c.d1.data):'não feito'}${c.s1.cls==='warn'?' – com atraso':''}`);
-         L.push(`${icD(c.s2)} DTO 2 (até 15): ${c.d2?fmt(c.d2.data):c.s2.txt.toLowerCase()}`); }
-  L.push('');
-  L.push('*2. Monitoramento (1/semana c/ ação)*');
-  L.push(c.sem.filter(s=>s.st!=='off').map(s=>`S${s.n} ${s.ic}`).join('  '));
-  if(c.semAcao) L.push(`⚠️ ${c.semAcao} monitoramento(s) sem ação criada`);
-  if(p.acoes80.length){ L.push(`🔴 Ações abertas > ${LIMITE_DIAS_ACAO} dias:`); p.acoes80.forEach(a=>L.push(`• #${a.id} (${a.dias}d) ${a.desc}`)); }
-  if(p.acoes90Ind) L.push(`🔴 ${p.acoes90Ind} ação(ões) > 90 dias (indicador Power BI)`);
-  L.push('');
-  L.push('*3. Guardian (2 atos + 2 reconhec.)*');
-  if(!p.guardian) L.push('⚪ Não encontrado no Guardian');
-  else L.push(`${c.gOk?'✅':'❌'} Atos ${p.guardian.atos}/2 · Reconhec. ${p.guardian.recon}/2`);
-  return L.join('\n');
+    <div class="sec">
+      ${head('🛡️','Guardian',`Compromisso mensal · ${META_GUARDIAN.atos} atos + ${META_GUARDIAN.recon} reconhecimentos`,media('gPct'))}
+      ${row("lista('guardian')",'Meta cumprida',`${N-gOk-gNE} devendo${gNE?' · '+gNE+' não encontrado(s)':''}`,gOk,N)}
+      <div class="st" onclick="lista('guardian')"><div class="lb"><b>Relatos no mês</b><small>atos inseguros · reconhecimentos</small></div>
+        <span class="v">${atos} · ${rec}</span><span class="go">›</span></div>
+    </div>
+    <p class="hint">👆 Toque em qualquer linha para ver quem está devendo.</p>`;
 }
-function textoTime(){
-  const st=filtrados().map(p=>({p,c:calc(p)}));
-  const L=[`*Compromissos de Segurança – Packaging RJ – Dez/26*`, `📅 Atualizado em ${HOJE.toLocaleDateString('pt-BR')}`, ''];
-  L.push('Legenda: DTO1·DTO2 | Monit. S1·S2·S3 | Guardian AI/Rec');
-  L.push('');
-  st.sort((a,b)=>a.p.nome.localeCompare(b.p.nome)).forEach(x=>{
-    const d = x.c.dtoNE? '⚪⚪' : icD(x.c.s1)+icD(x.c.s2);
-    const m = x.c.sem.slice(0,3).map(s=>({ok:'✅',bad:'❌',info:'⏳',off:'⚪'}[s.st])).join('');
-    const g = x.p.guardian? `${x.p.guardian.atos}/${x.p.guardian.recon}${x.c.gOk?'✅':'❌'}` : 'n/e';
-    const extra=[]; if(x.c.semAcao) extra.push('monit. s/ ação'); const na=x.p.acoes80.length+(x.p.acoes90Ind||0); if(na) extra.push(`${na} ação(ões) antiga(s)`);
-    L.push(`*${primeiro(x.p.nome)} ${x.p.nome.split(' ').slice(-1)}*: ${d} | ${m} | ${g}${extra.length?' ⚠️ '+extra.join(', '):''}`);
-  });
-  const ac=st.flatMap(x=>x.p.acoes80.map(a=>`• ${primeiro(x.p.nome)} – #${a.id} (${a.dias}d): ${a.desc}`));
-  if(ac.length){ L.push(''); L.push(`🔴 *Ações abertas > ${LIMITE_DIAS_ACAO} dias*`); L.push(...ac); }
-  L.push(''); L.push('✅ ok · 🟡 feito com atraso · ⏰ vence hoje · ❌ não feito · ⏳ em andamento · ⚪ não encontrado');
-  return L.join('\n');
-}
-function enviarWA(t){ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank'); }
-function copiar(t){
-  const ok=()=>alertaCurto('Texto copiado ✓');
-  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok).catch(()=>fallback());
-  else fallback();
-  function fallback(){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');ok();}catch(e){} a.remove(); }
-}
-function alertaCurto(m){ const d=document.createElement('div'); d.textContent=m; d.className='toast'; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
 
 // ====== CONTROLE ======
 function tab(t){
-  $('tInd').classList.toggle('active',t==='ind'); $('tGer').classList.toggle('active',t==='ger');
-  $('vInd').classList.toggle('hidden',t!=='ind'); $('vGer').classList.toggle('hidden',t!=='ger');
+  fecharLista();
+  ['rank','ind','ger'].forEach(k=>{
+    const id={rank:'Rank',ind:'Ind',ger:'Ger'}[k];
+    $('t'+id).classList.toggle('active',t===k); $('v'+id).classList.toggle('hidden',t!==k);
+  });
   $('boxNome').classList.toggle('hidden',t!=='ind');
 }
 function abrir(n){ $('fNome').value=n; render(); tab('ind'); window.scrollTo({top:0,behavior:'smooth'}); }
-function render(){ renderInd(); renderGer(); }
+function render(){ renderRank(); renderInd(); renderGer(); }
 
 $('fNome').innerHTML = DADOS.map(p=>`<option>${p.nome}</option>`).join('');
-$('hoje').textContent = 'Hoje: '+HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+$('upd').textContent = ATUALIZADO;
 render();
 </script>
 </body>
