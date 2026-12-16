@@ -2933,7 +2933,7 @@ function textoWhats(){
   com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'%'+det(x)));
   sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'+det(x)));
   L.push('');
-  L.push(LINK_PAINEL);
+  L.push('Fonte: '+LINK_PAINEL);
   return L.join('\n');
 }
 function abrirWhats(){
