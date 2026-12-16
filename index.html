@@ -130,6 +130,17 @@
   .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
   .chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}
   .chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .areas{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .areas button{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap;cursor:pointer}
+  .areas button small{font-weight:600;color:var(--muted);margin-left:4px}
+  .areas button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .areas button.active small{color:#fff;opacity:.85}
+  .subareas{display:flex;gap:6px;margin-top:6px}
+  .subareas button{border:1px dashed var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:16px;cursor:pointer}
+  .subareas button.active{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--card)}
+  .atag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#eef0f3;color:var(--muted);margin-left:6px;vertical-align:middle}
+  .vazio{text-align:center;padding:40px 16px;color:var(--muted);font-size:14px;line-height:1.5}
+  .vazio b{display:block;font-size:30px;margin-bottom:6px}
   .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:4px}
   .pod{background:var(--card);border-radius:12px;padding:12px 6px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
   .pod.p1{padding-top:18px;border:2px solid var(--brand2)}
@@ -167,6 +178,9 @@
     <button id="tGer" onclick="tab('ger')">Gerencial</button>
   </div>
 
+  <div class="areas" id="barAreas"></div>
+  <div class="subareas hidden" id="barSub"></div>
+
   <div class="filters hidden" id="boxNome">
     <div class="full"><label>Nome</label>
       <select id="fNome" onchange="render()"></select></div>
@@ -188,10 +202,10 @@
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
 const HOJE = new Date(2026,11,16);
 const PRAZOS = {dto1:10, dto2:20};
-const ATUALIZADO = '16/12/2026 12:30';
+const ATUALIZADO = '16/12/2026 13:30';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 16/12 12:30';
+const FONTE_SEMANA = 'Interaction Log · 16/12 13:30';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -210,6 +224,94 @@ const SEMANAS = [
 ];
 
 const DADOS = [
+ {
+  "nome": "Adriano Franciscao de Ananias",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500131",
+    "nomeDoc": "CRJ - L505 - Lavadora de garrafas San Martin - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 69.3,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-509269",
+    "nomeDoc": "CRJ - 505 - Lavadora de garrafas - Trocar cruzetas do cardan",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 54.7,
+    "acoes": 2
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-10"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Adriano de Freitas Pessoa",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-400207",
+    "nomeDoc": "CRJ - OWC L511/L512 - Enchedora Simonazzi - CIP alcalino",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 69.3,
+    "acoes": 2
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
  {
   "nome": "Alessandro Araujo de Lima",
   "cargo": "Supervisor",
@@ -244,8 +346,49 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 4,
-   "recon": 2
+   "atos": 6,
+   "recon": 4
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Anderson Carlos da Silva Rezende",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-501124",
+    "nomeDoc": "CRJ - L541 - Paletizadora - Transporte de rolos",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 4
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 15,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 0
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -298,7 +441,80 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/52733?action=13787078"
    }
   ],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
+ },
+ {
+  "nome": "Anderson Miranda dos Santos",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-06",
+    "doc": "ZBS-504209",
+    "nomeDoc": "SAZ VPO Pilar Segurança - Treinamento - Gestão de Produtos Químicos",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 81.3,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-13",
+    "doc": "CRJ-400874",
+    "nomeDoc": "CRJ - RET 2 - Enchedora - Preparar sala de CIP para CIP misto (alcalino + ácido)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 82.7,
+    "acoes": 4
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "papel": "Responsável",
+    "outro": "Laercio da Silva (criou)",
+    "criacao": "16/09/2026",
+    "venc": "31/12/2026",
+    "dias": 90,
+    "status": "Not started",
+    "desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
+   },
+   {
+    "papel": "Responsável",
+    "outro": "Paulo Cesar Santos de Almeida (criou)",
+    "criacao": "22/09/2026",
+    "venc": "10/12/2026",
+    "dias": 85,
+    "status": "Not started",
+    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542",
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
+   }
+  ],
+  "acoes90Ind": 1
  },
  {
   "nome": "Bruno de Oliveira Dias",
@@ -337,7 +553,8 @@ const DADOS = [
    "recon": 2
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
  },
  {
   "nome": "Caique Bortoluci Bastos",
@@ -388,7 +605,8 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=11688071"
    }
   ],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
  },
  {
   "nome": "Carlos Alberto Lucio da Rocha",
@@ -425,6 +643,176 @@ const DADOS = [
   "guardian": {
    "atos": 3,
    "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Carlos Felipe Duarte Coelho",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-501247",
+    "nomeDoc": "CRJ - L514 - Preparo da sala de CIP 514/541",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 47.5,
+    "acoes": 3
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 16,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Carol Cristine da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Cauan Zeviani Honorio",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502461",
+    "nomeDoc": "CRJ - L542 - Empacotadora Autoflex GPI 3 - Bloqueio de energia",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 2
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 1,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 8,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Davi de Souza Dias",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-400447",
+    "nomeDoc": "CRJ - Transporte OWC - Manutenção preventiva - Limpeza técnica",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 66.7,
+    "acoes": 3
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500289",
+    "nomeDoc": "CRJ - Transporte - Inspeção de rota transporte de pacotes (máquina rodando)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 52.0,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CCI-501228",
+    "nomeDoc": "Inspeção e manutenção em transportador de esteira",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 58.7,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 5
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -487,7 +875,8 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/19992?action=13796305"
    }
   ],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
  },
  {
   "nome": "Edson de Barros Pereira",
@@ -527,7 +916,295 @@ const DADOS = [
    "recon": 2
   },
   "acoes80": [],
-  "acoes90Ind": 4
+  "acoes90Ind": 4,
+  "subarea": "RET 1"
+ },
+ {
+  "nome": "Francisco Anderson Moraes Gomes",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505884",
+    "nomeDoc": "CRJ - L542 - Rinser - Troca das pinças (garras)",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 71.4,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-504438",
+    "nomeDoc": "CRJ - Retornáveis - Assepsia diária das enchedoras",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 58.6,
+    "acoes": 3
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Guilherme Sabino da Silva Vieira",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-501132",
+    "nomeDoc": "CRJ - L541 - Empacotadora 02 - Book de CIL - Quinzenais",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 74.3,
+    "acoes": 3
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508660",
+    "nomeDoc": "CRJ - L514 - Sala de CIP - Dosagem de produtos químicos com a bomba Diversey",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 36.0,
+    "acoes": 3
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Gustavo Rodrigues da Costa",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - Paletizadora - Limpeza/Inspeção/Lubrificação",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - Paletizadora - Limpeza/Inspeção/Lubrificação",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 96.5,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09",
+    "2026-12-15"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Ian Olivier Kusakawa Shiba",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-12",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Jessica Gomes da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-11-17",
+    "doc": "ZBS-504014",
+    "nomeDoc": "ABI Safe SAZ - Pilar de Segurança - Treinamentos - Monitoramento de Segurança",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 58.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-509494",
+    "nomeDoc": "CRJ - 514 - Segurança - Procedimento SAM - Despaletizadora",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 2
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-10",
+    "2026-12-14"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 14,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Jonathan Gomes Ferreira de Andrade",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": null,
+  "dtos": [],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Jonathan da Silva Santana",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-507051",
+    "nomeDoc": "CRJ - 511/512 - Sala de CIP - Acesso seguro + CIP",
+    "kpi": "SIF",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 3
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-09"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 3,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
  },
  {
   "nome": "João Rafael Moura Sarte",
@@ -566,7 +1243,8 @@ const DADOS = [
    "recon": 2
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
  },
  {
   "nome": "Laercio da Silva",
@@ -607,6 +1285,131 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
    }
   ],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Leonardo Henrique da Silva Alarcao",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Lisandro da Silva Rocha",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-506463",
+    "nomeDoc": "CRJ - L503 - Segurança - Procedimento de bloqueio - Encaixotadora",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-509419",
+    "nomeDoc": "CRJ - L506 - Segurança - Pasteurizador - Procedimento de SAM",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-504984",
+    "nomeDoc": "CRJ - L506 - Lavadora de garrafas San Martin - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507997",
+    "nomeDoc": "CRJ - L506 - Encaixotadora - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Luis Antonio Goncalves da Silva Filho",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-11"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 7,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 5,
+   "recon": 2
+  },
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -681,7 +1484,8 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796467"
    }
   ],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
  },
  {
   "nome": "Luiz Ricardo Medeiros",
@@ -729,7 +1533,47 @@ const DADOS = [
    "recon": 1
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
+ },
+ {
+  "nome": "Mariana de Souza Pinto",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-NR514006",
+    "nomeDoc": "CRJ - L514 - Empacotadora - Procedimento de bloqueio de energia",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 78.6,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-02"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 7,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 1
  },
  {
   "nome": "Pamella Cristina Gonzaga Nascimento Nazareth",
@@ -765,7 +1609,8 @@ const DADOS = [
   },
   "guardian": null,
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
  },
  {
   "nome": "Paulo Cesar Santos de Almeida",
@@ -783,7 +1628,7 @@ const DADOS = [
   "mon": {
    "feitos": [],
    "comAcoes": 0,
-   "totalAcoes": 0,
+   "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -803,6 +1648,38 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
    }
   ],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Paulo Francisco Nascimento",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -833,13 +1710,113 @@ const DADOS = [
     "2026-12-09"
    ],
    "comAcoes": 1,
-   "totalAcoes": null,
+   "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
    "atos": 2,
    "recon": 3
   },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Renan de Oliveira dos Santos",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": null,
+  "dtos": [],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 4
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Renan dos Santos Cavalleiro",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500802",
+    "nomeDoc": "CRJ - L561 - Empacotadora Kisters - Preventiva 4000h - Troca dos rolos da mesa de envolvimento",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 3
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Renato Mangia da Silva",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-20",
+    "doc": "CRJ-509460",
+    "nomeDoc": "CRJ - L512 - Enchedora - Jog",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 81.3,
+    "acoes": 4
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
   "acoes80": [],
   "acoes90Ind": 0
  },
@@ -859,7 +1836,7 @@ const DADOS = [
   "mon": {
    "feitos": [],
    "comAcoes": 0,
-   "totalAcoes": 0,
+   "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -879,6 +1856,33 @@ const DADOS = [
     "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13794534"
    }
   ],
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
+ },
+ {
+  "nome": "Robert Leonardo Carreiro de Barros",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-11"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -908,6 +1912,56 @@ const DADOS = [
    "recon": 0
   },
   "acoes80": [],
+  "acoes90Ind": 0,
+  "subarea": "RET 2"
+ },
+ {
+  "nome": "Susan Melo da Rocha",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-505468",
+    "nomeDoc": "CRJ - Sala de Químicos OWC - Tríplice lavagem de bombona",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 7
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508628",
+    "nomeDoc": "CRJ - Adegas - Preparo de banho de guarda",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 6.7,
+    "acoes": 4
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 4,
+   "recon": 2
+  },
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -926,7 +1980,8 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-03",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-15"
    ],
    "comAcoes": 2,
    "totalAcoes": 4,
@@ -935,6 +1990,37 @@ const DADOS = [
   "guardian": {
    "atos": 4,
    "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "subarea": "RET 1"
+ },
+ {
+  "nome": "Vinicius Lourenco Bardi",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -971,7 +2057,30 @@ const $ = id => document.getElementById(id);
 const dtosOrd = p => [...p.dtos].sort((a,b)=>a.data.localeCompare(b.data));
 const corPct = v => v>=100?'var(--ok)':v>=50?'var(--warn)':'var(--bad)';
 const UNIDADE = "Cervejaria Rio de Janeiro", AREA_NOME = "Packaging";
-const filtrados = () => DADOS.filter(p=>p.unidade===UNIDADE && p.area===AREA_NOME && p.mes===$('fMes').value);
+// Filtro de Área: Packaging todo · ENG. PACK · Retornáveis (RET 1 + RET 2) · OWC · Refri
+const GRUPOS = {
+  TODOS:{lb:'Packaging', subs:null},
+  ENG:{lb:'ENG Pack', subs:['ENG. PACK']},
+  RET:{lb:'Retornáveis', subs:['RET 1','RET 2']},
+  OWC:{lb:'OWC', subs:['OWC']},
+  REFRI:{lb:'Refri', subs:['REFRI']},
+};
+let GRUPO='TODOS', SUB='';
+const noGrupo = (p,g) => !GRUPOS[g].subs || GRUPOS[g].subs.includes(p.subarea);
+const filtrados = () => DADOS.filter(p=>p.unidade===UNIDADE && p.area===AREA_NOME && p.mes===$('fMes').value
+                                   && noGrupo(p,GRUPO) && (!SUB || p.subarea===SUB));
+function renderAreas(){
+  const base = DADOS.filter(p=>p.mes===$('fMes').value);
+  $('barAreas').innerHTML = Object.entries(GRUPOS).map(([k,g])=>`<button class="${k===GRUPO?'active':''}" onclick="setGrupo('${k}')">${g.lb}<small>${base.filter(p=>noGrupo(p,k)).length}</small></button>`).join('');
+  const subs = GRUPOS[GRUPO].subs && GRUPOS[GRUPO].subs.length>1 ? GRUPOS[GRUPO].subs : null;
+  $('barSub').classList.toggle('hidden',!subs);
+  if(subs) $('barSub').innerHTML = [['','Todos'],...subs.map(x=>[x,x])].map(([v,l])=>`<button class="${v===SUB?'active':''}" onclick="setSub('${v}')">${l}</button>`).join('');
+  const atual=$('fNome').value, lista=filtrados();
+  $('fNome').innerHTML = lista.map(p=>`<option>${p.nome}</option>`).join('');
+  if(lista.some(p=>p.nome===atual)) $('fNome').value=atual;
+}
+function setGrupo(g){ GRUPO=g; SUB=''; render(); }
+function setSub(s){ SUB=s; render(); }
 
 function calc(p){
   const [d1,d2]=dtosOrd(p);
@@ -1021,7 +2130,7 @@ function renderInd(){
     <div class="section-title">Resumo</div>
     <div class="card person">
       <div class="avatar">${ini(p.nome)}</div>
-      <div><h2>${p.nome}</h2><small>${p.cargo} · ${p.area} · Rio de Janeiro</small></div>
+      <div><h2>${p.nome}</h2><small>${p.cargo} · ${p.area} <span class="atag">${p.subarea}</span> · Rio de Janeiro</small></div>
       <div class="score"><b style="color:${corPct(c.geral)}">${c.geral}%</b><small>aderência geral</small></div>
     </div>
 
@@ -1139,7 +2248,7 @@ function renderRank(){
       <div class="rk" onclick="abrir('${x.p.nome}')">
         <div class="pos">${medalha(x.pos)||x.pos+'º'}</div>
         <div class="who">
-          <b>${nome2(x.p.nome)}</b><small>${x.p.cargo}</small>
+          <b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · ${x.p.subarea}</small>
           <div class="bar"><i style="width:${Math.max(val(x),3)}%;background:${corPct(val(x))}"></i></div>
           ${CRIT==='geral'?`<div class="parts">${pill('DTO',x.c.dtoPct)}${pill('Monit.',x.c.monPct)}${pill('Guardian',x.c.gPct)}</div>`:''}
         </div>
@@ -1148,7 +2257,7 @@ function renderRank(){
       ${semValor.map(x=>`
       <div class="rk" onclick="abrir('${x.p.nome}')" style="opacity:.6">
         <div class="pos">–</div>
-        <div class="who"><b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · não encontrado na base</small></div>
+        <div class="who"><b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · ${x.p.subarea} · não encontrado na base</small></div>
         <div class="val" style="color:var(--muted);font-size:13px">n/e</div>
       </div>`).join('')}
     </div>
@@ -1272,9 +2381,14 @@ function tab(t){
   $('boxNome').classList.toggle('hidden',t!=='ind');
 }
 function abrir(n){ $('fNome').value=n; render(); tab('ind'); window.scrollTo({top:0,behavior:'smooth'}); }
-function render(){ renderRank(); renderInd(); renderGer(); }
-
-$('fNome').innerHTML = DADOS.map(p=>`<option>${p.nome}</option>`).join('');
+function render(){
+  renderAreas();
+  if(!filtrados().length){
+    const msg = `<div class="vazio"><b>📭</b>Nenhuma pessoa cadastrada em <b style="display:inline;font-size:14px">${GRUPOS[GRUPO].lb}</b> ainda.<br>Envie a lista de nomes desta área para incluir.</div>`;
+    ['vRank','vInd','vGer'].forEach(id=>$(id).innerHTML=msg); return;
+  }
+  renderRank(); renderInd(); renderGer();
+}
 $('upd').textContent = ATUALIZADO;
 render();
 </script>
