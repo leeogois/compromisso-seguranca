@@ -52,13 +52,17 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
 - **Saída** é a coluna "# OWD Saída": OWD que gerou saída, ou seja, um desvio.
 
 ### 2.2 Monitoramento de Segurança
-- **Meta:** 1 monitoramento por semana (segunda a domingo), com **pelo menos 1 ação criada**.
+- **Meta:** 1 monitoramento por semana, com **pelo menos 1 ação criada**.
+- **Regra das semanas:** a semana vai de **segunda a domingo** e pertence ao **mês da segunda-feira em que começa**.
+  - Exemplo: a semana que começa em 30/11 é de **novembro**, mesmo terminando em dezembro.
+  - A semana que começa em 28/12 é de **dezembro** e vai até 03/01.
 - **Semanas de dez/26:**
-  - S1: 01 a 06/12
-  - S2: 07 a 13/12
-  - S3: 14 a 20/12
-  - S4: 21 a 27/12
-  - S5: 28 a 31/12
+  - S1: 07 a 13/12
+  - S2: 14 a 20/12
+  - S3: 21 a 27/12
+  - S4: 28/12 a 03/01
+- **Monitoramentos de 01 a 06/12** contam para a última semana de novembro e não entram em dezembro.
+- **O painel calcula as semanas sozinho** a partir do mês (função `semanasDoMes`).
 - Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
 - **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close.
   - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
@@ -115,7 +119,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
   - `PRAZOS`: prazos do DTO 1 e do DTO 2;
   - `LIMITE_DIAS_ACAO`: 80;
   - `META_GUARDIAN`: atos e reconhecimentos;
-  - `SEMANAS`: semanas do mês.
+  - `SEMANAS`: semanas do mês, geradas por `semanasDoMes()` pela regra da segunda-feira.
 
 ---
 
@@ -128,6 +132,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 15/12/2026 | Publicado no GitHub Pages |
 | 16/12/2026 | Novo visual: aba Ranking, Gerencial por blocos, DTO até 10/20, sem Renan, sem WhatsApp |
 | 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
+| 16/12/2026 | Monitoramento: semana pertence ao mês da segunda-feira; dez/26 = S1 07–13, S2 14–20, S3 21–27, S4 28/12–03/01 |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
 ---
