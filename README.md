@@ -163,7 +163,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 16/12/2026 | **Packaging todo (43 pessoas)** com filtro de Área (ENG Pack, Retornáveis RET 1/RET 2, OWC, Refri). Guardian, monitoramento e ações atualizados em 16/12 |
 | 16/12/2026 | **Lista revisada (47 pessoas):** entram 5 de Refri (Claudio Jose, Fabiano, Higor, Leandro Ferraz, Marcelo Lazari); Renan de Oliveira vai para ENG. PACK; sai Jonathan Gomes Ferreira de Andrade |
 | 16/12/2026 | **Ações > 80 dias com link direto do Interaction Log (cadeado/IAL Link):** a busca agora usa *Año Mes = todos* na tabela de ações do Visión Unidad (com Dic/26 só apareciam ações com vencimento em dezembro). Saiu o bloco "Ver no Power BI"; 43 ações listadas, cada uma com seu link |
-| 16/12/2026 | **Botão "📲 Gerar WhatsApp"** na aba Ranking: monta a mensagem com o ranking do critério escolhido (Geral, DTO, Monitoramento ou Guardian), respeitando o filtro de Área/subárea, com média, pendências e link do painel. Dá para editar, copiar ou abrir direto no WhatsApp |
+| 16/12/2026 | **Botão "📲 Gerar WhatsApp"** na aba Ranking: monta a mensagem com o ranking do critério escolhido (Geral, DTO, Monitoramento ou Guardian), respeitando o filtro de Área/subárea, só com posição, nome e %. Dá para editar, copiar ou abrir direto no WhatsApp |
 | 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 

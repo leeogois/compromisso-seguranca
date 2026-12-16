@@ -2924,40 +2924,13 @@ function textoWhats(){
   const sem = st.filter(x=>val(x)===null).sort((a,b)=>a.p.nome.localeCompare(b.p.nome));
   com.forEach((x,i)=>{ x.pos = i && val(x)===val(com[i-1]) ? com[i-1].pos : i+1; });
   const nm = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
-  const ic = v => v===null?'⚪':v>=100?'🟢':v>=50?'🟡':'🔴';
-  const md = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||pos+'º');
-  const f = v => v===null?'n/e':v+'%';
-  const media = com.length ? Math.round(com.reduce((a,x)=>a+val(x),0)/com.length) : 0;
-  const sa = SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+    const md = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||pos+'º');
   const L = [];
-  L.push('*🦺 Compromissos de Segurança – '+nomeFiltro()+'*');
-  L.push('Cervejaria Rio de Janeiro · Dez/2026');
+  L.push('*🏆 Ranking Segurança – '+CRITERIOS[CRIT].lb+' · '+nomeFiltro()+'*');
   L.push('Atualizado em '+ATUALIZADO);
   L.push('');
-  L.push('*🏆 Ranking – '+CRITERIOS[CRIT].lb+'*');
-  L.push('_'+CRITERIOS[CRIT].sub+'_');
-  L.push('');
-  com.forEach(x=>{
-    let l = md(x.pos)+' '+ic(val(x))+' *'+nm(x.p.nome)+'* – '+val(x)+'%';
-    if(CRIT==='geral') l += '  (DTO '+f(x.c.dtoPct)+' · Monit. '+f(x.c.monPct)+' · Guard. '+f(x.c.gPct)+')';
-    L.push(l);
-  });
-  sem.forEach(x=>L.push('– ⚪ '+nm(x.p.nome)+' – n/e (não encontrado na base)'));
-  L.push('');
-  L.push('📊 Média: *'+media+'%* · 🟢 100%: '+com.filter(x=>val(x)>=100).length+' de '+com.length+' · 🔴 abaixo de 50%: '+com.filter(x=>val(x)<50).length);
-  // pendências
-  const pMon = st.filter(x=>x.c.monPct<100).map(x=>nm(x.p.nome));
-  const pDto = st.filter(x=>x.c.dtoPct!==null && x.c.dtoFeitos<2).map(x=>nm(x.p.nome)+' ('+x.c.dtoFeitos+'/2)');
-  const pG = st.filter(x=>x.c.gOk===false).map(x=>nm(x.p.nome)+' ('+x.p.guardian.atos+'/'+META_GUARDIAN.atos+' atos · '+x.p.guardian.recon+'/'+META_GUARDIAN.recon+' recon.)');
-  const crit = st.reduce((a,x)=>a+nCrit(x.p),0);
-  L.push('');
-  L.push('*⚠️ Pendências*');
-  L.push('• Monitoramento da semana'+(sa?' S'+sa.n:'')+' ('+pMon.length+'): '+(pMon.join(', ')||'ninguém ✅'));
-  L.push('• DTO abaixo de 2 no mês ('+pDto.length+'): '+(pDto.join(', ')||'ninguém ✅'));
-  L.push('• Guardian incompleto ('+pG.length+'): '+(pG.join(', ')||'ninguém ✅'));
-  if(crit) L.push('• 🔴 Ações abertas há mais de '+LIMITE_CRITICO+' dias: '+crit);
-  L.push('');
-  L.push('🔗 Painel completo: '+LINK_PAINEL);
+  com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'%'));
+  sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'));
   return L.join('\n');
 }
 function abrirWhats(){
