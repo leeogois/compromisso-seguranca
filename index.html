@@ -2929,11 +2929,11 @@ function textoWhats(){
   L.push('*🏆 Ranking Segurança – '+CRITERIOS[CRIT].lb+' · '+nomeFiltro()+'*');
   L.push('Atualizado em '+ATUALIZADO);
   L.push('');
-  const f = v => v===null?'n/e':v+'%';
-  com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'% (DTO '+f(x.c.dtoPct)+' · Monit. '+f(x.c.monPct)+' · Guardian '+f(x.c.gPct)+')'));
-  sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'));
+  const det = x => ' (DTO '+(x.c.dtoNE?'n/e':Math.min(x.c.dtoFeitos,2))+' · Monit '+(x.c.monPct>=100?'OK':'NOK')+' · Guard '+(x.c.gOk===null?'n/e':x.c.gOk?'OK':'NOK')+')';
+  com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'%'+det(x)));
+  sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'+det(x)));
   L.push('');
-  L.push('Para mais informações: '+LINK_PAINEL);
+  L.push(LINK_PAINEL);
   return L.join('\n');
 }
 function abrirWhats(){
