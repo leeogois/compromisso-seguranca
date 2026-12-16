@@ -59,6 +59,11 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
   - S3: 14 a 20/12
   - S4: 21 a 27/12
   - S5: 28 a 31/12
+- **A semana ATUAL vem do Interaction Log.** O Power BI de monitoramento só atualiza no começo da semana. Por isso:
+  - o **Interaction Log** (Formulários Unidade) mostra quem já fez o monitoramento **na semana atual**;
+  - o **Power BI** continua sendo usado para as semanas passadas, para o "com ação criada" e para as **ações em atraso**.
+  - **O "com ação criada" da semana atual só é confirmado depois que o Power BI atualiza.** Até lá, o painel mostra esse monitoramento como "confirma na segunda" e não o marca como sem ação.
+  - **Validação feita em 16/12:** na semana de 07 a 13/12, o Interaction Log trouxe as mesmas pessoas e datas do Power BI.
 - Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
 - **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close.
   - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
@@ -82,7 +87,8 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
 |---|---|---|
 | DTO | G&G - DTO - Relatório → **Plant Level** (`reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/e0ab0e7eb15a3acd4653`) | Unidade **Rio de Janeiro** · Departamento & Area **PACKAGING** · Data Programada **mês atual (ex.: 202612)** · botão **Safety Commitment** |
 | Monitoramento – visão geral | Monitoreos de Seguridad SAZ → **Visión Unidad** (`reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e`) | Planta **F. RIO JANEIRO** · Posición **todas** · Año Mes **mês atual (ex.: Dic/26)** · Nome: **Selecionar tudo** |
-| Monitoramento – semanas | Monitoreos de Seguridad SAZ → **Detalles por persona** (`.../8b318a6a71cb23059e8b`) | Planta **F. RIO JANEIRO** · Año Mes **mês atual** |
+| Monitoramento – semanas passadas | Monitoreos de Seguridad SAZ → **Detalles por persona** (`.../8b318a6a71cb23059e8b`) | Planta **F. RIO JANEIRO** · Año Mes **mês atual** |
+| **Monitoramento – semana ATUAL** | **Interaction Log** → Formulários → **Formulários Unidade** (https://interactionlog.ab-inbev.com/my-forms) | Zona SAZ · Região Brasil · Unidade **PLANT F. RIO JANEIRO** · Data de início/fim = **segunda a domingo da semana atual** · Nome Formulário = Monitoramento Segurança Gerente + Liderança · Usuário = as 17 pessoas · 100 itens por página |
 | Ações abertas | Tabela de ações da página Visión Unidad (colunas Nombre Creador, Nombre Responsable, Nombre de la Reunión, Descripción, Estado, **IAL Link**, Días desde que se abrió la acción) | Dias maior que 80; o criador ou o responsável é a pessoa. Conferir também a coluna "Acciones Abiertas más de 90 días" da tabela por pessoa |
 | Guardian | Guardian Reporte by Adoption → **página Adoption / Todos** (`reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection`) | Unidade **F. RIO JANEIRO** · Tipo de usuario **Todos** · Mes/Año **mês atual** |
 
@@ -93,6 +99,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 - **Use Tipo de usuario = Todos no Guardian.** Algumas pessoas não são Supervisor/Coordenador: o Carlos Alberto é Analista e o Laercio é Punta Estrella.
 - **Leia as tabelas do Power BI até o fim.** Elas são "virtualizadas": é preciso rolar a tabela inteira para ler todas as linhas.
 - **No relatório de Monitoramento, confira o filtro "Seleccione un nombre".** Ele pode vir com nomes pré-selecionados.
+- **No Interaction Log, o filtro Usuário vem com 19 pessoas salvas.** Faltava a **Thais Wilhelm Caldas**, que foi adicionada (agora são 20). Ficam a mais: Cauan, Leonardo Gois Lascane e Gabriella, que não são do painel e é só ignorar. Ao clicar numa linha, o formulário abre; é só usar o voltar do navegador.
 - **A data de atualização de cada base aparece no topo do relatório.** Exemplo: DTO atualizado em 14/12 12:00, Guardian em 15/12.
 
 ---
@@ -128,6 +135,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 15/12/2026 | Publicado no GitHub Pages |
 | 16/12/2026 | Novo visual: aba Ranking, Gerencial por blocos, DTO até 10/20, sem Renan, sem WhatsApp |
 | 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
+| 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
 ---

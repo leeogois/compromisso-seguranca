@@ -186,9 +186,12 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,15);
+const HOJE = new Date(2026,11,16);
 const PRAZOS = {dto1:10, dto2:20};
-const ATUALIZADO = '15/12/2026';
+const ATUALIZADO = '16/12/2026 12:30';
+// Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
+// o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
+const FONTE_SEMANA = 'Interaction Log · 16/12 12:30';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -233,7 +236,8 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-02",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-16"
    ],
    "comAcoes": 2,
    "totalAcoes": 5,
@@ -511,7 +515,8 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-03",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-16"
    ],
    "comAcoes": 2,
    "totalAcoes": 6,
@@ -974,7 +979,9 @@ function calc(p){
   const sem=statusSemanas(p);
   const vencidas=sem.filter(s=>s.st==='ok'||s.st==='bad');           // semanas já fechadas ou feitas
   const monOk=sem.filter(s=>s.st==='ok').length;
-  const semAcao=Math.max(p.mon.feitos.length-p.mon.comAcoes,0);
+  const semCorrIni = (SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim))||{}).ini || '9999';
+  const feitosFechados = p.mon.feitos.filter(d=>d<semCorrIni);          // semana atual ainda não tem 'com ação' no Power BI
+  const semAcao=Math.max(feitosFechados.length-p.mon.comAcoes,0);
   const monCump=Math.max(monOk-semAcao,0);                           // semana só conta se teve ação
   // Monitoramento = compromisso SEMANAL: só a semana corrente conta (feito = 100%, não feito = 0%)
   const semCorr = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
@@ -990,7 +997,7 @@ function calc(p){
   const gOk = g? (g.atos>=META_GUARDIAN.atos && g.recon>=META_GUARDIAN.recon) : null;
   const partes=[monPct].concat(dtoPct===null?[]:[dtoPct]).concat(gPct===null?[]:[gPct]);
   if(dtoNE){ s1.cls=s2.cls='off'; s1.cor=s2.cor='var(--off)'; s1.txt=s2.txt='n/e'; }
-  return {d1,d2,s1,s2,sem,semAtual,dtoFeitos,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
+  return {feitosFechados,d1,d2,s1,s2,sem,semAtual,dtoFeitos,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
 }
 
 // ====== INDIVIDUAL ======
@@ -1008,7 +1015,8 @@ function renderInd(){
       ${d?`<div class="doc"><b>${d.doc}</b> · ${d.nomeDoc}<br>
         <span>KPI: ${d.kpi} · Nota: ${d.nota.toFixed(1).replace('.',',')}% · ${d.status==='passed'?'✅ passed':'⚠️ failed'} · ${d.acoes} ação(ões) criada(s)</span></div>`:''}
     </div>`;
-  const acoesOk = p.mon.feitos.length===0 ? null : p.mon.comAcoes>=p.mon.feitos.length;
+  const nFech = c.feitosFechados.length, nComAc = Math.min(p.mon.comAcoes, nFech), semanaPend = p.mon.feitos.length - nFech;
+  const acoesOk = nFech===0 ? null : nComAc>=nFech;
   $('vInd').innerHTML = `
     <div class="section-title">Resumo</div>
     <div class="card person">
@@ -1042,7 +1050,7 @@ function renderInd(){
       </div>
       <div class="owd">
         <div><b>${p.mon.feitos.length}</b><small>Realizados</small></div>
-        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${p.mon.comAcoes}/${p.mon.feitos.length}</b><small>Com ação criada</small></div>
+        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${nComAc}/${nFech}</b><small>Com ação criada${semanaPend?' <br>(+'+semanaPend+' da semana atual, confirma na seg.)':''}</small></div>
         <div><b>${p.mon.totalAcoes ?? '—'}</b><small>Ações criadas</small></div>
       </div>
       ${c.semAcao?`<p style="font-size:12px;color:var(--bad);margin-top:8px">⚠️ ${c.semAcao} monitoramento(s) sem ação criada – não conta como semana cumprida.</p>`:''}
@@ -1174,7 +1182,7 @@ function lista(tipo){
       G('Batido ✓','var(--ok)',st.filter(x=>x.c.dtoFeitos>=2),x=>x.p.dtos.map(d=>fmt(d.data)).join(' e '))]},
     dto1:{t:`DTO 1 · até ${dd(PRAZOS.dto1)}/${mm}`,sub:'Primeiro DTO do mês',g:dtoG('s1')},
     dto2:{t:`DTO 2 · até ${dd(PRAZOS.dto2)}/${mm}`,sub:'Segundo DTO do mês',g:dtoG('s2')},
-    mon:{t:`Monitoramento · semana ${sa?sa.n:''}`,sub:sa?`Semana corrente: ${fmt(sa.ini)} a ${fmt(sa.fim)} · semanas passadas não contam`:'',g:[
+    mon:{t:`Monitoramento · semana ${sa?sa.n:''}`,sub:sa?`Semana corrente: ${fmt(sa.ini)} a ${fmt(sa.fim)} · fonte: ${FONTE_SEMANA}`:'',g:[
       G('Ainda não fez nesta semana','var(--bad)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st!=='ok'),x=>'Prazo até '+fmt(sa.fim)),
       G('Feito ✓','var(--ok)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st==='ok'),x=>'Feito em '+x.c.semAtual.txt)]},
     acoes:{t:`Ações abertas > ${LIMITE_DIAS_ACAO} dias`,sub:'Responsável ou quem abriu',g:[
@@ -1237,7 +1245,7 @@ function renderGer(){
     </div>
 
     <div class="sec">
-      ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)})`:'Compromisso semanal',media('monPct'))}
+      ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)}) · ${FONTE_SEMANA}`:'Compromisso semanal',media('monPct'))}
       ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
       <div class="st" onclick="lista('acoes')"><div class="lb"><b style="color:#7f0d1c">🔴 Ações críticas · &gt; ${LIMITE_CRITICO} dias</b><small>${cnt(x=>nCrit(x.p))} pessoa(s) · prioridade máxima</small></div>
         <span class="v" style="color:${nCr?'#7f0d1c':'var(--ok)'}">${nCr}</span><span class="go">›</span></div>
