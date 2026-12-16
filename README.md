@@ -61,6 +61,10 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
   - S5: 28 a 31/12
 - Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
 - **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close.
+  - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
+  - **⚠️ Atenção:** de 81 a 90 dias. Fica em laranja; com 90 dias aparece o aviso "vira crítica amanhã".
+  - **O painel não mostra o código da ação.** Mostra a **reunião** em que ela está, a descrição, o status e o botão **"Abrir ação no Interaction Log"**. O link vem da coluna "IAL Link" da tabela de ações.
+  - **Ações do indicador:** se o indicador "Acciones Abiertas más de 90 días" (tabela por pessoa) mostrar ações que não aparecem na tabela de ações, elas entram como crítica só pelo número, com link para o Power BI. Caso atual: o Edson, com 4.
 
 ### 2.3 Guardian
 - **Meta:** **2 atos inseguros + 2 reconhecimentos** no mês.
@@ -79,7 +83,7 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
 | DTO | G&G - DTO - Relatório → **Plant Level** (`reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/e0ab0e7eb15a3acd4653`) | Unidade **Rio de Janeiro** · Departamento & Area **PACKAGING** · Data Programada **mês atual (ex.: 202612)** · botão **Safety Commitment** |
 | Monitoramento – visão geral | Monitoreos de Seguridad SAZ → **Visión Unidad** (`reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e`) | Planta **F. RIO JANEIRO** · Posición **todas** · Año Mes **mês atual (ex.: Dic/26)** · Nome: **Selecionar tudo** |
 | Monitoramento – semanas | Monitoreos de Seguridad SAZ → **Detalles por persona** (`.../8b318a6a71cb23059e8b`) | Planta **F. RIO JANEIRO** · Año Mes **mês atual** |
-| Ações abertas | Tabela de ações da página Visión Unidad | Coluna "Días desde que se abrió la acción" maior que 80; o criador ou o responsável é a pessoa |
+| Ações abertas | Tabela de ações da página Visión Unidad (colunas Nombre Creador, Nombre Responsable, Nombre de la Reunión, Descripción, Estado, **IAL Link**, Días desde que se abrió la acción) | Dias maior que 80; o criador ou o responsável é a pessoa. Conferir também a coluna "Acciones Abiertas más de 90 días" da tabela por pessoa |
 | Guardian | Guardian Reporte by Adoption → **página Adoption / Todos** (`reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection`) | Unidade **F. RIO JANEIRO** · Tipo de usuario **Todos** · Mes/Año **mês atual** |
 
 Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/...?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi`
@@ -124,6 +128,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 15/12/2026 | Publicado no GitHub Pages |
 | 16/12/2026 | Novo visual: aba Ranking, Gerencial por blocos, DTO até 10/20, sem Renan, sem WhatsApp |
 | 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
+| 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
 ---
 

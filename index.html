@@ -105,6 +105,15 @@
   .act{border-left:4px solid var(--bad);background:var(--bad-bg);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;line-height:1.45}
   .act b{font-size:13px}
   .act span{color:var(--muted)}
+  .act.crit{border-left:6px solid #7f0d1c;background:#7f0d1c;color:#fff}
+  .act.crit span{color:#f3d3d8}
+  .act.crit .tag{background:#fff;color:#7f0d1c}
+  .act.aten{border-left:4px solid var(--warn);background:var(--warn-bg)}
+  .act.aten .tag{background:var(--warn);color:#fff}
+  .act .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:10px;margin-right:6px;text-transform:uppercase}
+  .act .reu{font-weight:700;font-size:13px;margin:4px 0 2px}
+  .act a.lk{display:inline-block;margin-top:6px;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.08);color:inherit}
+  .act.crit a.lk{background:rgba(255,255,255,.18);color:#fff}
   table{width:100%;border-collapse:collapse;font-size:13px}
   th{font-size:10px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 3px;border-bottom:1px solid var(--line)}
   td{padding:9px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -181,6 +190,11 @@ const HOJE = new Date(2026,11,15);
 const PRAZOS = {dto1:10, dto2:20};
 const ATUALIZADO = '15/12/2026';
 const LIMITE_DIAS_ACAO = 80;
+const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
+const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
+const ehCrit = a => a.dias > LIMITE_CRITICO;
+const nCrit = p => p.acoes80.filter(ehCrit).length + (p.acoes90Ind||0);
+const nAten = p => p.acoes80.filter(a=>!ehCrit(a)).length;
 const META_GUARDIAN = {atos:2, recon:2};
 
 // Semanas do mês (seg–dom), como no Power BI
@@ -269,15 +283,15 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13787078",
     "papel": "Criador",
     "outro": "Rogerio Gomes da Silva (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 82,
+    "dias": 83,
     "status": "Not started",
     "desc": "Garrafas caídas dentro da área da paletizadora, paletes espalhados no entorno",
-    "reuniao": "Produtividade L543"
+    "reuniao": "Produtividade L543",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/52733?action=13787078"
    }
   ],
   "acoes90Ind": 0
@@ -359,7 +373,6 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "11688071",
     "papel": "Criador e responsável",
     "outro": "—",
     "criacao": "18/02/2026",
@@ -367,7 +380,8 @@ const DADOS = [
     "dias": 300,
     "status": "Requested to close",
     "desc": "Realizar a limpeza do fosso da lavadora da 505 na próxima oportunidade de grandes paradas",
-    "reuniao": "SAC CRJ"
+    "reuniao": "SAC CRJ",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=11688071"
    }
   ],
   "acoes90Ind": 0
@@ -404,7 +418,10 @@ const DADOS = [
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
-  "guardian": {"atos": 3, "recon": 3},
+  "guardian": {
+   "atos": 3,
+   "recon": 3
+  },
   "acoes80": [],
   "acoes90Ind": 0
  },
@@ -455,15 +472,15 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13796305",
     "papel": "Criador e responsável",
     "outro": "—",
     "criacao": "24/09/2026",
     "venc": "30/11/2026",
-    "dias": 81,
+    "dias": 82,
     "status": "Requested to close",
     "desc": "Repor os cadeados de bloqueio da desencaixotadora",
-    "reuniao": "Produtividade 503"
+    "reuniao": "Produtividade 503",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19992?action=13796305"
    }
   ],
   "acoes90Ind": 0
@@ -574,7 +591,6 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13711084",
     "papel": "Criador",
     "outro": "Anderson Miranda dos Santos (responsável)",
     "criacao": "16/09/2026",
@@ -582,7 +598,8 @@ const DADOS = [
     "dias": 90,
     "status": "Not started",
     "desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
-    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
    }
   ],
   "acoes90Ind": 0
@@ -615,48 +632,48 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13796463",
     "papel": "Criador e responsável",
     "outro": "—",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 81,
+    "dias": 82,
     "status": "Not started",
     "desc": "Revisar procedimento de LOTOTO do transportador de palete",
-    "reuniao": "Produtividade 501"
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796463"
    },
    {
-    "id": "13796464",
     "papel": "Criador e responsável",
     "outro": "—",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 81,
+    "dias": 82,
     "status": "Not started",
     "desc": "Revisar procedimento de LOTOTO do magazine de paletes",
-    "reuniao": "Produtividade 501"
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796464"
    },
    {
-    "id": "13796466",
     "papel": "Criador",
-    "outro": "José Ricardo Bruno Machado (responsável)",
+    "outro": "Jose Ricardo Bruno Machado (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 81,
+    "dias": 82,
     "status": "In progress",
     "desc": "Repor proteção de ventoinhas dos transportadores de paletes",
-    "reuniao": "Produtividade 501"
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796466"
    },
    {
-    "id": "13796467",
     "papel": "Criador e responsável",
     "outro": "—",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 81,
+    "dias": 82,
     "status": "Not started",
     "desc": "Completar cadeados faltantes do bloqueio múltiplo",
-    "reuniao": "Produtividade 501"
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796467"
    }
   ],
   "acoes90Ind": 0
@@ -770,15 +787,15 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13765077",
     "papel": "Criador",
     "outro": "Anderson Miranda dos Santos (responsável)",
     "criacao": "22/09/2026",
     "venc": "10/12/2026",
-    "dias": 84,
+    "dias": 85,
     "status": "Not started",
     "desc": "Colocar corrimão no inspetor de garrafa vazia na 542",
-    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
    }
   ],
   "acoes90Ind": 0
@@ -846,15 +863,15 @@ const DADOS = [
   },
   "acoes80": [
    {
-    "id": "13794534",
     "papel": "Criador",
-    "outro": "André Monteiro Souza (responsável)",
+    "outro": "Andre Monteiro Souza (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
     "dias": 82,
     "status": "In progress",
     "desc": "Instalar fixação nas portas frontais da ROT 01",
-    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13794534"
    }
   ],
   "acoes90Ind": 0
@@ -1033,13 +1050,20 @@ function renderInd(){
 
     <div class="card">
       <div class="commit">
-        <div><h3>Ações abertas há mais de ${LIMITE_DIAS_ACAO} dias</h3><p>Onde é responsável ou foi quem abriu</p></div>
-        <span class="badge ${p.acoes80.length?'bad':'ok'}">${p.acoes80.length?p.acoes80.length+' ação(ões)':'Nenhuma ✓'}</span>
+        <div><h3>Ações abertas há mais de ${LIMITE_DIAS_ACAO} dias</h3><p>Onde é responsável ou foi quem abriu · <b style="color:#7f0d1c">crítica &gt; ${LIMITE_CRITICO} dias</b></p></div>
+        <span class="badge ${nCrit(p)?'bad':nAten(p)?'warn':'ok'}">${nCrit(p)?nCrit(p)+' crítica(s)':nAten(p)?nAten(p)+' em atenção':'Nenhuma ✓'}</span>
       </div>
-      ${p.acoes80.map(a=>`<div class="act"><b>#${a.id} · ${a.dias} dias</b> · ${a.status}<br>
+      ${p.acoes80.map(a=>`<div class="act ${ehCrit(a)?'crit':'aten'}">
+        <span class="tag">${ehCrit(a)?'🔴 Crítica':'⚠️ Atenção'}</span><b>${a.dias} dias aberta</b>${a.dias===LIMITE_CRITICO?' · vira crítica amanhã':''}
+        <div class="reu">📍 ${a.reuniao}</div>
         ${a.desc}<br>
-        <span>Você é: <b>${a.papel}</b> · ${a.outro}<br>Criada ${a.criacao} · Vencimento ${a.venc} · ${a.reuniao}</span></div>`).join('')}
-      ${p.acoes90Ind?`<div class="act"><b>Indicador do Power BI: ${p.acoes90Ind} ação(ões) abertas há mais de 90 dias como responsável</b><br><span>O detalhe não aparece na lista de ações do relatório – conferir no Power BI.</span></div>`:''}
+        <span>Você é: <b>${a.papel}</b>${a.outro!=='—'?' · '+a.outro:''} · ${a.status} · venc. ${a.venc}</span><br>
+        ${a.link?`<a class="lk" href="${a.link}" target="_blank" rel="noopener">Abrir ação no Interaction Log ↗</a>`:''}
+      </div>`).join('')}
+      ${p.acoes90Ind?`<div class="act crit"><span class="tag">🔴 Crítica</span><b>${p.acoes90Ind} ação(ões) abertas há mais de ${LIMITE_CRITICO} dias</b>
+        <div class="reu">📍 Reunião não aparece na tabela de ações</div>
+        <span>Contadas no indicador "Acciones Abiertas más de 90 días" do Power BI, como responsável. O detalhe não aparece na lista de ações.</span><br>
+        <a class="lk" href="${LINK_PBI_ACOES}" target="_blank" rel="noopener">Ver no Power BI ↗</a></div>`:''}
     </div>
 
     <div class="section-title"><span class="n">3</span> Cumprimento Guardian</div>
@@ -1154,8 +1178,10 @@ function lista(tipo){
       G('Ainda não fez nesta semana','var(--bad)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st!=='ok'),x=>'Prazo até '+fmt(sa.fim)),
       G('Feito ✓','var(--ok)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st==='ok'),x=>'Feito em '+x.c.semAtual.txt)]},
     acoes:{t:`Ações abertas > ${LIMITE_DIAS_ACAO} dias`,sub:'Responsável ou quem abriu',g:[
-      G('Ações','var(--bad)',st.flatMap(x=>x.p.acoes80.map(a=>({...x,a}))),x=>`#${x.a.id} · ${x.a.dias} dias · ${x.a.status}<br>${x.a.desc}`),
-      G('Só no indicador > 90 dias (Power BI)','var(--warn)',st.filter(x=>x.p.acoes90Ind),x=>x.p.acoes90Ind+' ação(ões) – conferir no Power BI')]},
+      G(`🔴 Críticas · mais de ${LIMITE_CRITICO} dias`,'#7f0d1c',st.flatMap(x=>x.p.acoes80.filter(ehCrit).map(a=>({...x,a}))).concat(st.filter(x=>x.p.acoes90Ind)),
+        x=>x.a?`<b style="color:#7f0d1c">${x.a.dias} dias</b> · 📍 ${x.a.reuniao}<br>${x.a.desc}`:`<b style="color:#7f0d1c">${x.p.acoes90Ind} ação(ões)</b> · indicador do Power BI (sem detalhe na tabela de ações)`),
+      G(`⚠️ Atenção · ${LIMITE_DIAS_ACAO+1} a ${LIMITE_CRITICO} dias`,'var(--warn)',st.flatMap(x=>x.p.acoes80.filter(a=>!ehCrit(a)).map(a=>({...x,a}))),
+        x=>`${x.a.dias} dias${x.a.dias===LIMITE_CRITICO?' (crítica amanhã)':''} · 📍 ${x.a.reuniao}<br>${x.a.desc}`)]},
     guardian:{t:'Guardian',sub:`Meta: ${META_GUARDIAN.atos} atos inseguros + ${META_GUARDIAN.recon} reconhecimentos`,g:[
       G('Devendo','var(--bad)',st.filter(x=>x.p.guardian&&!x.c.gOk),x=>`Atos ${x.p.guardian.atos}/${META_GUARDIAN.atos} · Reconhec. ${x.p.guardian.recon}/${META_GUARDIAN.recon}`),
       G('Cumprido ✓','var(--ok)',st.filter(x=>x.c.gOk),x=>`Atos ${x.p.guardian.atos} · Reconhec. ${x.p.guardian.recon}`),
@@ -1181,6 +1207,7 @@ function renderGer(){
   const f2 = cnt(x=>x.c.s2.cls==='ok'), v2 = cnt(x=>x.c.s2.cls==='bad');
   const monSem = cnt(x=>x.c.semAtual&&x.c.semAtual.st==='ok');
   const nAc = st.reduce((a,x)=>a+x.p.acoes80.length+(x.p.acoes90Ind||0),0);
+  const nCr = st.reduce((a,x)=>a+nCrit(x.p),0), nAt = st.reduce((a,x)=>a+nAten(x.p),0);
   const gOk = cnt(x=>x.c.gOk), gNE = cnt(x=>!x.p.guardian);
   const atos = st.reduce((a,x)=>a+(x.p.guardian?.atos||0),0), rec = st.reduce((a,x)=>a+(x.p.guardian?.recon||0),0);
 
@@ -1212,8 +1239,10 @@ function renderGer(){
     <div class="sec">
       ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)})`:'Compromisso semanal',media('monPct'))}
       ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
-      <div class="st" onclick="lista('acoes')"><div class="lb"><b>Ações abertas &gt; ${LIMITE_DIAS_ACAO} dias</b><small>${cnt(x=>x.p.acoes80.length||x.p.acoes90Ind)} pessoa(s) com ação antiga</small></div>
-        <span class="v" style="color:${nAc?'var(--bad)':'var(--ok)'}">${nAc}</span><span class="go">›</span></div>
+      <div class="st" onclick="lista('acoes')"><div class="lb"><b style="color:#7f0d1c">🔴 Ações críticas · &gt; ${LIMITE_CRITICO} dias</b><small>${cnt(x=>nCrit(x.p))} pessoa(s) · prioridade máxima</small></div>
+        <span class="v" style="color:${nCr?'#7f0d1c':'var(--ok)'}">${nCr}</span><span class="go">›</span></div>
+      <div class="st" onclick="lista('acoes')"><div class="lb"><b>⚠️ Ações em atenção · ${LIMITE_DIAS_ACAO+1} a ${LIMITE_CRITICO} dias</b><small>${cnt(x=>nAten(x.p))} pessoa(s) · vão virar críticas</small></div>
+        <span class="v" style="color:${nAt?'var(--warn)':'var(--ok)'}">${nAt}</span><span class="go">›</span></div>
     </div>
 
     <div class="sec">
