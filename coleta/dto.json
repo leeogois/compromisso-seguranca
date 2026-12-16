@@ -1,0 +1,911 @@
+{
+ "ADRIANO FRANCISCAO DE ANANIAS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500131",
+    "nomeDoc": "CRJ - L505 - Lavadora de garrafas San Martin - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 69.3,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-509269",
+    "nomeDoc": "CRJ - 505 - Lavadora de garrafas - Trocar cruzetas do cardan",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 54.7,
+    "acoes": 2
+   }
+  ]
+ },
+ "ADRIANO DE FREITAS PESSOA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-400207",
+    "nomeDoc": "CRJ - OWC L511/L512 - Enchedora Simonazzi - CIP alcalino",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 69.3,
+    "acoes": 2
+   }
+  ]
+ },
+ "ALESSANDRO ARAUJO DE LIMA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505305",
+    "nomeDoc": "CRJ - Retornáveis - Acesso a trechos críticos na interface linha x logística (Red Zone)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 1
+   }
+  ]
+ },
+ "ANDERSON CARLOS DA SILVA REZENDE": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-501124",
+    "nomeDoc": "CRJ - L541 - Paletizadora - Transporte de rolos",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 4
+   }
+  ]
+ },
+ "ANDERSON CARVALHO MARINS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-508984",
+    "nomeDoc": "CRJ - L543 - Despaletizadora KUKA - Orientações para acesso seguro",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 93.8,
+    "acoes": 1
+   }
+  ]
+ },
+ "ANDERSON MIRANDA DOS SANTOS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-06",
+    "doc": "ZBS-504209",
+    "nomeDoc": "SAZ VPO Pilar Segurança - Treinamento - Gestão de Produtos Químicos",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 81.3,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-13",
+    "doc": "CRJ-400874",
+    "nomeDoc": "CRJ - RET 2 - Enchedora - Preparar sala de CIP para CIP misto (alcalino + ácido)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 82.7,
+    "acoes": 4
+   }
+  ]
+ },
+ "BRUNO DE OLIVEIRA DIAS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505028",
+    "nomeDoc": "CRJ - RET - Enchedora Sidel - Scrubbing",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 48.0,
+    "acoes": 2
+   }
+  ]
+ },
+ "CAIQUE BORTOLUCI BASTOS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506376",
+    "nomeDoc": "CRJ - L502 - Segurança - Procedimento de bloqueio - Enchedora",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 62.7,
+    "acoes": 4
+   }
+  ]
+ },
+ "CARLOS ALBERTO LUCIO DA ROCHA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-503068",
+    "nomeDoc": "CRJ - Descarregamento de carretas de Soda Cáustica (Parque de Soda/ETEI)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 96.5,
+    "acoes": 0
+   }
+  ]
+ },
+ "CARLOS FELIPE DUARTE COELHO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-501247",
+    "nomeDoc": "CRJ - L514 - Preparo da sala de CIP 514/541",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 47.5,
+    "acoes": 3
+   }
+  ]
+ },
+ "CAROL CRISTINE DA SILVA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "CAUAN ZEVIANI HONORIO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502461",
+    "nomeDoc": "CRJ - L542 - Empacotadora Autoflex GPI 3 - Bloqueio de energia",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 2
+   }
+  ]
+ },
+ "CLAUDIO JOSE DA SILVA ALVAREZ": {
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506662",
+    "nomeDoc": "CRJ - L561/L562 - Paletizadoras - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-07",
+    "doc": "CRJ-2087",
+    "nomeDoc": "CRJ - L562 - Empacotadora Packmatic - Procedimento de bloqueio - LOTOTO",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-2087",
+    "nomeDoc": "CRJ - L562 - Empacotadora Packmatic - Procedimento de bloqueio - LOTOTO",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ]
+ },
+ "DAVI DE SOUZA DIAS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-400447",
+    "nomeDoc": "CRJ - Transporte OWC - Manutenção preventiva - Limpeza técnica",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 66.7,
+    "acoes": 3
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500289",
+    "nomeDoc": "CRJ - Transporte - Inspeção de rota transporte de pacotes (máquina rodando)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 52.0,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CCI-501228",
+    "nomeDoc": "Inspeção e manutenção em transportador de esteira",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 58.7,
+    "acoes": 0
+   }
+  ]
+ },
+ "DENILTON BAHIENSE DE SOUZA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-500380",
+    "nomeDoc": "CRJ - L503 - Lavadora de garrafas San Martin - Qualidade",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 72.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505870",
+    "nomeDoc": "CRJSEG - Treinamento de Substâncias Perigosas",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   }
+  ]
+ },
+ "EDSON DE BARROS PEREIRA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506734",
+    "nomeDoc": "CRJ - L501 - Procedimentos de Segurança",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 89.3,
+    "acoes": 1
+   }
+  ]
+ },
+ "FABIANO LEMOS DE MELO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506949",
+    "nomeDoc": "CRJ - L561/L562 - Avaliação de risco G2",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 77.8,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506943",
+    "nomeDoc": "CRJ - L561/L562 - Avaliação de risco G1",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 38.2,
+    "acoes": 2
+   }
+  ]
+ },
+ "FRANCISCO ANDERSON MORAES GOMES": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505884",
+    "nomeDoc": "CRJ - L542 - Rinser - Troca das pinças (garras)",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 71.4,
+    "acoes": 2
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-504438",
+    "nomeDoc": "CRJ - Retornáveis - Assepsia diária das enchedoras",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 58.6,
+    "acoes": 3
+   }
+  ]
+ },
+ "GUILHERME SABINO DA SILVA VIEIRA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-501132",
+    "nomeDoc": "CRJ - L541 - Empacotadora 02 - Book de CIL - Quinzenais",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 74.3,
+    "acoes": 3
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508660",
+    "nomeDoc": "CRJ - L514 - Sala de CIP - Dosagem de produtos químicos com a bomba Diversey",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 36.0,
+    "acoes": 3
+   }
+  ]
+ },
+ "GUSTAVO RODRIGUES DA COSTA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - Paletizadora - Limpeza/Inspeção/Lubrificação",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - Paletizadora - Limpeza/Inspeção/Lubrificação",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 96.5,
+    "acoes": 0
+   }
+  ]
+ },
+ "HIGOR SAMPAIO RODRIGUES": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-505870",
+    "nomeDoc": "CRJSEG - Treinamento de Substâncias Perigosas",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-505994",
+    "nomeDoc": "CRJ - OWR - Sala de CIP - CIP dos tanques",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ]
+ },
+ "IAN OLIVIER KUSAKAWA SHIBA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "JESSICA GOMES DA SILVA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-11-17",
+    "doc": "ZBS-504014",
+    "nomeDoc": "ABI Safe SAZ - Pilar de Segurança - Treinamentos - Monitoramento de Segurança",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 58.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-509494",
+    "nomeDoc": "CRJ - 514 - Segurança - Procedimento SAM - Despaletizadora",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 2
+   }
+  ]
+ },
+ "JONATHAN DA SILVA SANTANA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-507051",
+    "nomeDoc": "CRJ - 511/512 - Sala de CIP - Acesso seguro + CIP",
+    "kpi": "SIF",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 3
+   }
+  ]
+ },
+ "JOAO RAFAEL MOURA SARTE": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509377",
+    "nomeDoc": "CRJ - 505 - Enchedora Sidel - Assepsia diária",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 32.0,
+    "acoes": 4
+   }
+  ]
+ },
+ "LAERCIO DA SILVA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "LEANDRO LEITE FERRAZ": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "LEONARDO HENRIQUE DA SILVA ALARCAO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "LISANDRO DA SILVA ROCHA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-506463",
+    "nomeDoc": "CRJ - L503 - Segurança - Procedimento de bloqueio - Encaixotadora",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-509419",
+    "nomeDoc": "CRJ - L506 - Segurança - Pasteurizador - Procedimento de SAM",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-504984",
+    "nomeDoc": "CRJ - L506 - Lavadora de garrafas San Martin - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507997",
+    "nomeDoc": "CRJ - L506 - Encaixotadora - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ]
+ },
+ "LUIS ANTONIO GONCALVES DA SILVA FILHO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "LUIS CLAUDIO BATISTA DE CARVALHO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "LUIZ RICARDO MEDEIROS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507791",
+    "nomeDoc": "CRJ - L506 - Lavadora Sanmartin - Retirada e colocação de pentes",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502757",
+    "nomeDoc": "CRJ - L506 - Lavadora de garrafas San Martin - Anomalias e soluções",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ]
+ },
+ "MARCELO LAZARI ALVES": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "CRJ - L562 - Enchedora Zegla - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 89.3,
+    "acoes": 2
+   },
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "CRJ - L562 - Enchedora Zegla - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 93.3,
+    "acoes": 2
+   }
+  ]
+ },
+ "MARIANA DE SOUZA PINTO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-NR514006",
+    "nomeDoc": "CRJ - L514 - Empacotadora - Procedimento de bloqueio de energia",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 78.6,
+    "acoes": 0
+   }
+  ]
+ },
+ "PAMELLA CRISTINA GONZAGA NASCIMENTO NAZARETH": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509255",
+    "nomeDoc": "CRJ - L501 - Segurança - Procedimento de bloqueio - Subconjuntos",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 93.3,
+    "acoes": 0
+   }
+  ]
+ },
+ "PAULO CESAR SANTOS DE ALMEIDA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "PAULO FRANCISCO NASCIMENTO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "RAVARDIER VARGAS ANTUNES JUNIOR": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-500133",
+    "nomeDoc": "CRJ - L505 - Encaixotadora Kettner - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 90.6,
+    "acoes": 1
+   }
+  ]
+ },
+ "RENAN DE OLIVEIRA DOS SANTOS": {
+  "owd": null,
+  "dtos": []
+ },
+ "RENAN DOS SANTOS CAVALLEIRO": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500802",
+    "nomeDoc": "CRJ - L561 - Empacotadora Kisters - Preventiva 4000h - Troca dos rolos da mesa de envolvimento",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 3
+   }
+  ]
+ },
+ "RENATO MANGIA DA SILVA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-20",
+    "doc": "CRJ-509460",
+    "nomeDoc": "CRJ - L512 - Enchedora - Jog",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 81.3,
+    "acoes": 4
+   }
+  ]
+ },
+ "RENATO PAULINHA MACHADO ASSIS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "ROBERT LEONARDO CARREIRO DE BARROS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "RODRIGO DE OLIVEIRA SILVA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "SUSAN MELO DA ROCHA": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-505468",
+    "nomeDoc": "CRJ - Sala de Químicos OWC - Tríplice lavagem de bombona",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 7
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508628",
+    "nomeDoc": "CRJ - Adegas - Preparo de banho de guarda",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 6.7,
+    "acoes": 4
+   }
+  ]
+ },
+ "THAIS WILHELM CALDAS": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ },
+ "VINICIUS LOURENCO BARDI": {
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": []
+ }
+}
