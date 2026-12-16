@@ -2,6 +2,10 @@
 
 Este roteiro é seguido pela tarefa agendada no Claude. Todo o resto do painel (regras, telas, histórico) está no `README.md`.
 
+## Como a atualização começa
+
+Não tem horário fixo: o notebook pode estar desligado. A pasta `aviso_windows/` instala no Windows uma pergunta que aparece **1 vez por dia, ao entrar ou desbloquear o notebook**: *"Quer atualizar o painel agora?"*. Se o Leonardo responder **Sim**, o app do Claude abre e ele dispara a tarefa agendada **"Atualizar painel de compromissos de segurança"** (botão *Executar agora*, ou pedindo no chat). A tarefa fica sem agendamento automático.
+
 ## Quando atualizar cada coisa
 
 | Dado | Arquivo | Quando |
