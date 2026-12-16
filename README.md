@@ -10,31 +10,33 @@ Painel em HTML (feito para celular) com os compromissos de segurança individuai
 
 ---
 
-## 1. Pessoas acompanhadas (43) e filtro de Área
+## 1. Pessoas acompanhadas (47) e filtro de Área
 
 O painel tem um **filtro de Área** no topo: **Packaging** (todas) · **ENG Pack** · **Retornáveis** (com sub-filtro **RET 1 / RET 2**) · **OWC** · **Refri**.
-- **Refri:** ainda sem pessoas cadastradas; o painel mostra um aviso.
+- Se uma área ficar sem pessoas, o painel mostra um aviso.
 - **Para incluir ou mudar alguém de área:** altere o campo `subarea` da pessoa no `index.html`, com um destes valores: `ENG. PACK`, `RET 1`, `RET 2`, `OWC` ou `REFRI`.
 
-**ENG. PACK** (12): Adriano Franciscao De Ananias, Anderson Miranda Dos Santos, Cauan Zeviani Honorio, Davi De Souza Dias, Francisco Anderson Moraes Gomes, Jonathan Gomes Ferreira De Andrade, Lisandro Da Silva Rocha, Mariana De Souza Pinto, Renan Dos Santos Cavalleiro, Renato Mangia Da Silva, Robert Leonardo Carreiro De Barros, Vinicius Lourenco Bardi
+**ENG. PACK** (12): Adriano Franciscao De Ananias, Anderson Miranda Dos Santos, Cauan Zeviani Honorio, Davi De Souza Dias, Francisco Anderson Moraes Gomes, Lisandro Da Silva Rocha, Mariana De Souza Pinto, Renan De Oliveira Dos Santos, Renan Dos Santos Cavalleiro, Renato Mangia Da Silva, Robert Leonardo Carreiro De Barros, Vinicius Lourenco Bardi
 
 **RET 1** (8): Anderson Carvalho Marins, Denilton Bahiense De Souza, Edson De Barros Pereira, Luis Claudio Batista De Carvalho, Luiz Ricardo Medeiros, Pamella Cristina Gonzaga Nascimento Nazareth, Renato Paulinha Machado Assis, Thais Wilhelm Caldas
 
-**RET 2** (10): Alessandro Araujo De Lima, Bruno De Oliveira Dias, Caique Bortoluci Bastos, Carlos Alberto Lucio Da Rocha, Joao Rafael Moura Sarte, Laercio Da Silva, Paulo Cesar Santos De Almeida, Ravardier Vargas Antunes Junior, Renan De Oliveira Dos Santos, Rodrigo De Oliveira Silva
+**RET 2** (9): Alessandro Araujo De Lima, Bruno De Oliveira Dias, Caique Bortoluci Bastos, Carlos Alberto Lucio Da Rocha, Joao Rafael Moura Sarte, Laercio Da Silva, Paulo Cesar Santos De Almeida, Ravardier Vargas Antunes Junior, Rodrigo De Oliveira Silva
 
 **OWC** (13): Adriano De Freitas Pessoa, Anderson Carlos Da Silva Rezende, Carlos Felipe Duarte Coelho, Carol Cristine Da Silva, Guilherme Sabino Da Silva Vieira, Gustavo Rodrigues Da Costa, Ian Olivier Kusakawa Shiba, Jessica Gomes Da Silva, Jonathan Da Silva Santana, Leonardo Henrique Da Silva Alarcao, Luis Antonio Goncalves Da Silva Filho, Paulo Francisco Nascimento, Susan Melo Da Rocha
 
+**REFRI** (5): Claudio Jose Da Silva Alvarez, Fabiano Lemos De Melo, Higor Sampaio Rodrigues, Leandro Leite Ferraz, Marcelo Lazari Alves
+
 **Observações de cadastro:**
-- **Não encontrados no Guardian (F. Rio Janeiro):** Pamella, Jonathan Gomes Ferreira de Andrade, Renato Mangia e Robert Leonardo Carreiro de Barros.
+- **Não encontrados no Guardian (F. Rio Janeiro):** Pamella, Renato Mangia e Robert Leonardo Carreiro de Barros.
 - **No Guardian, várias pessoas não são do tipo Supervisor:**
-  - Analista: Carlos Alberto, Carol Cristine e Davi;
+  - Analista: Carlos Alberto, Carol Cristine, Davi e Higor;
   - Punta Estrella: Laercio e Paulo Francisco;
   - Operación Tercero: Jonathan Santana e Lisandro;
   - Operación/Téc. Área: Anderson Miranda e Mariana.
   - Por isso, use sempre **Tipo de usuario = Todos**.
-- **Sem base de DTO de Packaging:** Renan de Oliveira dos Santos e Jonathan Gomes Ferreira de Andrade.
-- **Sem rotina de monitoramento em dez/26:** Jonathan Gomes, Leonardo Alarcão, Renato Mangia e Paulo Cesar. Jonathan Gomes também não tem usuário no Interaction Log.
-- **Filtro "Usuário" do Interaction Log:** agora tem as 42 pessoas que têm usuário (44 selecionados no total).
+- **Sem base de DTO de Packaging:** Renan de Oliveira dos Santos.
+- **Sem rotina de monitoramento em dez/26:** Leonardo Alarcão, Renato Mangia e Paulo Cesar.
+- **Filtro "Usuário" do Interaction Log:** tem as 47 pessoas (49 selecionados no total).
 
 ---|---|
 | Alessandro Araujo de Lima | |
@@ -159,6 +161,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 16/12/2026 | Novo visual: aba Ranking, Gerencial por blocos, DTO até 10/20, sem Renan, sem WhatsApp |
 | 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
 | 16/12/2026 | **Packaging todo (43 pessoas)** com filtro de Área (ENG Pack, Retornáveis RET 1/RET 2, OWC, Refri). Guardian, monitoramento e ações atualizados em 16/12 |
+| 16/12/2026 | **Lista revisada (47 pessoas):** entram 5 de Refri (Claudio Jose, Fabiano, Higor, Leandro Ferraz, Marcelo Lazari); Renan de Oliveira vai para ENG. PACK; sai Jonathan Gomes Ferreira de Andrade |
 | 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
