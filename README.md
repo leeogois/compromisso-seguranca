@@ -1,0 +1,136 @@
+# Painel de Compromissos de Segurança – Packaging RJ
+
+Painel em HTML (feito para celular) com os compromissos de segurança individuais e gerenciais da liderança de **Packaging – Cervejaria Rio de Janeiro (F. RIO JANEIRO)**.
+
+- **Site:** https://leeogois.github.io/compromisso-seguranca/
+- **Arquivo do painel:** `index.html`. É um arquivo único, sem dependências, e abre offline.
+- **Dados:** foto do dia em que foram extraídos do Power BI. Eles não se atualizam sozinhos.
+
+> Este documento guarda tudo o que foi definido na construção. As próximas **regras de atualização** devem ser escritas na seção "Regras de atualização", no fim.
+
+---
+
+## 1. Pessoas acompanhadas (17)
+
+| Nome no painel | Como aparece nas bases (observações) |
+|---|---|
+| Alessandro Araujo de Lima | |
+| Anderson Carvalho Marins | |
+| Bruno de Oliveira Dias | |
+| Caique Bortoluci Bastos | DTO e Monitoramento com "BORTOLUCI" (um L só) |
+| Carlos Alberto Lucio da Rocha | No Guardian é tipo **Analista**, e o nome usa espaços "invisíveis" (caractere 160) |
+| Denilton Bahiense de Souza | |
+| Edson de Barros Pereira | |
+| João Rafael Moura Sarte | Nas bases aparece sem acento: "JOAO" |
+| Laercio da Silva | No Guardian é tipo **Punta Estrella** |
+| Luis Claudio Batista de Carvalho | |
+| Luiz Ricardo Medeiros | |
+| Pamella Cristina Gonzaga Nascimento Nazareth | **Não encontrada no Guardian** de F. Rio Janeiro |
+| Paulo Cesar Santos de Almeida | Sem rotina de monitoramento em 12/26 |
+| Ravardier Vargas Antunes Junior | |
+| Renato Paulinha Machado Assis | |
+| Rodrigo de Oliveira Silva | |
+| Thais Wilhelm Caldas | |
+
+Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial, e Renan de Oliveira dos Santos, que não aparece na base de DTO de Packaging.
+
+---
+
+## 2. Compromissos e regras atuais
+
+### 2.1 DTO de Segurança (OWD)
+- **Meta:** 2 DTOs no mês. **DTO 1 até o dia 10** e **DTO 2 até o dia 20**. No início os prazos eram os dias 07 e 15 e depois foram alterados.
+- O DTO 1 é o primeiro DTO concluído no mês. O DTO 2 é o segundo.
+- **Status possíveis:**
+  - realizado no prazo;
+  - realizado com atraso;
+  - vence hoje;
+  - faltam X dias;
+  - vencido;
+  - não encontrado (n/e).
+- O painel também mostra OWD previstos, executados, com saída e com ação IAL.
+- **Saída** é a coluna "# OWD Saída": OWD que gerou saída, ou seja, um desvio.
+
+### 2.2 Monitoramento de Segurança
+- **Meta:** 1 monitoramento por semana (segunda a domingo), com **pelo menos 1 ação criada**.
+- **Semanas de dez/26:**
+  - S1: 01 a 06/12
+  - S2: 07 a 13/12
+  - S3: 14 a 20/12
+  - S4: 21 a 27/12
+  - S5: 28 a 31/12
+- Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
+- **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close.
+
+### 2.3 Guardian
+- **Meta:** **2 atos inseguros + 2 reconhecimentos** no mês.
+- Relatos acima da meta contam como cumprido, sem bônus.
+
+### 2.4 Aderência geral
+- É a média de DTO, Monitoramento e Guardian.
+- Um bloco "não encontrado" (n/e) fica fora da média.
+
+---
+
+## 3. Fontes (Power BI – app SAZ)
+
+| Bloco | Relatório e página | Filtros |
+|---|---|---|
+| DTO | G&G - DTO - Relatório → **Plant Level** (`reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/e0ab0e7eb15a3acd4653`) | Unidade **Rio de Janeiro** · Departamento & Area **PACKAGING** · Data Programada **mês atual (ex.: 202612)** · botão **Safety Commitment** |
+| Monitoramento – visão geral | Monitoreos de Seguridad SAZ → **Visión Unidad** (`reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e`) | Planta **F. RIO JANEIRO** · Posición **todas** · Año Mes **mês atual (ex.: Dic/26)** · Nome: **Selecionar tudo** |
+| Monitoramento – semanas | Monitoreos de Seguridad SAZ → **Detalles por persona** (`.../8b318a6a71cb23059e8b`) | Planta **F. RIO JANEIRO** · Año Mes **mês atual** |
+| Ações abertas | Tabela de ações da página Visión Unidad | Coluna "Días desde que se abrió la acción" maior que 80; o criador ou o responsável é a pessoa |
+| Guardian | Guardian Reporte by Adoption → **página Adoption / Todos** (`reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection`) | Unidade **F. RIO JANEIRO** · Tipo de usuario **Todos** · Mes/Año **mês atual** |
+
+Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/...?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi`
+
+### Cuidados na extração (erros já encontrados)
+- **Compare nomes sem acento, em maiúsculas e trocando qualquer tipo de espaço por espaço comum.** O caso do Carlos Alberto no Guardian quebrava a busca por causa do espaço "invisível".
+- **Use Tipo de usuario = Todos no Guardian.** Algumas pessoas não são Supervisor/Coordenador: o Carlos Alberto é Analista e o Laercio é Punta Estrella.
+- **Leia as tabelas do Power BI até o fim.** Elas são "virtualizadas": é preciso rolar a tabela inteira para ler todas as linhas.
+- **No relatório de Monitoramento, confira o filtro "Seleccione un nombre".** Ele pode vir com nomes pré-selecionados.
+- **A data de atualização de cada base aparece no topo do relatório.** Exemplo: DTO atualizado em 14/12 12:00, Guardian em 15/12.
+
+---
+
+## 4. Estrutura do painel (`index.html`)
+
+- **Abas:**
+  - **Individual:** filtro por nome;
+  - **Gerencial:** blocos, listas de pendências e alertas;
+  - **Ranking.**
+- **Filtros fixos:** Unidade (Cervejaria Rio de Janeiro), Área (Packaging), Mês e Pilar (Safety Commitment).
+- **Dados:** ficam no bloco `const DADOS = [...]`, um objeto por pessoa, com estes campos:
+  - `owd`: previstos, executado, saídas e ações IAL;
+  - `dtos[]`: data, documento, nome do documento, KPI, status, nota e ações;
+  - `mon`: monitoramentos feitos (datas), quantos tiveram ação e o total de ações;
+  - `guardian`: atos e reconhecimentos, ou `null` quando não encontrado;
+  - `acoes80[]`: ações abertas há mais de 80 dias.
+- **Parâmetros no topo do script:**
+  - `HOJE`: data de referência;
+  - `PRAZOS`: prazos do DTO 1 e do DTO 2;
+  - `LIMITE_DIAS_ACAO`: 80;
+  - `META_GUARDIAN`: atos e reconhecimentos;
+  - `SEMANAS`: semanas do mês.
+
+---
+
+## 5. Histórico
+
+| Data | O que mudou |
+|---|---|
+| 15/12/2026 | Primeira versão (5 pessoas): DTO, Monitoramento e Guardian |
+| 15/12/2026 | Ampliado para 18 pessoas; Guardian trocado para a base Adoption; botões de WhatsApp |
+| 15/12/2026 | Publicado no GitHub Pages |
+| 16/12/2026 | Novo visual: aba Ranking, Gerencial por blocos, DTO até 10/20, sem Renan, sem WhatsApp |
+| 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
+
+---
+
+## 6. Regras de atualização
+
+_(a definir)_
+
+- Frequência:
+- Quem atualiza:
+- Passo a passo:
