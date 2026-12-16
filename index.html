@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Painel de Compromissos – Packaging RJ</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e4e7ec;
+    --brand:#c8102e; --brand2:#f2b705;
+    --ok:#1f9d55; --ok-bg:#e6f6ec; --warn:#d98b00; --warn-bg:#fff4dc;
+    --bad:#d64545; --bad-bg:#fde8e8; --info:#2b6cb0; --info-bg:#e7f0fb; --off:#c3c8d2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+  header{background:linear-gradient(135deg,var(--brand),#8e0b20);color:#fff;padding:18px 16px 56px}
+  header h1{font-size:18px;font-weight:700}
+  header p{font-size:12px;opacity:.85;margin-top:2px}
+  .wrap{max-width:720px;margin:-44px auto 0;padding:0 12px}
+  .tabs{display:flex;background:var(--card);border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tabs button{flex:1;border:0;background:none;padding:10px;font-size:14px;font-weight:600;color:var(--muted);border-radius:9px;cursor:pointer}
+  .tabs button.active{background:var(--brand);color:#fff}
+  .filters{background:var(--card);border-radius:12px;padding:12px;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .filters label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .filters select{width:100%;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  .full{grid-column:1/-1}
+  .section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:20px 4px 8px;display:flex;align-items:center;gap:6px}
+  .section-title .n{background:var(--brand);color:#fff;border-radius:6px;padding:1px 7px;font-size:11px}
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:10px}
+  .person{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--brand2);color:#3a2a00;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .person h2{font-size:16px}
+  .person small{color:var(--muted);font-size:12px}
+  .score{margin-left:auto;text-align:right}
+  .score b{font-size:22px}
+  .score small{display:block}
+  .commit{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .commit h3{font-size:15px}
+  .commit p{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:20px;white-space:nowrap}
+  .ok{background:var(--ok-bg);color:var(--ok)} .warn{background:var(--warn-bg);color:var(--warn)}
+  .bad{background:var(--bad-bg);color:var(--bad)} .info{background:var(--info-bg);color:var(--info)}
+  .off{background:#eef0f3;color:var(--muted)}
+  .bar{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .doc{margin-top:10px;padding:10px;background:var(--bg);border-radius:8px;font-size:12px;line-height:1.45}
+  .doc span{color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .kpi small{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .kpi b{display:block;font-size:24px;margin-top:4px}
+  .kpi span{font-size:11px;color:var(--muted)}
+  .owd{display:flex;gap:8px;margin-top:10px}
+  .owd div{flex:1;background:var(--bg);border-radius:10px;padding:10px 4px;text-align:center}
+  .owd b{font-size:22px;display:block}
+  .owd small{font-size:11px;color:var(--muted)}
+  .weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+  .wk{border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;line-height:1.3}
+  .wk b{display:block;font-size:13px}
+  .wk .ic{font-size:16px;display:block;margin:2px 0}
+  .act{border-left:4px solid var(--bad);background:var(--bad-bg);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;line-height:1.45}
+  .act b{font-size:13px}
+  .act span{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-size:10px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 3px;border-bottom:1px solid var(--line)}
+  td{padding:9px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td small{display:block;color:var(--muted);font-size:11px}
+  td.c,th.c{text-align:center}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+  .alert{border-left:4px solid var(--bad)}
+  .alert li{font-size:13px;margin:6px 0 0 16px}
+  .legend{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .src{font-size:11px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+  .src a{color:var(--info)}
+  .hidden{display:none}
+  .wa{display:flex;gap:8px;margin:16px 0 4px}
+  .wa button{flex:1;border:0;border-radius:10px;padding:12px 8px;font-size:14px;font-weight:700;background:#25d366;color:#fff;cursor:pointer}
+  .wa button.sec{flex:.6;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:9}
+  .stamp{background:var(--info-bg);color:var(--info);font-size:11px;text-align:center;padding:6px;border-radius:8px;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Painel de Compromissos de Segurança</h1>
+  <p id="hoje"></p>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button id="tInd" class="active" onclick="tab('ind')">Individual</button>
+    <button id="tGer" onclick="tab('ger')">Gerencial</button>
+  </div>
+
+  <div class="filters">
+    <div><label>Unidade</label>
+      <select id="fUnidade" onchange="render()"><option>Cervejaria Rio de Janeiro</option></select></div>
+    <div><label>Área</label>
+      <select id="fArea" onchange="render()"><option>Packaging</option></select></div>
+    <div><label>Mês</label>
+      <select id="fMes" onchange="render()"><option value="2026-12">Dezembro/2026</option></select></div>
+    <div><label>Pilar</label>
+      <select id="fPilar" onchange="render()"><option>Safety Commitment</option></select></div>
+    <div class="full" id="boxNome"><label>Nome</label>
+      <select id="fNome" onchange="render()"></select></div>
+  </div>
+  <div class="stamp">📊 Dados reais do Power BI<br>DTO: base de 14/12/2026 12:00 · Monitoramento e Guardian: base de 15/12/2026</div>
+
+  <div id="vInd"></div>
+  <div id="vGer" class="hidden"></div>
+
+  <p class="src">Fontes:<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/0296563845d052b77a0d?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">1 · G&amp;G DTO / OWD SAZ</a> (Plant Level · Rio de Janeiro · Packaging · 202612 · Safety Commitment)<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">2 · Monitoreos de Seguridad SAZ</a> (Visión Unidad + Detalles por persona · F. Rio Janeiro · Dic/26)<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">3 · Guardian Reporte by Adoption</a> (Adoption · F. Rio Janeiro · 12/26 · tabela por usuário)</p>
+</div>
+
+<script>
+// ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
+const HOJE = new Date(2026,11,15);
+const PRAZOS = {dto1:7, dto2:15};
+const LIMITE_DIAS_ACAO = 80;
+const META_GUARDIAN = {atos:2, recon:2};
+
+// Semanas do mês (seg–dom), como no Power BI
+const SEMANAS = [
+  {n:1, ini:"2026-12-01", fim:"2026-12-06"},
+  {n:2, ini:"2026-12-07", fim:"2026-12-13"},
+  {n:3, ini:"2026-12-14", fim:"2026-12-20"},
+  {n:4, ini:"2026-12-21", fim:"2026-12-27"},
+  {n:5, ini:"2026-12-28", fim:"2026-12-31"},
+];
+
+const DADOS = [
+ {
+  "nome": "Alessandro Araujo de Lima",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505305",
+    "nomeDoc": "CRJ - Retornáveis - Acesso a trechos críticos na interface linha x logística (Red Zone)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 1
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 4,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Anderson Carvalho Marins",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-508984",
+    "nomeDoc": "CRJ - L543 - Despaletizadora KUKA - Orientações para acesso seguro",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 93.8,
+    "acoes": 1
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-04"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "id": "13787078",
+    "papel": "Criador",
+    "outro": "Rogerio Gomes da Silva (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 82,
+    "status": "Not started",
+    "desc": "Garrafas caídas dentro da área da paletizadora, paletes espalhados no entorno",
+    "reuniao": "Produtividade L543"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Bruno de Oliveira Dias",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505028",
+    "nomeDoc": "CRJ - RET - Enchedora Sidel - Scrubbing",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 48.0,
+    "acoes": 2
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Caique Bortoluci Bastos",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506376",
+    "nomeDoc": "CRJ - L502 - Segurança - Procedimento de bloqueio - Enchedora",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 62.7,
+    "acoes": 4
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "id": "11688071",
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "18/02/2026",
+    "venc": "30/12/2026",
+    "dias": 300,
+    "status": "Requested to close",
+    "desc": "Realizar a limpeza do fosso da lavadora da 505 na próxima oportunidade de grandes paradas",
+    "reuniao": "SAC CRJ"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Carlos Alberto Lucio da Rocha",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-503068",
+    "nomeDoc": "CRJ - Descarregamento de carretas de Soda Cáustica (Parque de Soda/ETEI)",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 96.5,
+    "acoes": 0
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Denilton Bahiense de Souza",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-500380",
+    "nomeDoc": "CRJ - L503 - Lavadora de garrafas San Martin - Qualidade",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 72.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505870",
+    "nomeDoc": "CRJSEG - Treinamento de Substâncias Perigosas",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 1,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 2
+  },
+  "acoes80": [
+   {
+    "id": "13796305",
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "30/11/2026",
+    "dias": 81,
+    "status": "Requested to close",
+    "desc": "Repor os cadeados de bloqueio da desencaixotadora",
+    "reuniao": "Produtividade 503"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Edson de Barros Pereira",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506734",
+    "nomeDoc": "CRJ - L501 - Procedimentos de Segurança",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 89.3,
+    "acoes": 1
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 4
+ },
+ {
+  "nome": "João Rafael Moura Sarte",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509377",
+    "nomeDoc": "CRJ - 505 - Enchedora Sidel - Assepsia diária",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 32.0,
+    "acoes": 4
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-12"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 6,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Laercio da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 5
+  },
+  "acoes80": [
+   {
+    "id": "13711084",
+    "papel": "Criador",
+    "outro": "Anderson Miranda dos Santos (responsável)",
+    "criacao": "16/09/2026",
+    "venc": "31/12/2026",
+    "dias": 90,
+    "status": "Not started",
+    "desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Luis Claudio Batista de Carvalho",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "id": "13796463",
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "Not started",
+    "desc": "Revisar procedimento de LOTOTO do transportador de palete",
+    "reuniao": "Produtividade 501"
+   },
+   {
+    "id": "13796464",
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "Not started",
+    "desc": "Revisar procedimento de LOTOTO do magazine de paletes",
+    "reuniao": "Produtividade 501"
+   },
+   {
+    "id": "13796466",
+    "papel": "Criador",
+    "outro": "José Ricardo Bruno Machado (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "In progress",
+    "desc": "Repor proteção de ventoinhas dos transportadores de paletes",
+    "reuniao": "Produtividade 501"
+   },
+   {
+    "id": "13796467",
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "Not started",
+    "desc": "Completar cadeados faltantes do bloqueio múltiplo",
+    "reuniao": "Produtividade 501"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Luiz Ricardo Medeiros",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507791",
+    "nomeDoc": "CRJ - L506 - Lavadora Sanmartin - Retirada e colocação de pentes",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502757",
+    "nomeDoc": "CRJ - L506 - Lavadora de garrafas San Martin - Anomalias e soluções",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-08"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Pamella Cristina Gonzaga Nascimento Nazareth",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509255",
+    "nomeDoc": "CRJ - L501 - Segurança - Procedimento de bloqueio - Subconjuntos",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 93.3,
+    "acoes": 0
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Paulo Cesar Santos de Almeida",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": 0,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "id": "13765077",
+    "papel": "Criador",
+    "outro": "Anderson Miranda dos Santos (responsável)",
+    "criacao": "22/09/2026",
+    "venc": "10/12/2026",
+    "dias": 84,
+    "status": "Not started",
+    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542",
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Ravardier Vargas Antunes Junior",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-500133",
+    "nomeDoc": "CRJ - L505 - Encaixotadora Kettner - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 90.6,
+    "acoes": 1
+   }
+  ],
+  "mon": {
+   "feitos": [
+    "2026-12-09"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Renan de Oliveira dos Santos",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": null,
+  "dtos": [],
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 4
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Renato Paulinha Machado Assis",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": 0,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "id": "13794534",
+    "papel": "Criador",
+    "outro": "André Monteiro Souza (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 82,
+    "status": "In progress",
+    "desc": "Instalar fixação nas portas frontais da ROT 01",
+    "reuniao": "Semanal de Segurança e MAMB Retornáveis"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Rodrigo de Oliveira Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Thais Wilhelm Caldas",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 4,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ }
+];
+
+// Totais da área (DTO – Packaging RJ, 202612, Safety Commitment)
+const AREA = {lideres:53, lideresExec:16, previstos:106, executado:55, saidas:42, acoesIAL:34};
+
+// ====== REGRAS ======
+const D = s => new Date(s+"T00:00");
+function statusDTO(dto, diaPrazo, mes){
+  const [a,m] = mes.split('-').map(Number);
+  const prazo = new Date(a,m-1,diaPrazo);
+  if(dto) return D(dto.data)<=prazo ? {txt:"Realizado no prazo",cls:"ok",pts:1,cor:"var(--ok)"}
+                                    : {txt:"Realizado com atraso",cls:"warn",pts:.5,cor:"var(--warn)"};
+  if(HOJE>prazo) return {txt:"Vencido",cls:"bad",pts:0,cor:"var(--bad)"};
+  const dias = Math.round((prazo-HOJE)/864e5);
+  return dias===0 ? {txt:"Vence hoje",cls:"bad",pts:0,cor:"var(--bad)"}
+                  : {txt:`Faltam ${dias} dia(s)`,cls:"info",pts:0,cor:"var(--info)"};
+}
+// 1 monitoramento por semana
+function statusSemanas(p){
+  return SEMANAS.map(s=>{
+    const feito = p.mon.feitos.find(d=>d>=s.ini && d<=s.fim);
+    if(feito) return {...s, st:"ok", ic:"✅", txt:fmt(feito)};
+    if(D(s.fim) < HOJE) return {...s, st:"bad", ic:"❌", txt:"não feito"};
+    if(D(s.ini) <= HOJE) return {...s, st:"info", ic:"⏳", txt:"até "+fmt(s.fim)};
+    return {...s, st:"off", ic:"·", txt:"futura"};
+  });
+}
+const fmt = d => d ? d.split('-').reverse().slice(0,2).join('/') : "—";
+const ini = n => n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(p=>p[0]).join('');
+const $ = id => document.getElementById(id);
+const dtosOrd = p => [...p.dtos].sort((a,b)=>a.data.localeCompare(b.data));
+const corPct = v => v>=100?'var(--ok)':v>=50?'var(--warn)':'var(--bad)';
+const filtrados = () => DADOS.filter(p=>p.unidade===$('fUnidade').value && p.area===$('fArea').value && p.mes===$('fMes').value);
+
+function calc(p){
+  const [d1,d2]=dtosOrd(p);
+  const s1=statusDTO(d1,PRAZOS.dto1,p.mes), s2=statusDTO(d2,PRAZOS.dto2,p.mes);
+  const sem=statusSemanas(p);
+  const vencidas=sem.filter(s=>s.st==='ok'||s.st==='bad');           // semanas já fechadas ou feitas
+  const monOk=sem.filter(s=>s.st==='ok').length;
+  const semAcao=Math.max(p.mon.feitos.length-p.mon.comAcoes,0);
+  const monCump=Math.max(monOk-semAcao,0);                           // semana só conta se teve ação
+  const monPct = vencidas.length? Math.round(monCump/vencidas.length*100):100;
+  const dtoNE = p.owd===null;
+  const dtoPct = dtoNE? null : Math.round((s1.pts+s2.pts)/2*100);
+  const g=p.guardian;
+  const gPct = g? Math.round((Math.min(g.atos,META_GUARDIAN.atos)+Math.min(g.recon,META_GUARDIAN.recon))/(META_GUARDIAN.atos+META_GUARDIAN.recon)*100) : null;
+  const gOk = g? (g.atos>=META_GUARDIAN.atos && g.recon>=META_GUARDIAN.recon) : null;
+  const partes=[monPct].concat(dtoPct===null?[]:[dtoPct]).concat(gPct===null?[]:[gPct]);
+  if(dtoNE){ s1.cls=s2.cls='off'; s1.cor=s2.cor='var(--off)'; s1.txt=s2.txt='n/e'; }
+  return {d1,d2,s1,s2,sem,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
+}
+
+// ====== INDIVIDUAL ======
+function renderInd(){
+  const p = filtrados().find(x=>x.nome===$('fNome').value);
+  if(!p){ $('vInd').innerHTML='<div class="card">Sem dados para o filtro.</div>'; return; }
+  const c = calc(p);
+  const blocoDTO = (t,s,d,pz)=>`
+    <div class="card">
+      <div class="commit">
+        <div><h3>${t} – até dia ${String(pz).padStart(2,'0')}</h3><p>Concluído em: <b>${d?fmt(d.data):'—'}</b></p></div>
+        <span class="badge ${s.cls}">${s.txt}</span>
+      </div>
+      <div class="bar"><i style="width:${s.pts*100||6}%;background:${s.cor}"></i></div>
+      ${d?`<div class="doc"><b>${d.doc}</b> · ${d.nomeDoc}<br>
+        <span>KPI: ${d.kpi} · Nota: ${d.nota.toFixed(1).replace('.',',')}% · ${d.status==='passed'?'✅ passed':'⚠️ failed'} · ${d.acoes} ação(ões) criada(s)</span></div>`:''}
+    </div>`;
+  const acoesOk = p.mon.feitos.length===0 ? null : p.mon.comAcoes>=p.mon.feitos.length;
+  $('vInd').innerHTML = `
+    <div class="section-title">Resumo</div>
+    <div class="card person">
+      <div class="avatar">${ini(p.nome)}</div>
+      <div><h2>${p.nome}</h2><small>${p.cargo} · ${p.area} · Rio de Janeiro</small></div>
+      <div class="score"><b style="color:${corPct(c.geral)}">${c.geral}%</b><small>aderência geral</small></div>
+    </div>
+
+    <div class="section-title"><span class="n">1</span> DTOs de Segurança</div>
+    ${c.dtoNE?`<div class="card"><div class="commit"><div><h3>Não encontrado</h3><p>Nome não aparece na base de DTO de Packaging RJ (Plant Level · 202612)</p></div><span class="badge off">n/e</span></div></div>`:`
+    ${blocoDTO("DTO 1",c.s1,c.d1,PRAZOS.dto1)}
+    ${blocoDTO("DTO 2",c.s2,c.d2,PRAZOS.dto2)}
+    <div class="card">
+      <div class="commit"><div><h3>OWD no mês</h3><p>Safety Commitment · Dezembro/2026</p></div></div>
+      <div class="owd">
+        <div><b>${p.owd.previstos}</b><small>Previstos</small></div>
+        <div><b>${p.owd.executado}</b><small>Executados</small></div>
+        <div><b>${p.owd.saidas}</b><small>Com saída</small></div>
+        <div><b>${p.owd.acoesIAL}</b><small>Saída c/ ação IAL</small></div>
+      </div>
+    </div>`}
+
+    <div class="section-title"><span class="n">2</span> Monitoramento de Segurança</div>
+    <div class="card">
+      <div class="commit">
+        <div><h3>1 por semana · com ação</h3><p>${p.mon.rotina}</p></div>
+        <span class="badge ${c.monPct>=100?'ok':c.monPct>=50?'warn':'bad'}">${c.monCump}/${c.monDevidos} semanas</span>
+      </div>
+      <div class="weeks">
+        ${c.sem.map(s=>`<div class="wk ${s.st}"><b>S${s.n}</b><span class="ic">${s.ic}</span>${s.txt}</div>`).join('')}
+      </div>
+      <div class="owd">
+        <div><b>${p.mon.feitos.length}</b><small>Realizados</small></div>
+        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${p.mon.comAcoes}/${p.mon.feitos.length}</b><small>Com ação criada</small></div>
+        <div><b>${p.mon.totalAcoes ?? '—'}</b><small>Ações criadas</small></div>
+      </div>
+      ${c.semAcao?`<p style="font-size:12px;color:var(--bad);margin-top:8px">⚠️ ${c.semAcao} monitoramento(s) sem ação criada – não conta como semana cumprida.</p>`:''}
+    </div>
+
+    <div class="card">
+      <div class="commit">
+        <div><h3>Ações abertas há mais de ${LIMITE_DIAS_ACAO} dias</h3><p>Onde é responsável ou foi quem abriu</p></div>
+        <span class="badge ${p.acoes80.length?'bad':'ok'}">${p.acoes80.length?p.acoes80.length+' ação(ões)':'Nenhuma ✓'}</span>
+      </div>
+      ${p.acoes80.map(a=>`<div class="act"><b>#${a.id} · ${a.dias} dias</b> · ${a.status}<br>
+        ${a.desc}<br>
+        <span>Você é: <b>${a.papel}</b> · ${a.outro}<br>Criada ${a.criacao} · Vencimento ${a.venc} · ${a.reuniao}</span></div>`).join('')}
+      ${p.acoes90Ind?`<div class="act"><b>Indicador do Power BI: ${p.acoes90Ind} ação(ões) abertas há mais de 90 dias como responsável</b><br><span>O detalhe não aparece na lista de ações do relatório – conferir no Power BI.</span></div>`:''}
+    </div>
+
+    <div class="section-title"><span class="n">3</span> Cumprimento Guardian</div>
+    <div class="card">
+      <div class="commit">
+        <div><h3>${META_GUARDIAN.atos} atos inseguros + ${META_GUARDIAN.recon} reconhecimentos</h3><p>Relatos no Guardian · Dezembro/2026</p></div>
+        <span class="badge ${p.guardian===null?'off':c.gOk?'ok':'bad'}">${p.guardian===null?'Não encontrado':c.gOk?'Cumprido ✓':'Pendente'}</span>
+      </div>
+      ${p.guardian===null?`<div class="doc"><span>Nome não localizado no relatório do Guardian para F. Rio Janeiro em 12/26. Verificar cadastro/unidade no Guardian.</span></div>`:`
+      <div class="owd">
+        ${[['Atos inseguros',p.guardian.atos,META_GUARDIAN.atos],['Reconhecimentos',p.guardian.recon,META_GUARDIAN.recon]].map(([t,v,m])=>`
+        <div><b style="color:${v>=m?'var(--ok)':'var(--bad)'}">${v}<span style="font-size:13px;color:var(--muted)">/${m}</span></b><small>${t}</small>
+        <div class="bar" style="margin:6px 8px 0"><i style="width:${Math.min(v/m,1)*100||4}%;background:${v>=m?'var(--ok)':'var(--bad)'}"></i></div></div>`).join('')}
+      </div>
+      ${!c.gOk?`<p style="font-size:12px;color:var(--muted);margin-top:8px">Faltam: ${[Math.max(META_GUARDIAN.atos-p.guardian.atos,0)?Math.max(META_GUARDIAN.atos-p.guardian.atos,0)+' ato(s) inseguro(s)':null, Math.max(META_GUARDIAN.recon-p.guardian.recon,0)?Math.max(META_GUARDIAN.recon-p.guardian.recon,0)+' reconhecimento(s)':null].filter(Boolean).join(' e ')}</p>`:''}`}
+    </div>
+    <div class="wa">
+      <button onclick="enviarWA(textoPessoa('${p.nome}'))">📲 Enviar no WhatsApp</button>
+      <button class="sec" onclick="copiar(textoPessoa('${p.nome}'))">📋 Copiar texto</button>
+    </div>`;
+}
+
+// ====== GERENCIAL ======
+function renderGer(){
+  const L = filtrados();
+  const st = L.map(p=>({p, c:calc(p)}));
+  const ok1 = st.filter(x=>x.c.s1.cls==='ok').length, ok2 = st.filter(x=>x.c.s2.cls==='ok').length;
+  const monOkTot = st.reduce((a,x)=>a+x.c.monCump,0), monDevTot = st.reduce((a,x)=>a+x.c.monDevidos,0);
+  const ac80 = st.flatMap(x=>x.p.acoes80.map(a=>({...a, pessoa:x.p.nome})));
+  const ac90i = st.reduce((a,x)=>a+(x.p.acoes90Ind||0),0);
+  const ader = Math.round(st.reduce((a,x)=>a+x.c.geral,0)/L.length);
+  const dot = (cor,t) => `<span class="dot" style="background:${cor}" title="${t||''}"></span>`;
+  const pc = (a,b)=> b? (a/b*100).toFixed(1).replace('.',',')+'%' : '—';
+  const pend = st.map(x=>{
+    const it=[];
+    if(x.c.dtoNE) it.push('DTO: nome não encontrado na base');
+    if(x.c.s1.cls==='bad') it.push('DTO 1 '+x.c.s1.txt.toLowerCase());
+    if(x.c.s2.cls==='bad') it.push('DTO 2 '+x.c.s2.txt.toLowerCase());
+    const falt = x.c.sem.filter(s=>s.st==='bad').map(s=>'S'+s.n);
+    if(falt.length) it.push('monitoramento não feito em '+falt.join(', '));
+    if(x.c.semAcao) it.push(x.c.semAcao+' monitoramento(s) sem ação');
+    if(x.p.acoes80.length) it.push(x.p.acoes80.length+' ação(ões) > '+LIMITE_DIAS_ACAO+' dias');
+    if(x.p.acoes90Ind) it.push(x.p.acoes90Ind+' ação(ões) > 90 dias (indicador)');
+    if(x.p.guardian===null) it.push('Guardian: nome não encontrado');
+    else if(!x.c.gOk) it.push('Guardian '+x.p.guardian.atos+'/'+META_GUARDIAN.atos+' atos · '+x.p.guardian.recon+'/'+META_GUARDIAN.recon+' reconhec.');
+    return it.length?{nome:x.p.nome,it}:null;
+  }).filter(Boolean);
+  const semCor = s => ({ok:'var(--ok)',bad:'var(--bad)',info:'var(--info)',off:'var(--off)'}[s.st]);
+
+  $('vGer').innerHTML = `
+    <div class="section-title">Meu time (${L.length} pessoas)</div>
+    <div class="kpis">
+      <div class="kpi"><small>Aderência geral</small><b style="color:${corPct(ader)}">${ader}%</b><span>DTO + monitoramento + Guardian</span></div>
+      <div class="kpi"><small>DTO 1 / DTO 2 no prazo</small><b>${ok1} / ${ok2}</b><span>de ${L.length} pessoas</span></div>
+      <div class="kpi"><small>Monitoramentos</small><b>${monOkTot}/${monDevTot}</b><span>semanas cumpridas até hoje</span></div>
+      <div class="kpi"><small>Ações > ${LIMITE_DIAS_ACAO} dias</small><b style="color:${ac80.length?'var(--bad)':'var(--ok)'}">${ac80.length}</b><span>abertas no time${ac90i?' + '+ac90i+' (indicador >90d)':''}</span></div>
+      <div class="kpi"><small>Guardian cumprido</small><b>${st.filter(x=>x.c.gOk).length}/${L.length}</b><span>${META_GUARDIAN.atos} atos + ${META_GUARDIAN.recon} reconhec.</span></div>
+      <div class="kpi"><small>Relatos no mês</small><b>${st.reduce((a,x)=>a+(x.p.guardian?.atos||0),0)} / ${st.reduce((a,x)=>a+(x.p.guardian?.recon||0),0)}</b><span>atos / reconhecimentos</span></div>
+    </div>
+
+    ${pend.length?`<div class="section-title">Atenção</div>
+    <div class="card alert"><b style="font-size:14px">${pend.length} pessoa(s) com pendência</b>
+      <ul>${pend.map(x=>`<li><b>${x.nome.split(' ')[0]}</b>: ${x.it.join(' · ')}</li>`).join('')}</ul></div>`:''}
+
+    <div class="section-title">Detalhe por pessoa</div>
+    <div class="card" style="padding:8px 8px">
+      <table>
+        <tr><th>Nome</th><th class="c">DTO<br>1·2</th><th class="c">Monit.<br>S1·S2·S3</th><th class="c">Ações<br>&gt;80d</th><th class="c">Guardian<br>AI·Rec</th></tr>
+        ${st.sort((a,b)=>b.c.geral-a.c.geral).map(x=>`
+        <tr onclick="abrir('${x.p.nome}')" style="cursor:pointer">
+          <td>${x.p.nome.split(' ').slice(0,2).join(' ')}<small>${x.p.cargo} · ${x.c.geral}%</small></td>
+          <td class="c">${x.c.dtoNE?'<small>n/e</small>':dot(x.c.s1.cor,x.c.s1.txt)+' '+dot(x.c.s2.cor,x.c.s2.txt)}</td>
+          <td class="c">${x.c.sem.slice(0,3).map(s=>dot(semCor(s),'S'+s.n+' '+s.txt)).join(' ')}</td>
+          <td class="c"><b style="color:${(x.p.acoes80.length||x.p.acoes90Ind)?'var(--bad)':'var(--ok)'}">${x.p.acoes80.length+(x.p.acoes90Ind||0)}</b></td>
+          <td class="c">${x.p.guardian===null?'<small>n/e</small>':`<b style="color:${x.c.gOk?'var(--ok)':'var(--bad)'}">${x.p.guardian.atos}·${x.p.guardian.recon}</b>`}</td></tr>`).join('')}
+      </table>
+      <p class="legend">
+        ${dot('var(--ok)')} feito / no prazo &nbsp; ${dot('var(--warn)')} atrasado &nbsp; ${dot('var(--bad)')} vencido / não feito &nbsp; ${dot('var(--info)')} pendente no prazo<br>
+        Guardian: atos inseguros · reconhecimentos (meta 2·2) · n/e = não encontrado. Toque no nome para ver o individual.</p>
+    </div>
+
+    ${ac80.length?`<div class="section-title">Ações abertas &gt; ${LIMITE_DIAS_ACAO} dias</div>
+    <div class="card">${ac80.map(a=>`<div class="act"><b>${a.pessoa.split(' ')[0]} · #${a.id} · ${a.dias} dias</b> · ${a.status}<br>${a.desc}<br>
+      <span>${a.papel} · ${a.outro} · venc. ${a.venc}</span></div>`).join('')}</div>`:''}
+
+    <div class="section-title">Packaging RJ – área toda (DTO)</div>
+    <div class="kpis">
+      <div class="kpi"><small>Líderes executando</small><b>${AREA.lideresExec}/${AREA.lideres}</b><span>${pc(AREA.lideresExec,AREA.lideres)} dos líderes</span></div>
+      <div class="kpi"><small>OWD executados</small><b>${AREA.executado}/${AREA.previstos}</b><span>${pc(AREA.executado,AREA.previstos)} do previsto</span></div>
+      <div class="kpi"><small>% OWD com saída</small><b>${pc(AREA.saidas,AREA.executado)}</b><span>${AREA.saidas} OWDs com saída</span></div>
+      <div class="kpi"><small>% saída c/ ação IAL</small><b>${pc(AREA.acoesIAL,AREA.saidas)}</b><span>${AREA.acoesIAL} com ação</span></div>
+    </div>
+    <div class="wa">
+      <button onclick="enviarWA(textoTime())">📲 Enviar resumo do time no WhatsApp</button>
+      <button class="sec" onclick="copiar(textoTime())">📋 Copiar texto</button>
+    </div>`;
+}
+
+// ====== WHATSAPP ======
+const primeiro = n => n.split(' ')[0];
+const ic = cls => ({ok:'✅',warn:'🟡',bad:'❌',info:'⏳',off:'⚪'}[cls]||'');
+const icD = s => s.txt==='Vence hoje' ? '⏰' : ic(s.cls);
+function textoPessoa(nome){
+  const p=DADOS.find(x=>x.nome===nome), c=calc(p), L=[];
+  L.push(`*Compromissos de Segurança – Dez/26*`);
+  L.push(`👤 *${p.nome}* · aderência ${c.geral}%`);
+  L.push('');
+  L.push('*1. DTO*');
+  if(c.dtoNE) L.push('⚪ Não encontrado na base de DTO Packaging');
+  else { L.push(`${icD(c.s1)} DTO 1 (até 07): ${c.d1?fmt(c.d1.data):'não feito'}${c.s1.cls==='warn'?' – com atraso':''}`);
+         L.push(`${icD(c.s2)} DTO 2 (até 15): ${c.d2?fmt(c.d2.data):c.s2.txt.toLowerCase()}`); }
+  L.push('');
+  L.push('*2. Monitoramento (1/semana c/ ação)*');
+  L.push(c.sem.filter(s=>s.st!=='off').map(s=>`S${s.n} ${s.ic}`).join('  '));
+  if(c.semAcao) L.push(`⚠️ ${c.semAcao} monitoramento(s) sem ação criada`);
+  if(p.acoes80.length){ L.push(`🔴 Ações abertas > ${LIMITE_DIAS_ACAO} dias:`); p.acoes80.forEach(a=>L.push(`• #${a.id} (${a.dias}d) ${a.desc}`)); }
+  if(p.acoes90Ind) L.push(`🔴 ${p.acoes90Ind} ação(ões) > 90 dias (indicador Power BI)`);
+  L.push('');
+  L.push('*3. Guardian (2 atos + 2 reconhec.)*');
+  if(!p.guardian) L.push('⚪ Não encontrado no Guardian');
+  else L.push(`${c.gOk?'✅':'❌'} Atos ${p.guardian.atos}/2 · Reconhec. ${p.guardian.recon}/2`);
+  return L.join('\n');
+}
+function textoTime(){
+  const st=filtrados().map(p=>({p,c:calc(p)}));
+  const L=[`*Compromissos de Segurança – Packaging RJ – Dez/26*`, `📅 Atualizado em ${HOJE.toLocaleDateString('pt-BR')}`, ''];
+  L.push('Legenda: DTO1·DTO2 | Monit. S1·S2·S3 | Guardian AI/Rec');
+  L.push('');
+  st.sort((a,b)=>a.p.nome.localeCompare(b.p.nome)).forEach(x=>{
+    const d = x.c.dtoNE? '⚪⚪' : icD(x.c.s1)+icD(x.c.s2);
+    const m = x.c.sem.slice(0,3).map(s=>({ok:'✅',bad:'❌',info:'⏳',off:'⚪'}[s.st])).join('');
+    const g = x.p.guardian? `${x.p.guardian.atos}/${x.p.guardian.recon}${x.c.gOk?'✅':'❌'}` : 'n/e';
+    const extra=[]; if(x.c.semAcao) extra.push('monit. s/ ação'); const na=x.p.acoes80.length+(x.p.acoes90Ind||0); if(na) extra.push(`${na} ação(ões) antiga(s)`);
+    L.push(`*${primeiro(x.p.nome)} ${x.p.nome.split(' ').slice(-1)}*: ${d} | ${m} | ${g}${extra.length?' ⚠️ '+extra.join(', '):''}`);
+  });
+  const ac=st.flatMap(x=>x.p.acoes80.map(a=>`• ${primeiro(x.p.nome)} – #${a.id} (${a.dias}d): ${a.desc}`));
+  if(ac.length){ L.push(''); L.push(`🔴 *Ações abertas > ${LIMITE_DIAS_ACAO} dias*`); L.push(...ac); }
+  L.push(''); L.push('✅ ok · 🟡 feito com atraso · ⏰ vence hoje · ❌ não feito · ⏳ em andamento · ⚪ não encontrado');
+  return L.join('\n');
+}
+function enviarWA(t){ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank'); }
+function copiar(t){
+  const ok=()=>alertaCurto('Texto copiado ✓');
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok).catch(()=>fallback());
+  else fallback();
+  function fallback(){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');ok();}catch(e){} a.remove(); }
+}
+function alertaCurto(m){ const d=document.createElement('div'); d.textContent=m; d.className='toast'; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
+
+// ====== CONTROLE ======
+function tab(t){
+  $('tInd').classList.toggle('active',t==='ind'); $('tGer').classList.toggle('active',t==='ger');
+  $('vInd').classList.toggle('hidden',t!=='ind'); $('vGer').classList.toggle('hidden',t!=='ger');
+  $('boxNome').classList.toggle('hidden',t!=='ind');
+}
+function abrir(n){ $('fNome').value=n; render(); tab('ind'); window.scrollTo({top:0,behavior:'smooth'}); }
+function render(){ renderInd(); renderGer(); }
+
+$('fNome').innerHTML = DADOS.map(p=>`<option>${p.nome}</option>`).join('');
+$('hoje').textContent = 'Hoje: '+HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+render();
+</script>
+</body>
+</html>
