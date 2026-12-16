@@ -2931,6 +2931,8 @@ function textoWhats(){
   L.push('');
   com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'%'));
   sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'));
+  L.push('');
+  L.push('Para mais informações: '+LINK_PAINEL);
   return L.join('\n');
 }
 function abrirWhats(){
