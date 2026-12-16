@@ -90,7 +90,7 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
   - **O "com ação criada" da semana atual só é confirmado depois que o Power BI atualiza.** Até lá, o painel mostra esse monitoramento como "confirma na segunda" e não o marca como sem ação.
   - **Validação feita em 16/12:** na semana de 07 a 13/12, o Interaction Log trouxe as mesmas pessoas e datas do Power BI.
 - Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
-- **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close.
+- **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close. **Para as ações, use Año Mes = Selecionar tudo** (com o mês atual a tabela só traz ações que vencem no mês). O link de cada ação é o cadeado da coluna *IAL Link* (vai direto para a ação no Interaction Log).
   - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
   - **⚠️ Atenção:** de 81 a 90 dias. Fica em laranja; com 90 dias aparece o aviso "vira crítica amanhã".
   - **O painel não mostra o código da ação.** Mostra a **reunião** em que ela está, a descrição, o status e o botão **"Abrir ação no Interaction Log"**. O link vem da coluna "IAL Link" da tabela de ações.
@@ -162,6 +162,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 16/12/2026 | Guardian corrigido: Carlos Alberto 3/3 (Analista, espaço invisível no nome) e João Rafael 6/2 |
 | 16/12/2026 | **Packaging todo (43 pessoas)** com filtro de Área (ENG Pack, Retornáveis RET 1/RET 2, OWC, Refri). Guardian, monitoramento e ações atualizados em 16/12 |
 | 16/12/2026 | **Lista revisada (47 pessoas):** entram 5 de Refri (Claudio Jose, Fabiano, Higor, Leandro Ferraz, Marcelo Lazari); Renan de Oliveira vai para ENG. PACK; sai Jonathan Gomes Ferreira de Andrade |
+| 16/12/2026 | **Ações > 80 dias com link direto do Interaction Log (cadeado/IAL Link):** a busca agora usa *Año Mes = todos* na tabela de ações do Visión Unidad (com Dic/26 só apareciam ações com vencimento em dezembro). Saiu o bloco "Ver no Power BI"; 43 ações listadas, cada uma com seu link |
 | 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
