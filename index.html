@@ -127,6 +127,12 @@
   .src a{color:var(--info)}
   .hidden{display:none}
   /* ===== Ranking ===== */
+  .wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px 14px;border:0;border-radius:12px;background:#25d366;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .wa small{font-weight:500;opacity:.9;font-size:12px}
+  .waTxt{width:100%;min-height:260px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical;background:var(--bg,#f6f7f9);color:var(--ink)}
+  .waBtns{display:flex;gap:8px;margin-top:10px}
+  .waBtns button,.waBtns a{flex:1;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .waBtns a{background:#25d366;border-color:#25d366;color:#fff}
   .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
   .chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}
   .chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -2875,6 +2881,7 @@ function renderRank(){
 
   $('vRank').innerHTML = `
     <div class="chips">${Object.entries(CRITERIOS).map(([k,v])=>`<button class="${k===CRIT?'active':''}" onclick="setCrit('${k}')">${v.lb}</button>`).join('')}</div>
+    <button class="wa" onclick="abrirWhats()">📲 Gerar WhatsApp <small>· ranking ${CRITERIOS[CRIT].lb} · ${nomeFiltro()}</small></button>
 
     <div class="section-title">Pódio · ${CRITERIOS[CRIT].lb}</div>
     <div class="podium">${ordemPod.map(pod).join('')}</div>
@@ -2905,6 +2912,68 @@ function renderRank(){
       </div>`).join('')}
     </div>
     <p class="legend">Critério: ${CRITERIOS[CRIT].sub}. Cor: <span style="color:var(--ok)">■</span> 100% · <span style="color:var(--warn)">■</span> 50–99% · <span style="color:var(--bad)">■</span> abaixo de 50%. Toque no nome para ver o individual.</p>`;
+}
+
+// ====== WHATSAPP ======
+const LINK_PAINEL = 'https://leeogois.github.io/compromisso-seguranca/';
+function nomeFiltro(){ return SUB ? SUB : GRUPOS[GRUPO].lb; }
+function textoWhats(){
+  const st = filtrados().map(p=>({p,c:calc(p)}));
+  const val = x => x.c[CRIT];
+  const com = st.filter(x=>val(x)!==null).sort((a,b)=>val(b)-val(a) || a.p.nome.localeCompare(b.p.nome));
+  const sem = st.filter(x=>val(x)===null).sort((a,b)=>a.p.nome.localeCompare(b.p.nome));
+  com.forEach((x,i)=>{ x.pos = i && val(x)===val(com[i-1]) ? com[i-1].pos : i+1; });
+  const nm = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+  const ic = v => v===null?'⚪':v>=100?'🟢':v>=50?'🟡':'🔴';
+  const md = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||pos+'º');
+  const f = v => v===null?'n/e':v+'%';
+  const media = com.length ? Math.round(com.reduce((a,x)=>a+val(x),0)/com.length) : 0;
+  const sa = SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  const L = [];
+  L.push('*🦺 Compromissos de Segurança – '+nomeFiltro()+'*');
+  L.push('Cervejaria Rio de Janeiro · Dez/2026');
+  L.push('Atualizado em '+ATUALIZADO);
+  L.push('');
+  L.push('*🏆 Ranking – '+CRITERIOS[CRIT].lb+'*');
+  L.push('_'+CRITERIOS[CRIT].sub+'_');
+  L.push('');
+  com.forEach(x=>{
+    let l = md(x.pos)+' '+ic(val(x))+' *'+nm(x.p.nome)+'* – '+val(x)+'%';
+    if(CRIT==='geral') l += '  (DTO '+f(x.c.dtoPct)+' · Monit. '+f(x.c.monPct)+' · Guard. '+f(x.c.gPct)+')';
+    L.push(l);
+  });
+  sem.forEach(x=>L.push('– ⚪ '+nm(x.p.nome)+' – n/e (não encontrado na base)'));
+  L.push('');
+  L.push('📊 Média: *'+media+'%* · 🟢 100%: '+com.filter(x=>val(x)>=100).length+' de '+com.length+' · 🔴 abaixo de 50%: '+com.filter(x=>val(x)<50).length);
+  // pendências
+  const pMon = st.filter(x=>x.c.monPct<100).map(x=>nm(x.p.nome));
+  const pDto = st.filter(x=>x.c.dtoPct!==null && x.c.dtoFeitos<2).map(x=>nm(x.p.nome)+' ('+x.c.dtoFeitos+'/2)');
+  const pG = st.filter(x=>x.c.gOk===false).map(x=>nm(x.p.nome)+' ('+x.p.guardian.atos+'/'+META_GUARDIAN.atos+' atos · '+x.p.guardian.recon+'/'+META_GUARDIAN.recon+' recon.)');
+  const crit = st.reduce((a,x)=>a+nCrit(x.p),0);
+  L.push('');
+  L.push('*⚠️ Pendências*');
+  L.push('• Monitoramento da semana'+(sa?' S'+sa.n:'')+' ('+pMon.length+'): '+(pMon.join(', ')||'ninguém ✅'));
+  L.push('• DTO abaixo de 2 no mês ('+pDto.length+'): '+(pDto.join(', ')||'ninguém ✅'));
+  L.push('• Guardian incompleto ('+pG.length+'): '+(pG.join(', ')||'ninguém ✅'));
+  if(crit) L.push('• 🔴 Ações abertas há mais de '+LIMITE_CRITICO+' dias: '+crit);
+  L.push('');
+  L.push('🔗 Painel completo: '+LINK_PAINEL);
+  return L.join('\n');
+}
+function abrirWhats(){
+  const t = textoWhats();
+  $('sheetBody').innerHTML = `<h3>📲 Mensagem para o WhatsApp</h3>
+    <p class="sub">Ranking ${CRITERIOS[CRIT].lb} · ${nomeFiltro()} · ${filtrados().length} pessoas. Pode editar o texto antes de enviar.</p>
+    <textarea id="waTxt" class="waTxt">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+    <div class="waBtns"><button onclick="copiarWhats(this)">📋 Copiar</button>
+    <a id="waGo" href="#" target="_blank" rel="noopener" onclick="this.href='https://wa.me/?text='+encodeURIComponent($('waTxt').value)">Abrir WhatsApp</a></div>`;
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function copiarWhats(b){
+  const t=$('waTxt'); t.select();
+  const ok=()=>{ b.textContent='✅ Copiado'; setTimeout(()=>b.textContent='📋 Copiar',1800); };
+  if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{document.execCommand('copy');ok();});
+  else { document.execCommand('copy'); ok(); }
 }
 
 // ====== GERENCIAL ======
