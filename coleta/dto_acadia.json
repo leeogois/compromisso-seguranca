@@ -4,35 +4,44 @@
    "previstos": 2,
    "executado": 3,
    "saidas": 3,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-30",
     "doc": "CRJ-500131",
     "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 69.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-12",
+    "limite": "2026-12-30",
     "doc": "CRJ-509269",
     "nomeDoc": "505 - LAVADORA DE GARRAFAS - BL - 2 - 01 - T",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 55.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-12",
+    "limite": "2026-12-30",
     "doc": "CRJ-505646",
     "nomeDoc": "L505 - Inspeção Qualitativa de Motores",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 63.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -42,17 +51,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-09",
+    "limite": "2026-12-31",
     "doc": "CRJ-400207",
     "nomeDoc": "OWC Linha 511 / Linha 512- ENCHEDORA SIMONAZ",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 69.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gabriel Marcolino",
+    "link": ""
    }
   ],
   "alertas": [
@@ -74,44 +86,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 4,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-11",
+    "limite": "2026-12-30",
     "doc": "CRJ-505305",
     "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Alcir Filho",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-30",
     "doc": "CRJ-400268",
     "nomeDoc": "L505 - INSPETOR ELETRÔNICO - HEUFT - TESTE C",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 92.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Daniel Santos",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-30",
     "doc": "CRJ-508399",
     "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Luiz Silva",
+    "link": ""
    },
    {
     "data": "2026-12-16",
+    "limite": "2026-12-30",
     "doc": "CRJ-501102",
     "nomeDoc": "PROCESSO CERVEJA PROCEDIMENTO DE ATIVIDADE À",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 92.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -144,44 +168,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 4,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-15",
+    "limite": "2026-12-11",
     "doc": "CRJ-501023",
     "nomeDoc": "L541 - Insp Garrafas -   Procedimento de Ins",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 71.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Thiago Camargo",
+    "link": ""
    },
    {
     "data": "2026-12-03",
+    "limite": "2026-12-15",
     "doc": "CRJ-503760",
     "nomeDoc": "541 - ARROLHADOR - LIMPEZA DIÁRIA DO ARROLHA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 79.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-03",
+    "limite": "2026-12-15",
     "doc": "CRJ-501124",
     "nomeDoc": "L541 - PALETIZADORA - TRANSPORTE DE ROLOS",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 60.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-23",
     "doc": "CRJ-500643",
     "nomeDoc": "L541 - ENCHEDORA - Circulação de produtos qu",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 28.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -214,17 +250,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-29",
     "doc": "CRJ-508984",
     "nomeDoc": "L543 - DESPALETIZADORA KUKA - ORIENTAÇÕES PA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 94.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Rogerio Silva",
+    "link": ""
    }
   ],
   "alertas": [
@@ -246,26 +285,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-06",
+    "limite": "2026-12-06",
     "doc": "ZBS-504209",
     "nomeDoc": "SAZ VPO PILAR SEGURANÇA - Treinamento - Gest",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 81.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Luis Santos",
+    "link": ""
    },
    {
     "data": "2026-12-13",
+    "limite": "2026-12-13",
     "doc": "CRJ-400874",
     "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE CIP P",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 83.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Bruno Santos",
+    "link": ""
    }
   ],
   "alertas": [
@@ -287,26 +332,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-31",
     "doc": "CRJ-505028",
     "nomeDoc": "RET - ENCHEDORA - SIDEL - SCRUBBING",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 48.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-16",
+    "limite": "2026-12-31",
     "doc": "CRJ-508955",
     "nomeDoc": "RET II - ACESSO A REDZONE PELA ÁREA DE DESCA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 77.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -316,44 +367,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 4,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-30",
     "doc": "CRJ-506376",
     "nomeDoc": "L502 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 63.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gisely Silva",
+    "link": ""
    },
    {
     "data": "2026-12-10",
+    "limite": "2026-12-30",
     "doc": "CRJ-508399",
     "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 72.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Pablo Souza",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-29",
     "doc": "CRJ-501729",
     "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP (fer",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 75.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Otavio Coutinho",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-22",
     "doc": "CRJ-509466",
     "nomeDoc": "LINHA 543 - ENCHEDORA - SETUP (210ml/ 330ml)",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 49.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Fabio Ferreira",
+    "link": ""
    }
   ],
   "alertas": [
@@ -391,21 +454,27 @@
   "dtos": [
    {
     "data": "2026-12-09",
+    "limite": "2026-12-31",
     "doc": "CRJ-503068",
     "nomeDoc": "Descarregamento de carretas de Soda Cáustica",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Walter Junior",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-31",
     "doc": "CRJ-505786",
     "nomeDoc": "PPM - Apontamento de produção",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Denilton Souza",
+    "link": ""
    }
   ],
   "alertas": [
@@ -449,44 +518,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 4,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-19",
+    "limite": "2026-12-11",
     "doc": "CRJ-506940",
     "nomeDoc": "L541 - ENCHEDORA - KHS - INSPEÇÃO CILINDRO E",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 45.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Anne Assis",
+    "link": ""
    },
    {
     "data": "2026-11-19",
+    "limite": "2026-12-31",
     "doc": "CRJ-500869",
     "nomeDoc": "L541 - INSPETOR - Book de CIL - Semanais",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 25.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Ronald Claudino",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-30",
     "doc": "CRJ-501247",
     "nomeDoc": "L514 - Preparo da Sala de CIP 514/541",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 48.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-16",
+    "limite": "2026-12-29",
     "doc": "CRJ-501362",
     "nomeDoc": "L541 - ENCHEDORA E RINSER - Scrubbing",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 51.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -563,17 +644,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-502461",
     "nomeDoc": "L542 - EMPACOTADORA - AUTOFLEX GPI 3 - BLOQU",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gabriel Costa",
+    "link": ""
    }
   ],
   "alertas": []
@@ -583,44 +667,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 3,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-30",
     "doc": "CRJ-506662",
     "nomeDoc": "L561/L562 - Paletizadoras- PROCEDIMENTO DE B",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Anderson Silva",
+    "link": ""
    },
    {
     "data": "2026-12-07",
+    "limite": "2026-12-30",
     "doc": "CRJ-2087",
     "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Fernando Vicente",
+    "link": ""
    },
    {
     "data": "2026-12-12",
+    "limite": "2026-12-30",
     "doc": "CRJ-2087",
     "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Israel Silva",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502988",
     "nomeDoc": "L562 - Paletizadora Krones - LUBRIFICAÇÃO DA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 55.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Elizabeth Matsumoto",
+    "link": ""
    }
   ],
   "alertas": [
@@ -642,35 +738,44 @@
    "previstos": 2,
    "executado": 3,
    "saidas": 3,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-26",
+    "limite": "2026-12-31",
     "doc": "CRJ-400447",
     "nomeDoc": "TRANSPORTE OWC - MANUTENÇÃO PREVENTIVA - LIM",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 67.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-500289",
     "nomeDoc": "TRANSPORTE - INSPEÇÃO DE ROTA TRANSPORTE DE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 52.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Paulo Rocha",
+    "link": ""
    },
    {
     "data": "2026-12-10",
+    "limite": "2026-12-31",
     "doc": "CCI-501228",
     "nomeDoc": "INSPEÇÃO E MANUTENÇÃO EM TRANSPORTADOR DE ES",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 59.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Paulo Rocha",
+    "link": ""
    }
   ],
   "alertas": []
@@ -685,21 +790,27 @@
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-03",
     "doc": "CRJ-500380",
     "nomeDoc": "L503 - LAVADORA DE GRFS - SAN MATINS - QUALI",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 72.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Silva",
+    "link": ""
    },
    {
     "data": "2026-12-11",
+    "limite": "2026-12-11",
     "doc": "CRJ-505870",
     "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 88.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Silva",
+    "link": ""
    }
   ],
   "alertas": [
@@ -721,17 +832,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-10",
     "doc": "CRJ-506734",
     "nomeDoc": "L501 - PROCEDIMENTOS DE SEGURANÇA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 89.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Leandro Penha",
+    "link": ""
    }
   ],
   "alertas": [
@@ -753,44 +867,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 4,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-31",
     "doc": "CRJ-506943",
     "nomeDoc": "L561/L562 - Avaliação de risco G1",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 38.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Marcelo Alves",
+    "link": ""
    },
    {
     "data": "2026-12-03",
+    "limite": "2026-12-31",
     "doc": "CRJ-506949",
     "nomeDoc": "L561/L562 - Avaliação de risco G2",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 78.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Monique Silva",
+    "link": ""
    },
    {
     "data": "2026-12-10",
+    "limite": "2026-12-31",
     "doc": "CRJ-502942",
     "nomeDoc": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 83.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Israel Silva",
+    "link": ""
    },
    {
     "data": "2026-12-10",
+    "limite": "2026-12-31",
     "doc": "CRJ-502942",
     "nomeDoc": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 83.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -800,26 +926,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-03",
+    "limite": "2026-12-12",
     "doc": "CRJ-505884",
     "nomeDoc": "L542-Rinser - Troca das pinças (garras)",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 71.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-26",
     "doc": "CRJ-504438",
     "nomeDoc": "Retornáveis - Assepsia Diária das Enchedoras",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 59.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -829,26 +961,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-30",
     "doc": "CRJ-501132",
     "nomeDoc": "L541 - EMPACOTADORA 02 - Book de CIL - Quinz",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 74.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "David Silva",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-30",
     "doc": "CRJ-508660",
     "nomeDoc": "L514 - Sala de CIP - Dosagem de produtos quí",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 36.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jorge Moreira",
+    "link": ""
    }
   ],
   "alertas": [
@@ -897,84 +1035,111 @@
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-30",
     "doc": "CRJ-502601",
     "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Roberto Santos",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Bruno Maia",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-30",
     "doc": "CRJ-502601",
     "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jose Junior",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Bruno Lioi",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jose Junior",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Diogo Trombine",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Roberto Santos",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502561",
     "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Cleverland Monteiro",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-502601",
     "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Bruno Lioi",
+    "link": ""
    }
   ],
   "alertas": []
@@ -989,21 +1154,27 @@
   "dtos": [
    {
     "data": "2026-12-08",
+    "limite": "2026-12-31",
     "doc": "CRJ-505994",
     "nomeDoc": "OWR - SALA DE CIP - CIP DOS TANQUES",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-31",
     "doc": "CRJ-505870",
     "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1018,12 +1189,15 @@
   "dtos": [
    {
     "data": "2026-11-09",
+    "limite": "2026-12-09",
     "doc": "CRJ-507375",
     "nomeDoc": "L512 - PROCEDIMENTO DE LUBRIFICAÇÃO DA ENCHE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 41.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Joel Silva",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1033,53 +1207,68 @@
    "previstos": 2,
    "executado": 5,
    "saidas": 3,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-17",
+    "limite": "2026-12-17",
     "doc": "ZBS-504014",
     "nomeDoc": "ABI SAFE SAZ - Pilar de Segurança - Treiname",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 58.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Ana Castro",
+    "link": ""
    },
    {
     "data": "2026-11-17",
+    "limite": "2026-12-17",
     "doc": "CRJ-501443",
     "nomeDoc": "L514 - Enchedora - Scrubbing",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 98.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jair Junior",
+    "link": ""
    },
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-509494",
     "nomeDoc": "514 - SEGURANÇA - PROCEDIMENTO SAM - DESPALE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-507433",
     "nomeDoc": "L514 - INSPEÇÃO PREVENTIVA DE VÁLVULAS DE EN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Ana Castro",
+    "link": ""
    },
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-509344",
     "nomeDoc": "PACKAGING - PROCEDIMENTO DE INSPEÇÃO DE LATA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1094,21 +1283,27 @@
   "dtos": [
    {
     "data": "2026-12-09",
+    "limite": "2026-12-30",
     "doc": "CRJ-507051",
     "nomeDoc": "511/512- SALA DE CIP - ACESSO SEGURO + CIP",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-19",
     "doc": "CRJ-505923",
     "nomeDoc": "L512 - DESPALETIZADORA - LIMPEZA E INSPEÇÃO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 90.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1118,35 +1313,44 @@
    "previstos": 2,
    "executado": 3,
    "saidas": 3,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-10",
+    "limite": "2026-12-31",
     "doc": "CRJ-509377",
     "nomeDoc": "505 - ENCHEDORA - SIDEL - ASSEPSIA DIÁRIA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 32.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-31",
     "doc": "CRJ-508889",
     "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  - DESTR",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 88.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Marcio Silva",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-31",
     "doc": "CRJ-506310",
     "nomeDoc": "RET 2 - Acesso a redzone para intervenções.",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 89.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1156,17 +1360,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-16",
+    "limite": "2026-12-30",
     "doc": "CRJ-508399",
     "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 89.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1226,57 +1433,75 @@
   "dtos": [
    {
     "data": "2026-11-23",
+    "limite": "2026-12-24",
     "doc": "CRJ-508150",
     "nomeDoc": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Wesley Souza",
+    "link": ""
    },
    {
     "data": "2026-11-23",
+    "limite": "2026-12-24",
     "doc": "CRJ-508295",
     "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Donizete Marins",
+    "link": ""
    },
    {
     "data": "2026-11-26",
+    "limite": "2026-12-27",
     "doc": "CRJ-508295",
     "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 88.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Wesley Souza",
+    "link": ""
    },
    {
     "data": "2026-11-26",
+    "limite": "2026-12-27",
     "doc": "CRJ-508295",
     "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 88.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Nivaldo Paiva",
+    "link": ""
    },
    {
     "data": "2026-12-03",
+    "limite": "2026-12-31",
     "doc": "CRJ-503188",
     "nomeDoc": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BRAÇOS",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Wesley Souza",
+    "link": ""
    },
    {
     "data": "2026-12-07",
+    "limite": "2026-12-31",
     "doc": "CRJ-505994",
     "nomeDoc": "OWR - SALA DE CIP - CIP DOS TANQUES",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1379,57 +1604,75 @@
   "dtos": [
    {
     "data": "2026-11-26",
+    "limite": "2026-12-26",
     "doc": "CRJ-506463",
     "nomeDoc": "L503 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Joao Lopes",
+    "link": ""
    },
    {
     "data": "2026-12-02",
+    "limite": "2026-12-31",
     "doc": "CRJ-504984",
     "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-02",
+    "limite": "2026-12-31",
     "doc": "CRJ-509419",
     "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PROCEDIM",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-31",
     "doc": "CRJ-507997",
     "nomeDoc": "L506 - ENCAIXOTADORA - PROCEDIMENTO DE BLOQU",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Estevao Silva",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-09",
     "doc": "CRJ-503862",
     "nomeDoc": "L503-Inspeção Preventiva Modulação do Alinha",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Estevao Silva",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-17",
     "doc": "CRJ-502023",
     "nomeDoc": "L506 - PALETIZADORA - SANMARTIN - PROCEDIMEN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1439,17 +1682,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-16",
+    "limite": "2026-12-30",
     "doc": "CRJ-507472",
     "nomeDoc": "TRANSPORTE OWC - PARE 1 MINUTO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 63.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Amarildo Silva",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1486,39 +1732,51 @@
   "dtos": [
    {
     "data": "2026-12-08",
+    "limite": "2026-12-14",
     "doc": "CRJ-500416",
     "nomeDoc": "L503 - FLUXOGRAMA DE CODIFICAÇÃO E ROTULAGEM",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Carlos Silva",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-12",
     "doc": "CRJ-500049",
     "nomeDoc": "L503 - PASTEURIZADOR - KHS",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Douglas Carmo",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-15",
     "doc": "CRJ-502757",
     "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - A",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Carlos Fagundes",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-14",
     "doc": "CRJ-507791",
     "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E COLOC",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Wilson Barradas",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1528,62 +1786,80 @@
    "previstos": 2,
    "executado": 6,
    "saidas": 6,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-18",
+    "limite": "2026-12-03",
     "doc": "CRJ-506654",
     "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 0.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Robson Silva",
+    "link": ""
    },
    {
     "data": "2026-11-18",
+    "limite": "2026-12-03",
     "doc": "CRJ-506654",
     "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 0.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Moreira",
+    "link": ""
    },
    {
     "data": "2026-11-18",
+    "limite": "2026-12-18",
     "doc": "CRJ-506654",
     "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 89.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Moreira",
+    "link": ""
    },
    {
     "data": "2026-11-18",
+    "limite": "2026-12-18",
     "doc": "CRJ-506654",
     "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 93.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Robson Silva",
+    "link": ""
    },
    {
     "data": "2026-12-10",
+    "limite": "2026-12-31",
     "doc": "CRJ-200001",
     "nomeDoc": "565-Enchedora-Insp. réguas de alívio cip/pro",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Robson Silva",
+    "link": ""
    },
    {
     "data": "2026-12-16",
+    "limite": "2026-12-31",
     "doc": "CRJ-500464",
     "nomeDoc": "REFRI - L561/L562 - Paletizadora - Inspeção",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jose Farias",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1621,12 +1897,15 @@
   "dtos": [
    {
     "data": "2026-12-02",
+    "limite": "2026-12-30",
     "doc": "CRJ-NR514006",
     "nomeDoc": "L514 - EMPACOTADORA - PROCEDIMENTO DE BLOQUE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 79.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Dimas Pereira",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1641,12 +1920,15 @@
   "dtos": [
    {
     "data": "2026-12-10",
+    "limite": "2026-12-25",
     "doc": "CRJ-509255",
     "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 93.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1661,30 +1943,39 @@
   "dtos": [
    {
     "data": "2026-12-17",
+    "limite": "2026-12-31",
     "doc": "CRJ-508918",
     "nomeDoc": "L542 - DESPALETIZADORA TRANSPAK - BLOQUEIO D",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Jorge Silva",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-31",
     "doc": "CRJ-502260",
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Diego Silva",
+    "link": ""
    },
    {
     "data": "2026-12-17",
+    "limite": "2026-12-31",
     "doc": "CRJ-502260",
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Luis Santos",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1717,35 +2008,44 @@
    "previstos": 2,
    "executado": 3,
    "saidas": 3,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-14",
+    "limite": "2026-12-19",
     "doc": "CRJ-507471",
     "nomeDoc": "TRANSPORTE OWC - LOTOTO no Transportador",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 88.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Andre Filho",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-30",
     "doc": "CRJ-508727",
     "nomeDoc": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO DO CO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 90.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Silva",
+    "link": ""
    },
    {
     "data": "2026-12-16",
+    "limite": "2026-12-31",
     "doc": "CRJ-505616",
     "nomeDoc": "L514 - ALIMENTADOR - SUBSTITUIR FACA DA UNID",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 50.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1789,26 +2089,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-10",
+    "limite": "2026-12-24",
     "doc": "CRJ-500133",
     "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCEDIMENT",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 91.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-15",
+    "limite": "2026-12-18",
     "doc": "CRJ-500131",
     "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 96.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1835,30 +2141,39 @@
   "dtos": [
    {
     "data": "2026-11-30",
+    "limite": "2026-12-24",
     "doc": "CRJ-502697",
     "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gabriel Xavier",
+    "link": ""
    },
    {
     "data": "2026-12-06",
+    "limite": "2026-12-31",
     "doc": "CRJ-506425",
     "nomeDoc": "Check de Carregamento e Bloqueio de Caminhão",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-30",
     "doc": "CRJ-504882",
     "nomeDoc": "LAVADORA DE GARRAFAS - COLETA DE SODA NA LAV",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 86.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1891,35 +2206,44 @@
    "previstos": 2,
    "executado": 3,
    "saidas": 3,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-11-18",
+    "limite": "2026-12-18",
     "doc": "CRJ-507311",
     "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp coloc",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-08",
     "doc": "CRJ-500802",
     "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 80.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-08",
+    "limite": "2026-12-08",
     "doc": "CRJ-500802",
     "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 87.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": [
@@ -1946,12 +2270,15 @@
   "dtos": [
    {
     "data": "2026-11-20",
+    "limite": "2026-12-20",
     "doc": "CRJ-509460",
     "nomeDoc": "L512 - Enchedora - Jog",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 81.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Anderson Menezes",
+    "link": ""
    }
   ],
   "alertas": []
@@ -1971,44 +2298,56 @@
    "previstos": 2,
    "executado": 4,
    "saidas": 3,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-14",
+    "limite": "2026-12-31",
     "doc": "CRJ-501838",
     "nomeDoc": "511 e 512 - ESTANQUEIDADE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "passed",
     "nota": 100.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Wendell Tasso",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-31",
     "doc": "CRJ-501838",
     "nomeDoc": "511 e 512 - ESTANQUEIDADE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 70.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gabriel Moreira",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-31",
     "doc": "CRJ-501838",
     "nomeDoc": "511 e 512 - ESTANQUEIDADE",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 50.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    },
    {
     "data": "2026-12-14",
+    "limite": "2026-12-31",
     "doc": "CRJ-400165",
     "nomeDoc": "L511-EMPACOTADORA KISTER -ABASTECIMENTO DE F",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 76.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Emerson Silva",
+    "link": ""
    }
   ],
   "alertas": []
@@ -2051,26 +2390,32 @@
    "previstos": 2,
    "executado": 2,
    "saidas": 2,
-   "acoesIAL": 2
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-04",
+    "limite": "2026-12-31",
     "doc": "CRJ-505468",
     "nomeDoc": "Sala de Químicos OWC - Tríplice Lavagem de B",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 60.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Lucas Guimares",
+    "link": ""
    },
    {
     "data": "2026-12-09",
+    "limite": "2026-12-31",
     "doc": "CRJ-508628",
     "nomeDoc": "ADEGAS - PREPARO DE BANHO DE GUARDA",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 7.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Gabriel Moreira",
+    "link": ""
    }
   ],
   "alertas": [
@@ -2097,12 +2442,15 @@
   "dtos": [
    {
     "data": "2026-12-15",
+    "limite": "2026-12-31",
     "doc": "CRJ-505305",
     "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 56.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "Felipe Balmant",
+    "link": ""
    }
   ],
   "alertas": []
@@ -2112,17 +2460,20 @@
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
-   "acoesIAL": 1
+   "acoesIAL": 0
   },
   "dtos": [
    {
     "data": "2026-12-16",
+    "limite": "2026-12-31",
     "doc": "CRJ-502121",
     "nomeDoc": "LINHA 512 - EMPACOTADORA KHS - SHUTDOWN",
-    "kpi": "Acadia",
+    "kpi": "—",
     "status": "failed",
     "nota": 75.0,
-    "acoes": 0
+    "acoes": 0,
+    "exec": "",
+    "link": ""
    }
   ],
   "alertas": []

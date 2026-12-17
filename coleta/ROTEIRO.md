@@ -10,7 +10,7 @@ Não tem horário fixo: o notebook pode estar desligado. A pasta `aviso_windows/
 
 | Dado | Arquivo | Quando |
 |---|---|---|
-| DTO | `dto.json` | **segunda e quinta** (nos outros dias, manter o arquivo como está) |
+| DTO | `acadia_raw.txt` → `dto_acadia.json` (Acadia) | todo dia |
 | Monitoramento da semana atual | `semana_il.json` | todo dia |
 | Monitoramento das semanas passadas | `mon_pbi.json` e `mon_pessoa.json` | **segunda** (o Power BI só atualiza no começo da semana) e no 1º dia útil do mês |
 | Ações abertas há mais de 80 dias | `acoes.json` | todo dia |
@@ -102,13 +102,19 @@ Relatório: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a
 - Filtros: Planta **F. RIO JANEIRO**, Año Mes **mês atual**. Lista dos monitoramentos com status **Done**.
 - Formato: `[["NOME","dd/mm/aaaa"], ...]`, só para as pessoas de `pessoas.json`.
 
-## 3. Power BI – DTO (segunda e quinta) → `dto.json`
+## 3. DTO – Acadia (todo dia) → `acadia_raw.txt` → `dto_acadia.json`
 
-- Relatório **G&G DTO / OWD SAZ**: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/0296563845d052b77a0d?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi
-- Filtros: **Plant Level**, unidade **Rio de Janeiro**, área **PACKAGING**, mês **aaaamm atual** (ex.: 202701), KPI **Safety Commitment**.
-- Para cada pessoa: OWD previstos, executados, saídas e ações no IAL, e a lista de DTOs da página de detalhes (WD/OWD Details), com data, código do documento, nome do documento, KPI, status (passed/failed), nota e nº de ações.
-- Formato: `{"NOME": {"owd": {"previstos":2,"executado":2,"saidas":2,"acoesIAL":2}, "dtos": [{"data":"aaaa-mm-dd","doc":"CRJ-...","nomeDoc":"...","kpi":"TRI + cTRI","status":"failed","nota":86.7,"acoes":2}]}}`.
-- Pessoa sem nenhum registro na base de DTO de Packaging: `{"owd": null, "dtos": []}`. Hoje é o caso de **Renan de Oliveira dos Santos**.
+Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só 2x por semana). O `dto.json` do Power BI fica guardado só como histórico.
+
+- Entrar em https://ab-inbev.acadia.sysalli.com/report/evaluations pelo navegador do Claude (login da empresa, SSO). Se aparecer **"Você já está conectado em outro local"**, o Leonardo pode estar usando o Acadia: **perguntar antes de clicar em Continuar** (derruba a outra sessão).
+- Ler pela API do próprio relatório (só leitura), na página do Acadia:
+  `GET /api/v1/reports/actions/evaluations?page=N&pagesize=100&filter=status-eql:active,locked+duedate-gte:AAAAMM01000000000+duedate-lte:AAAAMMDD235959999+<filtro>&fields=documentnumber,documentname,templatename,evaluationtype,evaluator_firstname,evaluator_lastname,evaluator_username,executor_firstname,executor_lastname,distributiondate,duedate,completiondate,evaluationstatus,score,url`
+  - **Data limite (duedate): do 1º dia de 2 meses atrás até o fim do mês atual** (ex.: dezembro → 01/10 a 31/12).
+  - `<filtro>`: hoje é `evaluator_lastname-eql:SOBRENOME` (um por pessoa, testando as divisões nome/sobrenome e conferindo o primeiro nome). Dica do Leonardo: dá para filtrar pela **localização Rio de Janeiro** (metadata `type-eql:location`) e trazer tudo de uma vez — testar na próxima coleta.
+  - Sem filtro, o relatório traz a empresa toda (~140 mil linhas): **nunca rodar sem filtro de pessoa/local**.
+- Gravar em `acadia_raw.txt` só as linhas relevantes para o mês (data limite no mês, concluída no mês ou não finalizada), no formato descrito no cabeçalho do arquivo (idx da pessoa em `pessoas.json`).
+- Rodar `python3 coleta/acadia_para_dto.py AAAA-MM` → gera `dto_acadia.json`.
+- **Regras:** conta só avaliação concluída (passed/failed) com **data limite no mês**. Alertas: concluída no mês com data limite de outro mês (**não conta**) e **não finalizada** (incomplete). **Sem filtro de KPI** (o Acadia não mostra o KPI Safety Commitment).
 
 ## 4. Guardian (todo dia) → `guardian.json`
 

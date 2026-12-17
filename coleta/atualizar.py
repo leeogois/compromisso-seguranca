@@ -39,7 +39,7 @@ while ini.month == mes:
     semanas.append((len(semanas) + 1, ini.isoformat(), fim.isoformat()))
     ini = fim + dt.timedelta(days=1)
 
-pessoas = J('pessoas.json'); dto = J(os.environ.get('DTO_FILE', 'dto.json')); mon_pbi = J('mon_pbi.json'); semana = J('semana_il.json')
+pessoas = J('pessoas.json'); dto = J(os.environ.get('DTO_FILE', 'dto_acadia.json')); mon_pbi = J('mon_pbi.json'); semana = J('semana_il.json')
 mon_pessoa = {x['n']: x for x in J('mon_pessoa.json')}; acoes = J('acoes.json'); guardian = J('guardian.json')
 
 feitos = {}
@@ -98,7 +98,7 @@ sub(r"const SEMANAS = \[.*?\n\];", "const SEMANAS = [\n" + ''.join(
     f'  {{n:{n}, ini:"{i}", fim:"{f}"}},\n' for n, i, f in semanas) + "];", re.S)
 sub(r'<select id="fMes" onchange="render\(\)">.*?</select>',
     f'<select id="fMes" onchange="render()"><option value="{mes_iso}">{MES_PT}/{ano}</option></select>')
-sub(r"Packaging · \d{6} · Safety Commitment", f"Packaging · {ano}{mes:02d} · Safety Commitment")
+sub(r"Acadia \d{6}\)", f"Acadia {ano}{mes:02d})")
 sub(r"F\. Rio Janeiro · [A-Z][a-z]{2}/\d{2}\)", f"F. Rio Janeiro · {MES_ES}/{str(ano)[2:]})")
 sub(r"Adoption · F\. Rio Janeiro · \d{2}/\d{2}", f"Adoption · F. Rio Janeiro · {mes:02d}/{str(ano)[2:]}")
 open(IDX, 'w', encoding='utf-8').write(s)
