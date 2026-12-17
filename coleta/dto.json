@@ -49,9 +49,9 @@
  "ALESSANDRO ARAUJO DE LIMA": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
-   "acoesIAL": 1
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
   },
   "dtos": [
    {
@@ -62,14 +62,23 @@
     "status": "failed",
     "nota": 80.0,
     "acoes": 1
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-501102",
+    "nomeDoc": "CRJ - PROCESSO CERVEJA PROCEDIMENTO DE ATIVIDADE À QUENTE",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 92.0,
+    "acoes": 3
    }
   ]
  },
  "ANDERSON CARLOS DA SILVA REZENDE": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 1
   },
   "dtos": [
@@ -81,6 +90,15 @@
     "status": "failed",
     "nota": 60.0,
     "acoes": 4
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-500643",
+    "nomeDoc": "CRJ - L541 - ENCHEDORA - Circulação de produtos químicos",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 28.0,
+    "acoes": 0
    }
   ]
  },
@@ -134,8 +152,8 @@
  "BRUNO DE OLIVEIRA DIAS": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 1
   },
   "dtos": [
@@ -147,6 +165,15 @@
     "status": "failed",
     "nota": 48.0,
     "acoes": 2
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-508955",
+    "nomeDoc": "CRJ - RET II - ACESSO A REDZONE PELA ÁREA DE DESCARTE",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 77.3,
+    "acoes": 0
    }
   ]
  },
@@ -191,9 +218,9 @@
  "CARLOS FELIPE DUARTE COELHO": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
-   "acoesIAL": 1
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
   },
   "dtos": [
    {
@@ -204,6 +231,15 @@
     "status": "failed",
     "nota": 47.5,
     "acoes": 3
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-501362",
+    "nomeDoc": "CRJ - L541 - ENCHEDORA E RINSER - Scrubbing",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 50.6,
+    "acoes": 2
    }
   ]
  },
@@ -443,7 +479,7 @@
  "GUSTAVO RODRIGUES DA COSTA": {
   "owd": {
    "previstos": 2,
-   "executado": 2,
+   "executado": 4,
    "saidas": 1,
    "acoesIAL": 0
   },
@@ -464,6 +500,24 @@
     "kpi": "TRI + cTRI",
     "status": "failed",
     "nota": 96.5,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "CRJ- L511 - Cronogramas de Limpeza - GUIA COMPLETO",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "CRJ- L511 - Cronogramas de Limpeza - GUIA COMPLETO",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
     "acoes": 0
    }
   ]
@@ -555,9 +609,9 @@
  "JOAO RAFAEL MOURA SARTE": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
-   "acoesIAL": 1
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
   },
   "dtos": [
    {
@@ -568,17 +622,36 @@
     "status": "failed",
     "nota": 32.0,
     "acoes": 4
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-508889",
+    "nomeDoc": "CRJ - L505 - DESPALETIZADORA/PALETIZADORA - DESTRAVAMENTO DE PALETES",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 1
    }
   ]
  },
  "LAERCIO DA SILVA": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
-   "acoesIAL": 0
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-508399",
+    "nomeDoc": "CRJ - L542 - Pasteurizador - Limpeza do Filtro de Etanol",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 88.8,
+    "acoes": 1
+   }
+  ]
  },
  "LEANDRO LEITE FERRAZ": {
   "owd": {
@@ -601,7 +674,7 @@
  "LISANDRO DA SILVA ROCHA": {
   "owd": {
    "previstos": 2,
-   "executado": 4,
+   "executado": 5,
    "saidas": 0,
    "acoesIAL": 0
   },
@@ -641,17 +714,36 @@
     "status": "passed",
     "nota": 100.0,
     "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502023",
+    "nomeDoc": "CRJ - L506 - PALETIZADORA - SANMARTIN - PROCEDIMENTO DE BLOQUEIO",
+    "kpi": "TRI + cTRI",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
    }
   ]
  },
  "LUIS ANTONIO GONCALVES DA SILVA FILHO": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
-   "acoesIAL": 0
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-507472",
+    "nomeDoc": "CRJ - TRANSPORTE OWC - PARE 1 MINUTO",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 63.1,
+    "acoes": 4
+   }
+  ]
  },
  "LUIS CLAUDIO BATISTA DE CARVALHO": {
   "owd": {
@@ -759,27 +851,47 @@
  "PAULO CESAR SANTOS DE ALMEIDA": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 1,
+   "saidas": 1,
    "acoesIAL": 0
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-502260",
+    "nomeDoc": "CRJ - L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 86.7,
+    "acoes": 0
+   }
+  ]
  },
  "PAULO FRANCISCO NASCIMENTO": {
-  "owd": {
-   "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
-   "acoesIAL": 0
-  },
-  "dtos": []
- },
- "RAVARDIER VARGAS ANTUNES JUNIOR": {
   "owd": {
    "previstos": 2,
    "executado": 1,
    "saidas": 1,
    "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-507471",
+    "nomeDoc": "CRJ - TRANSPORTE OWC - LOTOTO no Transportador",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 87.5,
+    "acoes": 2
+   }
+  ]
+ },
+ "RAVARDIER VARGAS ANTUNES JUNIOR": {
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
   },
   "dtos": [
    {
@@ -789,6 +901,15 @@
     "kpi": "TRI + cTRI",
     "status": "failed",
     "nota": 90.6,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-500131",
+    "nomeDoc": "CRJ - L505 - Lavadora de garrafas San Martin - Procedimento de bloqueio",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 96.5,
     "acoes": 1
    }
   ]
@@ -847,11 +968,30 @@
  "ROBERT LEONARDO CARREIRO DE BARROS": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
-   "acoesIAL": 0
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-400165",
+    "nomeDoc": "CRJ-L511-EMPACOTADORA KISTER -ABASTECIMENTO DE FILME SHRINK NA EMPACOTADORA",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 76.5,
+    "acoes": 1
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-501838",
+    "nomeDoc": "CRJ - 511 e 512 - ESTANQUEIDADE",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 50.0,
+    "acoes": 5
+   }
+  ]
  },
  "RODRIGO DE OLIVEIRA SILVA": {
   "owd": {
@@ -893,19 +1033,39 @@
  "THAIS WILHELM CALDAS": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 1,
+   "saidas": 1,
    "acoesIAL": 0
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-505305",
+    "nomeDoc": "CRJ - Retornáveis - Acesso a trechos críticos na interface linha x logística (Red Zone)",
+    "kpi": "SIF",
+    "status": "failed",
+    "nota": 56.0,
+    "acoes": 0
+   }
+  ]
  },
  "VINICIUS LOURENCO BARDI": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
-   "acoesIAL": 0
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
   },
-  "dtos": []
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-502121",
+    "nomeDoc": "CRJ - LINHA 512 - EMPACOTADORA KHS - SHUTDOWN",
+    "kpi": "TRI + cTRI",
+    "status": "failed",
+    "nota": 75.0,
+    "acoes": 1
+   }
+  ]
  }
 }
