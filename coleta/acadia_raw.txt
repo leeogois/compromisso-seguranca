@@ -1,6 +1,6 @@
-# Acadia · avaliações com data limite entre 01/10 e 31/12/2026 (evaluator = pessoa) · coletado 17/12/2026 14:40
+# Acadia · avaliações com data limite entre 01/10/2026 e 28/02/2027 (2 meses para trás e 2 para frente) (evaluator = pessoa) · coletado 17/12/2026 14:40
 # Só as linhas relevantes para dezembro: data limite em dez, concluída em dez ou não finalizada.
-# Colunas: idx pessoa (ordem de pessoas.json) | documento (sem CRJ-) | nome do documento | tipo (p=processo d=documento e=funcionário) | executor | data limite MMDD | conclusão MMDD | status (p=passed f=failed i=incomplete) | nota | id Acadia (só alertas) | KPI (Safety Commitment = TRI + cTRI ou SIF)
+# Colunas: idx pessoa (ordem de pessoas.json) | documento (sem CRJ-) | nome do documento | tipo (p=processo d=documento e=funcionário) | executor | data limite MMDD ou AAAAMMDD | conclusão MMDD ou AAAAMMDD | status (p=passed f=failed i=incomplete) | nota | id Acadia (só alertas) | KPI (Safety Commitment = TRI + cTRI ou SIF)
 0|509269|505 - LAVADORA DE GARRAFAS - BL - 2 - 01 - T|d||1230|1212|f|55||Safety Commitment
 0|505646|L505 - Inspeção Qualitativa de Motores|d||1230|1212|f|63||OSE: GLY
 0|500131|L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P|d||1230|1204|f|69||Safety Commitment
@@ -167,3 +167,8 @@
 44|505468|Sala de Químicos OWC - Tríplice Lavagem de B|e|LUCAS GUIMARES|1231|1204|f|60||Safety Commitment
 45|505305|RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH|p|FELIPE BALMANT|1231|1215|f|56||Safety Commitment
 46|502121|LINHA 512 - EMPACOTADORA KHS - SHUTDOWN|d||1231|1216|f|75||Safety Commitment
+8|503068|Descarregamento de carretas de Soda Cáustica|e|MARCELO NASCIMENTO|20270116|20261217|f|84|FBE3EE05-0890-4C13-99B3E1D24FA2BDF0|S
+22|507433|L514 - INSPEÇÃO PREVENTIVA DE VÁLVULAS DE EN|e|ANA CASTRO|20270104|20261204|f|67|1B354206-3E37-4647-B475BBFC883C7AFD|OSE: GLY
+22|503475|Packaging Cerveja - Procedimento Operacional|d||20270104|20261204|p|100|618B09E6-164E-4217-8B17B75CB73ACBE9|BQI: Micro Index
+26|508541|L561 - Sopradora SIDEL SBO24 - Acesso à part|e|ALEX FREITAS|20270102|20261203|f|80|85446F87-E7A5-4716-AF918348588680B3|S
+30|506734|L501 - PROCEDIMENTOS DE SEGURANÇA|e|MARCIO PINTO|20270112|20261211|f|80|1019A1AA-DD73-4B83-9C700E9E0C80E668|S

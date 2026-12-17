@@ -439,6 +439,18 @@
   ],
   "alertas": [
    {
+    "tipo": "fora",
+    "doc": "CRJ-503068",
+    "nome": "Descarregamento de carretas de Soda Cáustica",
+    "due": "2027-01-16",
+    "comp": "2026-12-17",
+    "status": "failed",
+    "nota": "84",
+    "exec": "Marcelo Nascimento",
+    "link": "FBE3EE05-0890-4C13-99B3E1D24FA2BDF0",
+    "kpi": "Safety Commitment"
+   },
+   {
     "tipo": "kpi",
     "doc": "CRJ-505786",
     "nome": "PPM - Apontamento de produção",
@@ -1366,6 +1378,18 @@
   "dtos": [],
   "alertas": [
    {
+    "tipo": "fora",
+    "doc": "CRJ-508541",
+    "nome": "L561 - Sopradora SIDEL SBO24 - Acesso à part",
+    "due": "2027-01-02",
+    "comp": "2026-12-03",
+    "status": "failed",
+    "nota": "80",
+    "exec": "Alex Freitas",
+    "link": "85446F87-E7A5-4716-AF918348588680B3",
+    "kpi": "Safety Commitment"
+   },
+   {
     "tipo": "kpi",
     "doc": "CRJ-508150",
     "nome": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
@@ -1649,6 +1673,18 @@
   },
   "dtos": [],
   "alertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-506734",
+    "nome": "L501 - PROCEDIMENTOS DE SEGURANÇA",
+    "due": "2027-01-12",
+    "comp": "2026-12-11",
+    "status": "failed",
+    "nota": "80",
+    "exec": "Marcio Pinto",
+    "link": "1019A1AA-DD73-4B83-9C700E9E0C80E668",
+    "kpi": "Safety Commitment"
+   },
    {
     "tipo": "nf",
     "doc": "CRJ-400817",
