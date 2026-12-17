@@ -6,6 +6,7 @@ Regras (decisão do Leonardo em 17/12/2026):
 - Alerta "kpi": concluída com data limite no mês, mas o KPI não é de segurança -> não conta.
 - Alerta "fora": concluída no mês atual (KPI de segurança), mas com data limite de outro mês -> não conta.
 - Alerta "nf": avaliação não finalizada (incomplete), KPI de segurança ou ainda sem KPI, data limite até o fim do mês atual.
+- Alertas só para data limite no mês vigente ou depois (data limite anterior ao mês não aparece).
 - Coleta: data limite de 2 meses para trás até 2 meses para frente (ex.: dez/26 -> 01/10/2026 a 28/02/2027).
 
 Uso:  python3 coleta/acadia_para_dto.py 2026-12
@@ -40,6 +41,8 @@ for i, p in enumerate(P):
         elif r[7] == 'i' and r[10] in ('', 'S', 'Safety Commitment') and nomes(r[5]) <= ym + '31':
             t = 'nf'
         else:
+            continue
+        if nomes(r[5])[:6] < ym:  # data limite antes do mês vigente: não entra no alerta (decisão de 17/12/2026)
             continue
         al.append(dict(tipo=t, doc=docf(r[1]), nome=r[2].strip(), due=iso(r[5]), comp=iso(r[6]), status=ST[r[7]],
                        nota=r[8], exec=r[4].title(), link=r[9], kpi='Safety Commitment' if seg(r) else r[10]))
