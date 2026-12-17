@@ -140,6 +140,11 @@
   .ghd{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-size:14px;font-weight:800}
   .ghd .pl{margin-left:auto;display:flex;gap:4px}.ghd .pl span{font-size:11px;font-weight:800;border-radius:9px;padding:2px 7px}
   .ghd small{font-weight:600;color:var(--muted);font-size:11px}
+  .teste{background:#fff4dc;border:1px solid #f2b705;color:#6b4a00;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:12px;line-height:1.45}
+  .alz{border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:9px 10px;margin-top:8px;font-size:12px;line-height:1.45}
+  .alz.nf{border-left-color:var(--info);background:var(--info-bg)}
+  .alz b{font-size:13px}.alz span{color:var(--muted)}
+  .alz a{display:inline-block;margin-top:5px;font-weight:700;font-size:12px;text-decoration:none;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.07);color:inherit}
   .act a.lk{display:inline-block;margin-top:6px;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.08);color:inherit}
   .act.crit a.lk{background:rgba(255,255,255,.18);color:#fff}
   table{width:100%;border-collapse:collapse;font-size:13px}
@@ -206,6 +211,7 @@
 </div>
 
 <div class="wrap">
+  <div id="testeBox"></div>
   <div class="tabs">
     <button id="tRank" class="active" onclick="tab('rank')">🏆 Ranking</button>
     <button id="tInd" onclick="tab('ind')">Individual</button>
@@ -236,6 +242,7 @@
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
 const HOJE = new Date(2026,11,17);
 const PRAZOS = {dto1:10, dto2:20};
+const TESTE = '';
 const ATUALIZADO = '17/12/2026 13:58';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
@@ -2726,6 +2733,7 @@ function renderInd(){
         <div><b>${p.owd.acoesIAL}</b><small>Saída c/ ação IAL</small></div>
       </div>
     </div>`}
+    ${alertasDTO(p)}
 
     <div class="section-title"><span class="n">2</span> Monitoramento de Segurança</div>
     <div class="card">
@@ -2776,6 +2784,38 @@ function renderInd(){
       </div>
       ${!c.gOk?`<p style="font-size:12px;color:var(--muted);margin-top:8px">Faltam: ${[Math.max(META_GUARDIAN.atos-p.guardian.atos,0)?Math.max(META_GUARDIAN.atos-p.guardian.atos,0)+' ato(s) inseguro(s)':null, Math.max(META_GUARDIAN.recon-p.guardian.recon,0)?Math.max(META_GUARDIAN.recon-p.guardian.recon,0)+' reconhecimento(s)':null].filter(Boolean).join(' e ')}</p>`:''}`}
     </div>`;
+}
+
+// ====== ALERTAS DE DTO (Acadia) ======
+const LINK_ACADIA = id => 'https://ab-inbev.acadia.sysalli.com/evaluations/'+id;
+const temAlertas = () => DADOS.some(p=>p.dtoAlertas);
+function textoAlerta(a){
+  return a.tipo==='fora'
+    ? `<b>⚠️ Não conta: feito em ${fmt(a.comp)}, data limite ${fmt(a.due)}</b><br>${a.nome}<br><span>${a.doc} · ${a.status} · nota ${a.nota}</span>`
+    : `<b>⏳ Não finalizado · data limite ${fmt(a.due)}${a.due<isoHoje()?' (vencido)':''}</b><br>${a.nome}<br><span>${a.doc}${a.exec?' · avaliando '+a.exec:''}</span>`;
+}
+const isoHoje = () => HOJE.getFullYear()+'-'+String(HOJE.getMonth()+1).padStart(2,'0')+'-'+String(HOJE.getDate()).padStart(2,'0');
+function alertasDTO(p){
+  if(!p.dtoAlertas || !p.dtoAlertas.length) return '';
+  return `<div class="card"><div class="commit"><div><h3>Alertas no Acadia</h3><p>Não contam para o compromisso do mês</p></div><span class="badge warn">${p.dtoAlertas.length}</span></div>
+    ${p.dtoAlertas.map(a=>`<div class="alz ${a.tipo==='fora'?'':'nf'}">${textoAlerta(a)}${a.link?`<br><a href="${LINK_ACADIA(a.link)}" target="_blank" rel="noopener">Abrir no Acadia ↗</a>`:''}</div>`).join('')}</div>`;
+}
+function listaAlertas(tipo){
+  const st=time().filter(x=>(x.p.dtoAlertas||[]).some(a=>a.tipo===tipo));
+  const t = tipo==='fora' ? '⚠️ Feito em dezembro, data limite de outro mês' : '⏳ DTO não finalizado';
+  const sub = tipo==='fora' ? 'Foi executado no mês, mas a data limite é de outro mês: não conta para o compromisso' : 'Avaliação aberta no Acadia e não concluída (data limite entre out e dez)';
+  $('sheetBody').innerHTML=`<h3>${t}</h3><p class="sub">${sub}</p>`+ st.map(x=>`<div class="ghd"><span class="avatar" style="width:28px;height:28px;font-size:10px">${ini(x.p.nome)}</span><div><span onclick="fecharLista();abrir('${x.p.nome}')" style="cursor:pointer">${nomeCurto(x.p.nome)} ›</span><br><small>${x.p.subarea}</small></div></div>`+
+    x.p.dtoAlertas.filter(a=>a.tipo===tipo).map(a=>`<div class="alz ${tipo==='fora'?'':'nf'}">${textoAlerta(a)}${a.link?`<br><a href="${LINK_ACADIA(a.link)}" target="_blank" rel="noopener">Abrir no Acadia ↗</a>`:''}</div>`).join('')).join('');
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function blocoAlertasDTO(head){
+  if(!temAlertas()) return '';
+  const st=time(), n=t=>st.reduce((s,x)=>s+(x.p.dtoAlertas||[]).filter(a=>a.tipo===t).length,0), np=t=>st.filter(x=>(x.p.dtoAlertas||[]).some(a=>a.tipo===t)).length;
+  const venc = st.reduce((s,x)=>s+(x.p.dtoAlertas||[]).filter(a=>a.tipo==='nf'&&a.due<isoHoje()).length,0);
+  return `<div class="sec">${head('🧪','Alertas de DTO · Acadia','Casos que não contam para o compromisso')}
+    <div class="st" onclick="listaAlertas('fora')"><div class="lb"><b>⚠️ Feito em dezembro, data limite de outro mês</b><small>${np('fora')} pessoa(s) · não conta</small></div><span class="v" style="color:var(--warn)">${n('fora')}</span><span class="go">›</span></div>
+    <div class="st" onclick="listaAlertas('nf')"><div class="lb"><b>⏳ DTO não finalizado</b><small>${np('nf')} pessoa(s) · ${venc} já vencido(s)</small></div><span class="v" style="color:var(--info)">${n('nf')}</span><span class="go">›</span></div>
+  </div>`;
 }
 
 // ====== RANKING ======
@@ -3064,6 +3104,8 @@ function renderGer(){
       <p class="hint" style="margin-top:10px">Área toda (Packaging RJ): ${AREA.executado}/${AREA.previstos} OWD executados (${pc(AREA.executado,AREA.previstos)}) · ${AREA.lideresExec}/${AREA.lideres} líderes executando</p>
     </div>
 
+    ${blocoAlertasDTO(head)}
+
     <div class="sec">
       ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)}) · ${FONTE_SEMANA}`:'Compromisso semanal',media('monPct'))}
       ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
@@ -3099,6 +3141,7 @@ function render(){
   renderRank(); renderInd(); renderGer();
 }
 $('upd').textContent = ATUALIZADO;
+if(TESTE) $('testeBox').innerHTML = `<div class="teste">${TESTE}</div>`;
 render();
 </script>
 </body>

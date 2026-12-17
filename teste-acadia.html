@@ -1,0 +1,4184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Painel de Compromissos – Packaging RJ</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e4e7ec;
+    --brand:#c8102e; --brand2:#f2b705;
+    --ok:#1f9d55; --ok-bg:#e6f6ec; --warn:#d98b00; --warn-bg:#fff4dc;
+    --bad:#d64545; --bad-bg:#fde8e8; --info:#2b6cb0; --info-bg:#e7f0fb; --off:#c3c8d2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+  .top{max-width:720px;margin:0 auto;padding:18px 16px 6px;display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#8e0b20);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 10px rgba(200,16,46,.28);flex-shrink:0}
+  .top h1{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+  .top h1 span{color:var(--brand)}
+  .upd{font-size:12px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px}
+  .upd i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  .top select{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+  .wrap{max-width:720px;margin:6px auto 0;padding:0 12px}
+  .tabs{position:sticky;top:6px;z-index:5}
+  .kpi.click{cursor:pointer;position:relative;transition:transform .1s}
+  .kpi.click:active{transform:scale(.97)}
+  .kpi.click:after{content:'›';position:absolute;right:11px;top:7px;color:var(--muted);font-size:20px;font-weight:400}
+  .kpi.wide{grid-column:1/-1}
+  .sec{background:var(--card);border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .sec-h{display:flex;align-items:center;gap:10px}
+  .sec-h .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--bg);flex-shrink:0}
+  .sec-h h3{font-size:15px}
+  .sec-h p{font-size:11px;color:var(--muted)}
+  .sec-h .big{margin-left:auto;font-size:24px;font-weight:800}
+  .st{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .sec-h + .st{margin-top:10px}
+  .st .lb{flex:1;min-width:0}
+  .st .lb b{font-size:13px;font-weight:600;display:block}
+  .st .lb small{font-size:11px;color:var(--muted)}
+  .st .bar{margin-top:6px;height:5px}
+  .st .v{font-size:16px;font-weight:800;text-align:right;min-width:48px}
+  .st .go{color:var(--muted);font-size:18px}
+  .dist{display:flex;height:8px;border-radius:5px;overflow:hidden;margin-top:12px;gap:2px}
+  .dist i{display:block;height:100%}
+  .dleg{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+  .hint{font-size:11px;color:var(--muted);margin:6px 4px 0}
+  .ov{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+  .ov.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:82vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:8px 16px 28px;z-index:21;transform:translateY(105%);transition:transform .25s ease,visibility .25s;visibility:hidden}
+  .sheet.show{transform:none;visibility:visible}
+  .grab{width:42px;height:4px;background:var(--line);border-radius:4px;margin:4px auto 12px}
+  .sheet h3{font-size:17px}
+  .sheet .sub{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .grp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 2px;display:flex;align-items:center;gap:6px}
+  .grp .n{color:#fff;border-radius:6px;padding:1px 7px;font-size:11px}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .li .avatar{width:34px;height:34px;font-size:12px}
+  .li div{flex:1;min-width:0}
+  .li b{font-size:14px;display:block}
+  .li small{font-size:12px;color:var(--muted)}
+  .li .go{color:var(--muted);font-size:18px;flex:0}
+  .x{position:absolute;right:12px;top:10px;border:0;background:var(--bg);width:30px;height:30px;border-radius:50%;font-size:16px;color:var(--muted);cursor:pointer}
+  .tabs{display:flex;background:var(--card);border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tabs button{flex:1;border:0;background:none;padding:10px;font-size:14px;font-weight:600;color:var(--muted);border-radius:9px;cursor:pointer}
+  .tabs button.active{background:var(--brand);color:#fff}
+  .filters.empty{display:none}
+  .filters{background:var(--card);border-radius:12px;padding:12px;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .filters label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .filters select{width:100%;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  .full{grid-column:1/-1}
+  .section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:20px 4px 8px;display:flex;align-items:center;gap:6px}
+  .section-title .n{background:var(--brand);color:#fff;border-radius:6px;padding:1px 7px;font-size:11px}
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:10px}
+  .person{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--brand2);color:#3a2a00;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .person h2{font-size:16px}
+  .person small{color:var(--muted);font-size:12px}
+  .score{margin-left:auto;text-align:right}
+  .score b{font-size:22px}
+  .score small{display:block}
+  .commit{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .commit h3{font-size:15px}
+  .commit p{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:20px;white-space:nowrap}
+  .ok{background:var(--ok-bg);color:var(--ok)} .warn{background:var(--warn-bg);color:var(--warn)}
+  .bad{background:var(--bad-bg);color:var(--bad)} .info{background:var(--info-bg);color:var(--info)}
+  .off{background:#eef0f3;color:var(--muted)}
+  .bar{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .doc{margin-top:10px;padding:10px;background:var(--bg);border-radius:8px;font-size:12px;line-height:1.45}
+  .doc span{color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .kpi small{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .kpi b{display:block;font-size:24px;margin-top:4px}
+  .kpi span{font-size:11px;color:var(--muted)}
+  .owd{display:flex;gap:8px;margin-top:10px}
+  .owd div{flex:1;background:var(--bg);border-radius:10px;padding:10px 4px;text-align:center}
+  .owd b{font-size:22px;display:block}
+  .owd small{font-size:11px;color:var(--muted)}
+  .weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+  .wk{border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;line-height:1.3}
+  .wk b{display:block;font-size:13px}
+  .wk .ic{font-size:16px;display:block;margin:2px 0}
+  .act{border-left:4px solid var(--bad);background:var(--bad-bg);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;line-height:1.45}
+  .act b{font-size:13px}
+  .act span{color:var(--muted)}
+  .act.crit{border-left:6px solid #7f0d1c;background:#7f0d1c;color:#fff}
+  .act.crit span{color:#f3d3d8}
+  .act.crit .tag{background:#fff;color:#7f0d1c}
+  .act.aten{border-left:4px solid var(--warn);background:var(--warn-bg)}
+  .act.aten .tag{background:var(--warn);color:#fff}
+  .act .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:10px;margin-right:6px;text-transform:uppercase}
+  .act .reu{font-weight:700;font-size:13px;margin:4px 0 2px}
+  .ac-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .ac-k div{background:var(--bg);border-radius:10px;padding:8px 4px;text-align:center}
+  .ac-k b{display:block;font-size:20px;font-weight:800}
+  .ac-k small{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+  .ac-k .kc{background:#7f0d1c;color:#fff}.ac-k .kc small{color:#f3d3d8}
+  .ac-k .ka{background:var(--warn-bg)}.ac-k .ka b{color:var(--warn)}
+  .fx{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;gap:2px}
+  .fx i{display:block;cursor:pointer}
+  .fxl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;color:var(--muted);margin-top:7px}
+  .fxl span{cursor:pointer;display:flex;align-items:center;gap:5px}
+  .fxl em{width:9px;height:9px;border-radius:3px;display:inline-block;flex-shrink:0}
+  .ac-sub{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:16px 0 2px}
+  .ac-r{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .ac-r .avatar{width:32px;height:32px;font-size:11px}
+  .ac-r .ri{width:32px;height:32px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+  .ac-r .lb{flex:1;min-width:0}.ac-r .lb b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac-r .lb small{font-size:11px;color:var(--muted)}
+  .ac-r .pl{display:flex;gap:4px;flex-shrink:0}
+  .ac-r .pl span{font-size:11px;font-weight:800;border-radius:9px;padding:2px 7px}
+  .pc{background:#7f0d1c;color:#fff}.pa{background:var(--warn-bg);color:var(--warn)}
+  .ac-r .go{color:var(--muted);font-size:18px}
+  .ac-more{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+  .seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin:8px 0 4px}
+  .seg button{flex:1;border:0;background:none;padding:7px;font-size:12px;font-weight:700;color:var(--muted);border-radius:8px;cursor:pointer}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .ghd{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-size:14px;font-weight:800}
+  .ghd .pl{margin-left:auto;display:flex;gap:4px}.ghd .pl span{font-size:11px;font-weight:800;border-radius:9px;padding:2px 7px}
+  .ghd small{font-weight:600;color:var(--muted);font-size:11px}
+  .teste{background:#fff4dc;border:1px solid #f2b705;color:#6b4a00;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:12px;line-height:1.45}
+  .alz{border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:9px 10px;margin-top:8px;font-size:12px;line-height:1.45}
+  .alz.nf{border-left-color:var(--info);background:var(--info-bg)}
+  .alz b{font-size:13px}.alz span{color:var(--muted)}
+  .alz a{display:inline-block;margin-top:5px;font-weight:700;font-size:12px;text-decoration:none;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.07);color:inherit}
+  .act a.lk{display:inline-block;margin-top:6px;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.08);color:inherit}
+  .act.crit a.lk{background:rgba(255,255,255,.18);color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-size:10px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 3px;border-bottom:1px solid var(--line)}
+  td{padding:9px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td small{display:block;color:var(--muted);font-size:11px}
+  td.c,th.c{text-align:center}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+  .alert{border-left:4px solid var(--bad)}
+  .alert li{font-size:13px;margin:6px 0 0 16px}
+  .legend{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .src{font-size:11px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+  .src a{color:var(--info)}
+  .hidden{display:none}
+  /* ===== Ranking ===== */
+  .wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px 14px;border:0;border-radius:12px;background:#25d366;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .wa small{font-weight:500;opacity:.9;font-size:12px}
+  .waTxt{width:100%;min-height:260px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical;background:var(--bg,#f6f7f9);color:var(--ink)}
+  .waBtns{display:flex;gap:8px;margin-top:10px}
+  .waBtns button,.waBtns a{flex:1;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .waBtns a{background:#25d366;border-color:#25d366;color:#fff}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}
+  .chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .areas{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .areas button{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap;cursor:pointer}
+  .areas button small{font-weight:600;color:var(--muted);margin-left:4px}
+  .areas button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .areas button.active small{color:#fff;opacity:.85}
+  .subareas{display:flex;gap:6px;margin-top:6px}
+  .subareas button{border:1px dashed var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:16px;cursor:pointer}
+  .subareas button.active{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--card)}
+  .atag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;background:#eef0f3;color:var(--muted);margin-left:6px;vertical-align:middle}
+  .vazio{text-align:center;padding:40px 16px;color:var(--muted);font-size:14px;line-height:1.5}
+  .vazio b{display:block;font-size:30px;margin-bottom:6px}
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:4px}
+  .pod{background:var(--card);border-radius:12px;padding:12px 6px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+  .pod.p1{padding-top:18px;border:2px solid var(--brand2)}
+  .pod .md{font-size:24px;line-height:1}
+  .pod .avatar{margin:6px auto 4px;width:40px;height:40px;font-size:14px}
+  .pod.p1 .avatar{width:50px;height:50px;font-size:16px}
+  .pod .nm{font-size:12px;font-weight:700;line-height:1.25;min-height:30px}
+  .pod .pct{font-size:20px;font-weight:800;margin-top:2px}
+  .pod.p1 .pct{font-size:24px}
+  .rk{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .rk:last-child{border-bottom:0}
+  .rk .pos{width:24px;text-align:center;font-weight:800;color:var(--muted);font-size:14px;flex-shrink:0}
+  .rk .who{flex:1;min-width:0}
+  .rk .who b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk .who small{font-size:11px;color:var(--muted)}
+  .rk .bar{margin-top:6px;height:5px}
+  .rk .val{font-size:18px;font-weight:800;min-width:52px;text-align:right}
+  .parts{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .parts span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+  .stamp{background:var(--info-bg);color:var(--info);font-size:11px;text-align:center;padding:6px;border-radius:8px;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">🛡️</div>
+  <div><h1>Compromisso <span>Segurança</span></h1>
+    <div class="upd"><i></i>Atualizado em <b id="upd"></b></div></div>
+  <select id="fMes" onchange="render()"><option value="2026-12">Dez/2026</option></select>
+</div>
+
+<div class="wrap">
+  <div id="testeBox"></div>
+  <div class="tabs">
+    <button id="tRank" class="active" onclick="tab('rank')">🏆 Ranking</button>
+    <button id="tInd" onclick="tab('ind')">Individual</button>
+    <button id="tGer" onclick="tab('ger')">Gerencial</button>
+  </div>
+
+  <div class="areas" id="barAreas"></div>
+  <div class="subareas hidden" id="barSub"></div>
+
+  <div class="filters hidden" id="boxNome">
+    <div class="full"><label>Nome</label>
+      <select id="fNome" onchange="render()"></select></div>
+  </div>
+
+  <div id="vRank"></div>
+  <div id="vInd" class="hidden"></div>
+  <div id="vGer" class="hidden"></div>
+  <div class="ov" id="ov" onclick="fecharLista()"></div>
+  <div class="sheet" id="sheet"><button class="x" onclick="fecharLista()">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
+
+  <p class="src">Fontes:<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7fa258ba-4b1e-4de2-83c4-409dff98b696/0296563845d052b77a0d?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">1 · G&amp;G DTO / OWD SAZ</a> (Plant Level · Rio de Janeiro · Packaging · 202612 · Safety Commitment)<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">2 · Monitoreos de Seguridad SAZ</a> (Visión Unidad + Detalles por persona · F. Rio Janeiro · Dic/26)<br>
+  <a href="https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi" target="_blank">3 · Guardian Reporte by Adoption</a> (Adoption · F. Rio Janeiro · 12/26 · tabela por usuário)</p>
+</div>
+
+<script>
+// ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
+const HOJE = new Date(2026,11,17);
+const PRAZOS = {dto1:10, dto2:20};
+const TESTE = '🧪 <b>Versão de teste</b> · DTO vindo do <b>Acadia</b> (data limite no mês). Conta só DTO concluído com data limite em dezembro. Ainda <b>sem filtro de KPI</b> (o Acadia não mostra o KPI Safety Commitment). Painel oficial: <a href="./">aqui</a>.';
+const ATUALIZADO = '17/12/2026 14:40';
+// Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
+// o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
+const FONTE_SEMANA = 'Interaction Log · 17/12 14:40';
+const LIMITE_DIAS_ACAO = 80;
+const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
+const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
+const ehCrit = a => a.dias > LIMITE_CRITICO;
+const nCrit = p => p.acoes80.filter(ehCrit).length + (p.acoes90Ind||0);
+const nAten = p => p.acoes80.filter(a=>!ehCrit(a)).length;
+const META_GUARDIAN = {atos:2, recon:2};
+
+// Semanas do mês (seg–dom), como no Power BI
+const SEMANAS = [
+  {n:1, ini:"2026-12-01", fim:"2026-12-06"},
+  {n:2, ini:"2026-12-07", fim:"2026-12-13"},
+  {n:3, ini:"2026-12-14", fim:"2026-12-20"},
+  {n:4, ini:"2026-12-21", fim:"2026-12-27"},
+  {n:5, ini:"2026-12-28", fim:"2026-12-31"},
+];
+
+const DADOS = [
+ {
+  "nome": "Adriano Franciscao de Ananias",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500131",
+    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 69.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-509269",
+    "nomeDoc": "505 - LAVADORA DE GARRAFAS - BL - 2 - 01 - T",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 55.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-505646",
+    "nomeDoc": "L505 - Inspeção Qualitativa de Motores",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 63.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-10"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Adriano de Freitas Pessoa",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-400207",
+    "nomeDoc": "OWC Linha 511 / Linha 512- ENCHEDORA SIMONAZ",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 69.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-502561",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "62581EFD-017E-4A80-90A188B7BB9FF151"
+   }
+  ]
+ },
+ {
+  "nome": "Alessandro Araujo de Lima",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 4,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505305",
+    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-400268",
+    "nomeDoc": "L505 - INSPETOR ELETRÔNICO - HEUFT - TESTE C",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 92.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-508399",
+    "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-501102",
+    "nomeDoc": "PROCESSO CERVEJA PROCEDIMENTO DE ATIVIDADE À",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 92.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 6,
+   "recon": 4
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507817",
+    "nome": "RET II - Sala de CIP - CIP dos Tanques",
+    "due": "2026-10-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "7A6C2CF4-9AF1-4FAC-9FEF01B13D3615DD"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508399",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "due": "2026-12-23",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "E33DB227-F59B-4D75-901E4BC64519A364"
+   }
+  ]
+ },
+ {
+  "nome": "Anderson Carlos da Silva Rezende",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 4,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-11-15",
+    "doc": "CRJ-501023",
+    "nomeDoc": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 71.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-503760",
+    "nomeDoc": "541 - ARROLHADOR - LIMPEZA DIÁRIA DO ARROLHA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 79.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-501124",
+    "nomeDoc": "L541 - PALETIZADORA - TRANSPORTE DE ROLOS",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-500643",
+    "nomeDoc": "L541 - ENCHEDORA - Circulação de produtos qu",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 28.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 15,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-506940",
+    "nome": "L541 - ENCHEDORA - KHS - INSPEÇÃO CILINDRO E",
+    "due": "2026-11-20",
+    "comp": "2026-12-01",
+    "status": "failed",
+    "nota": "83",
+    "exec": "Francisco Souza",
+    "link": "483A1AB3-78F5-4C1D-A241F8DDB1CF9A4B"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-500869",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Thiago Camargo",
+    "link": "026E3B75-7A8A-4BBB-81F66D7979C5FF3A"
+   }
+  ]
+ },
+ {
+  "nome": "Anderson Carvalho Marins",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-508984",
+    "nomeDoc": "L543 - DESPALETIZADORA KUKA - ORIENTAÇÕES PA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 94.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-04"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
+    "criacao": "24/06/2026",
+    "venc": "25/06/2026",
+    "dias": 176,
+    "status": "Não iniciada",
+    "desc": "Workstation desorganizada, carrinho de ferramentas desorganizado, chão molhado",
+    "reuniao": "Produtividade 502",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12918157"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
+    "criacao": "24/06/2026",
+    "venc": "25/06/2026",
+    "dias": 176,
+    "status": "Não iniciada",
+    "desc": "Chão molhado durante PCM",
+    "reuniao": "Produtividade 502",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12918158"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Rogerio Gomes da Silva (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 84,
+    "status": "Não iniciada",
+    "desc": "Garrafas caídas dentro da área da paletizadora, paletes espalhados no entorno",
+    "reuniao": "Produtividade L543",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/52733?action=13787078"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508399",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "due": "2026-12-23",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627"
+   }
+  ]
+ },
+ {
+  "nome": "Anderson Miranda dos Santos",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-06",
+    "doc": "ZBS-504209",
+    "nomeDoc": "SAZ VPO PILAR SEGURANÇA - Treinamento - Gest",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 81.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-13",
+    "doc": "CRJ-400874",
+    "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE CIP P",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 83.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "papel": "Responsável",
+    "outro": "Laercio da Silva (criou)",
+    "criacao": "03/03/2026",
+    "venc": "31/08/2026",
+    "dias": 288,
+    "status": "Não iniciada",
+    "desc": "Adquirir maleta para célula C.",
+    "reuniao": "Semanal de Manutenção 542",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/47807?action=11820225"
+   },
+   {
+    "papel": "Responsável",
+    "outro": "Laercio da Silva (criou)",
+    "criacao": "16/09/2026",
+    "venc": "31/12/2026",
+    "dias": 91,
+    "status": "Não iniciada",
+    "desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
+   },
+   {
+    "papel": "Responsável",
+    "outro": "Paulo Cesar Santos de Almeida (criou)",
+    "criacao": "22/09/2026",
+    "venc": "10/12/2026",
+    "dias": 86,
+    "status": "Não iniciada",
+    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542.",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "ZBS-500695",
+    "nome": "SAZ - Diretrizes / Aprendizados Glass Inclus",
+    "due": "2026-12-16",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "FACFBE82-4E4E-461E-B1F87F766F2215FB"
+   }
+  ]
+ },
+ {
+  "nome": "Bruno de Oliveira Dias",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505028",
+    "nomeDoc": "RET - ENCHEDORA - SIDEL - SCRUBBING",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 48.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-508955",
+    "nomeDoc": "RET II - ACESSO A REDZONE PELA ÁREA DE DESCA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 77.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 5,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Caique Bortoluci Bastos",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 4,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506376",
+    "nomeDoc": "L502 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 63.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-508399",
+    "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 72.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-501729",
+    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP (fer",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 75.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-509466",
+    "nomeDoc": "LINHA 543 - ENCHEDORA - SETUP (210ml/ 330ml)",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 49.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 2
+  },
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "18/02/2026",
+    "venc": "30/12/2026",
+    "dias": 301,
+    "status": "Fechamento solicitado",
+    "desc": "Realizar a limpeza do fosso da lavadora da 505 na próxima oportunidade de grandes paradas",
+    "reuniao": "SAC CRJ",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=11688071"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Elieber Barros Rosa (responsável)",
+    "criacao": "12/03/2026",
+    "venc": "13/03/2026",
+    "dias": 280,
+    "status": "Fechamento solicitado",
+    "desc": "Isolar área de descarte da talha elétrica até corrigirmos o problema elétrico e conseguirmos descer o carrinho. (VER E AGIR)",
+    "reuniao": "Comitê ergonômico - MP ergonomia CRJ",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/47066?action=11912089"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507326",
+    "nome": "L542 - EMPACOTADORA - KRONES - LIMPEZA E INS",
+    "due": "2026-10-08",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "D4080544-9047-41A6-97D0295603D802AA"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508399",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "due": "2026-12-23",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Pablo Souza",
+    "link": "11D3122B-5A4E-4405-BE43474A4DE9AA3B"
+   }
+  ]
+ },
+ {
+  "nome": "Carlos Alberto Lucio da Rocha",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-503068",
+    "nomeDoc": "Descarregamento de carretas de Soda Cáustica",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-505786",
+    "nomeDoc": "PPM - Apontamento de produção",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 3
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Klaus Teixeira Schmitt Avila (responsável)",
+    "criacao": "03/07/2026",
+    "venc": "17/07/2026",
+    "dias": 167,
+    "status": "Fechamento solicitado",
+    "desc": "Realizar desobstrução do ralo no interior da sala de lubrificantes de esteiras de transporte da Ret 2.",
+    "reuniao": "Segurança Facilities",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/38687?action=13002051"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-503068",
+    "nome": "Descarregamento de carretas de Soda Cáustica",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Yhan Benedito",
+    "link": "E9EB8FD9-2C90-43E6-AC08BC78D0B7F1BE"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508182",
+    "nome": "QA - Sistemática de Bloqueio e Segregação de",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Rodrigo Silva",
+    "link": "DB4D4643-4B40-48A7-BE3FC20F612E3055"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-506722",
+    "nome": "QUALIDADE (QRM) - BOOK DE FALHAS DE INSUMOS",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Fabiano Moraes",
+    "link": "7F5073F5-597C-49CB-9C8A75C5A56BD126"
+   }
+  ]
+ },
+ {
+  "nome": "Carlos Felipe Duarte Coelho",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 4,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-19",
+    "doc": "CRJ-506940",
+    "nomeDoc": "L541 - ENCHEDORA - KHS - INSPEÇÃO CILINDRO E",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 45.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-19",
+    "doc": "CRJ-500869",
+    "nomeDoc": "L541 - INSPETOR - Book de CIL - Semanais",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 25.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-501247",
+    "nomeDoc": "L514 - Preparo da Sala de CIP 514/541",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 48.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-501362",
+    "nomeDoc": "L541 - ENCHEDORA E RINSER - Scrubbing",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 51.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 16,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-501363",
+    "nome": "L541 - ENCHEDORA - Inspeção de Válvulas",
+    "due": "2026-10-15",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Anne Assis",
+    "link": "0ED57881-A96B-4FDF-8CAE3AAA10079CAB"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507022",
+    "nome": "541 - INSPETOR DE GARRAFAS (EBI) - INSPEÇÃO",
+    "due": "2026-10-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "A6228A76-DBFC-4CF1-AAEFBD658DF1B980"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-501023",
+    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "due": "2026-12-11",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Ronald Claudino",
+    "link": "AF1F3CD6-40C6-4BFA-913004507AE46492"
+   }
+  ]
+ },
+ {
+  "nome": "Carol Cristine da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "31/07/2026",
+    "venc": "07/08/2026",
+    "dias": 139,
+    "status": "Não iniciada",
+    "desc": "Reposição de alguns itens de manutenção",
+    "reuniao": "Semanal OWC",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/35921?action=13247829"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-502082",
+    "nome": "L514 - Book de CIL Alimentador de tampas - A",
+    "due": "2026-11-29",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Luiz Chagas",
+    "link": "5D292D29-9DD7-4DB1-8057D47B02F0DC19"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-500620",
+    "nome": "L514 - EMPACOTADORA-ABASTECER COM FILME SHRI",
+    "due": "2026-11-29",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "D0F1E9F7-FC7D-43F5-972385B7BD3CF3AB"
+   }
+  ]
+ },
+ {
+  "nome": "Cauan Zeviani Honorio",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502461",
+    "nomeDoc": "L542 - EMPACOTADORA - AUTOFLEX GPI 3 - BLOQU",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 1,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 8,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Claudio Jose da Silva Alvarez",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506662",
+    "nomeDoc": "L561/L562 - Paletizadoras- PROCEDIMENTO DE B",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-07",
+    "doc": "CRJ-2087",
+    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-12",
+    "doc": "CRJ-2087",
+    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502988",
+    "nomeDoc": "L562 - Paletizadora Krones - LUBRIFICAÇÃO DA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 55.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "REFRI",
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-07",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-500691",
+    "nome": "L562 - INSPETOR ELETRÔNICO - TESTE DE REJEIÇ",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Renata Amaral",
+    "link": "A172C2BC-49B4-41FB-B09BE6291821D118"
+   }
+  ]
+ },
+ {
+  "nome": "Davi de Souza Dias",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-400447",
+    "nomeDoc": "TRANSPORTE OWC - MANUTENÇÃO PREVENTIVA - LIM",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 67.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-500289",
+    "nomeDoc": "TRANSPORTE - INSPEÇÃO DE ROTA TRANSPORTE DE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 52.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CCI-501228",
+    "nomeDoc": "INSPEÇÃO E MANUTENÇÃO EM TRANSPORTADOR DE ES",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 59.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 5
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Denilton Bahiense de Souza",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-500380",
+    "nomeDoc": "L503 - LAVADORA DE GRFS - SAN MATINS - QUALI",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 72.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-11",
+    "doc": "CRJ-505870",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 1,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 2
+  },
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "30/11/2026",
+    "dias": 83,
+    "status": "Fechamento solicitado",
+    "desc": "Repor os cadeados de bloqueio da desencaixotadora",
+    "reuniao": "Produtividade 503",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19992?action=13796305"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507221",
+    "nome": "USO DE CONTROLE TIPO JOG",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "D88DF0A2-A887-4760-96F5A00EE27807BF"
+   }
+  ]
+ },
+ {
+  "nome": "Edson de Barros Pereira",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506734",
+    "nomeDoc": "L501 - PROCEDIMENTOS DE SEGURANÇA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 89.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505985",
+    "nome": "L501 - AVALIAÇÃO DE RISCO",
+    "due": "2026-12-23",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Rafael Silva",
+    "link": "46EEA233-FEB9-422B-A015673F6E223E6F"
+   }
+  ]
+ },
+ {
+  "nome": "Fabiano Lemos de Melo",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 4,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506943",
+    "nomeDoc": "L561/L562 - Avaliação de risco G1",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 38.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-506949",
+    "nomeDoc": "L561/L562 - Avaliação de risco G2",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 78.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-502942",
+    "nomeDoc": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 83.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-502942",
+    "nomeDoc": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 83.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "REFRI",
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-08",
+    "2026-12-14"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 3,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 6,
+   "recon": 6
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Francisco Anderson Moraes Gomes",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-505884",
+    "nomeDoc": "L542-Rinser - Troca das pinças (garras)",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 71.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-504438",
+    "nomeDoc": "Retornáveis - Assepsia Diária das Enchedoras",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 59.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Guilherme Sabino da Silva Vieira",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-501132",
+    "nomeDoc": "L541 - EMPACOTADORA 02 - Book de CIL - Quinz",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 74.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508660",
+    "nomeDoc": "L514 - Sala de CIP - Dosagem de produtos quí",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 36.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-501023",
+    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "due": "2026-12-11",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Alexandre Cardoso",
+    "link": "2A42C12C-5A4C-4FB8-B627386D2E8EE05D"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508348",
+    "nome": "L512 - Empacotadora GPI - Limpeza e Inspeção",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "David Silva",
+    "link": "3EFE4417-16D0-4F56-80E8BAE5FC6264D5"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-500869",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Alexandre Cardoso",
+    "link": "F91B6098-4C34-4A5A-AEAC0CA4574D3C86"
+   }
+  ]
+ },
+ {
+  "nome": "Gustavo Rodrigues da Costa",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 9,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502561",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502601",
+    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09",
+    "2026-12-15"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Higor Sampaio Rodrigues",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-505994",
+    "nomeDoc": "OWR - SALA DE CIP - CIP DOS TANQUES",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-505870",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "REFRI",
+  "mon": {
+   "feitos": [
+    "2026-12-04"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Ian Olivier Kusakawa Shiba",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-09",
+    "doc": "CRJ-507375",
+    "nomeDoc": "L512 - PROCEDIMENTO DE LUBRIFICAÇÃO DA ENCHE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 41.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-12",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Jessica Gomes da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 5,
+   "saidas": 3,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-11-17",
+    "doc": "ZBS-504014",
+    "nomeDoc": "ABI SAFE SAZ - Pilar de Segurança - Treiname",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 58.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-17",
+    "doc": "CRJ-501443",
+    "nomeDoc": "L514 - Enchedora - Scrubbing",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 98.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-509494",
+    "nomeDoc": "514 - SEGURANÇA - PROCEDIMENTO SAM - DESPALE",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-507433",
+    "nomeDoc": "L514 - INSPEÇÃO PREVENTIVA DE VÁLVULAS DE EN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-509344",
+    "nomeDoc": "PACKAGING - PROCEDIMENTO DE INSPEÇÃO DE LATA",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-10",
+    "2026-12-14"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 14,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Jonathan da Silva Santana",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-507051",
+    "nomeDoc": "511/512- SALA DE CIP - ACESSO SEGURO + CIP",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-505923",
+    "nomeDoc": "L512 - DESPALETIZADORA - LIMPEZA E INSPEÇÃO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 90.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-09",
+    "2026-12-17"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 3,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "João Rafael Moura Sarte",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509377",
+    "nomeDoc": "505 - ENCHEDORA - SIDEL - ASSEPSIA DIÁRIA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 32.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-508889",
+    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  - DESTR",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-506310",
+    "nomeDoc": "RET 2 - Acesso a redzone para intervenções.",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 89.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-12"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 6,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Laercio da Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-508399",
+    "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 89.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 5
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Anderson Miranda dos Santos (responsável)",
+    "criacao": "03/03/2026",
+    "venc": "31/08/2026",
+    "dias": 288,
+    "status": "Não iniciada",
+    "desc": "Adquirir maleta para célula C.",
+    "reuniao": "Semanal de Manutenção 542",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/47807?action=11820225"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Anderson Miranda dos Santos (responsável)",
+    "criacao": "16/09/2026",
+    "venc": "31/12/2026",
+    "dias": 91,
+    "status": "Não iniciada",
+    "desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-400875",
+    "nome": "L542 - ENCHEDORA - SIDEL - FINAL DE PRODUÇÃO",
+    "due": "2026-11-19",
+    "comp": "2026-12-16",
+    "status": "failed",
+    "nota": "22",
+    "exec": "",
+    "link": "BFEE28C1-CAE0-413C-A610B93B36EA2D12"
+   },
+   {
+    "tipo": "fora",
+    "doc": "CRJ-507931",
+    "nome": "L542 - EMPACOTADORA - AUTOFLEX GPI 3 - LIMPE",
+    "due": "2026-11-26",
+    "comp": "2026-12-04",
+    "status": "failed",
+    "nota": "84",
+    "exec": "",
+    "link": "43819ED9-CC94-4944-B86DACDDC86F4445"
+   },
+   {
+    "tipo": "fora",
+    "doc": "CRJ-507298",
+    "nome": "L542 - EMPACOTADORA - KRONES - LIMPEZA E INS",
+    "due": "2026-11-30",
+    "comp": "2026-12-16",
+    "status": "failed",
+    "nota": "85",
+    "exec": "",
+    "link": "7CD8BDC5-1371-42C2-95962149F00E2553"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508399",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "due": "2026-12-23",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "03F17799-92CD-462D-83C6178CC783F3E5"
+   }
+  ]
+ },
+ {
+  "nome": "Leandro Leite Ferraz",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 6,
+   "saidas": 2,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-23",
+    "doc": "CRJ-508150",
+    "nomeDoc": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-23",
+    "doc": "CRJ-508295",
+    "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-508295",
+    "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-508295",
+    "nomeDoc": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-03",
+    "doc": "CRJ-503188",
+    "nomeDoc": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BRAÇOS",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-07",
+    "doc": "CRJ-505994",
+    "nomeDoc": "OWR - SALA DE CIP - CIP DOS TANQUES",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "REFRI",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507677",
+    "nome": "L561 - Sopradora SBO24 SIDEL - CHECK DE TERR",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Andre Nogueira",
+    "link": "64CB8851-55DF-4914-884C28E7BF821726"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-1000",
+    "nome": "L561 - Sopradora SIDEL SBO24 - MANUAL",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Yan Lobato",
+    "link": "24275E8E-57BB-47EE-95D898C762A68320"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508150",
+    "nome": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Max Mendes",
+    "link": "C9F12818-8FCB-4F92-A84720764064A03E"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508150",
+    "nome": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Brendon Salles",
+    "link": "63A54E38-8E97-4012-938353C71CA0D289"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508295",
+    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Alex Freitas",
+    "link": "7BFBA5D2-C5D8-4DED-80BD22F2CB889979"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508295",
+    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Yan Lobato",
+    "link": "0BDBD9A4-D220-48A0-B03BD6EE9577975E"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-2020",
+    "nome": "L562 - Sopradora SIDEL - SBO10 - PROCEDIMENT",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Donizete Marins",
+    "link": "9DA4EE5A-D421-480C-AF96CF2EBF21E883"
+   }
+  ]
+ },
+ {
+  "nome": "Leonardo Henrique da Silva Alarcao",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Lisandro da Silva Rocha",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 6,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-26",
+    "doc": "CRJ-506463",
+    "nomeDoc": "L503 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-504984",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-509419",
+    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PROCEDIM",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507997",
+    "nomeDoc": "L506 - ENCAIXOTADORA - PROCEDIMENTO DE BLOQU",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-503862",
+    "nomeDoc": "L503-Inspeção Preventiva Modulação do Alinha",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-502023",
+    "nomeDoc": "L506 - PALETIZADORA - SANMARTIN - PROCEDIMEN",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Luis Antonio Goncalves da Silva Filho",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-507472",
+    "nomeDoc": "TRANSPORTE OWC - PARE 1 MINUTO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 63.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-11",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 7,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 7,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Luis Claudio Batista de Carvalho",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 83,
+    "status": "Não iniciada",
+    "desc": "Revisar procedimento de LOTOTO do transporte de paletes",
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796463"
+   },
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 83,
+    "status": "Não iniciada",
+    "desc": "Revisar procedimento de LOTOTO do magazine de paletes",
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796464"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Jose Ricardo Bruno Machado (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 83,
+    "status": "Em andamento",
+    "desc": "Repor proteção de ventoinhas dos transportes de paletes",
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796466"
+   },
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 83,
+    "status": "Não iniciada",
+    "desc": "Completar cadeados faltantes do bloqueio múltiplo",
+    "reuniao": "Produtividade 501",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796467"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400817",
+    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "FF8A7595-0AB7-4849-A60A9F35AC7884CD"
+   }
+  ]
+ },
+ {
+  "nome": "Luiz Ricardo Medeiros",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500416",
+    "nomeDoc": "L503 - FLUXOGRAMA DE CODIFICAÇÃO E ROTULAGEM",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500049",
+    "nomeDoc": "L503 - PASTEURIZADOR - KHS",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-502757",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - A",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-507791",
+    "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E COLOC",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-08"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 1
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Thiago da Silva Bernardo (responsável)",
+    "criacao": "18/06/2026",
+    "venc": "19/06/2026",
+    "dias": 182,
+    "status": "Não iniciada",
+    "desc": "Excesso de garrafeiras quebradas sendo abastecidas pela Logística, sem o terceiro para retirada; comunicado ao Sup. da Log",
+    "reuniao": "Produtividade 502",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12866606"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Thiago da Silva Bernardo (responsável)",
+    "criacao": "18/06/2026",
+    "venc": "19/06/2026",
+    "dias": 182,
+    "status": "Não iniciada",
+    "desc": "Comunicar em troca de turno o baixo relato no GUARDIAN pela operação",
+    "reuniao": "Produtividade 502",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12866607"
+   },
+   {
+    "papel": "Criador",
+    "outro": "Alcimar de Castro Marques (responsável)",
+    "criacao": "24/06/2026",
+    "venc": "26/06/2026",
+    "dias": 176,
+    "status": "Fechamento solicitado",
+    "desc": "Garantir a operacionalidade da Despal2",
+    "reuniao": "Produtividade 502",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12919067"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Marcelo Lazari Alves",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 6,
+   "saidas": 6,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 0.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 0.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 89.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-506654",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 93.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-200001",
+    "nomeDoc": "565-Enchedora-Insp. réguas de alívio cip/pro",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-500464",
+    "nomeDoc": "REFRI - L561/L562 - Paletizadora - Inspeção",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "REFRI",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-08"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 6,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 5,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-502225",
+    "nome": "Linha 561- ENCHEDORA - PROCEDIMENTO DE LUBRI",
+    "due": "2026-11-30",
+    "comp": "2026-12-02",
+    "status": "failed",
+    "nota": "0",
+    "exec": "Lucas Ribeiro",
+    "link": "671383AB-86D4-4646-99B4BB5A75777E9D"
+   },
+   {
+    "tipo": "fora",
+    "doc": "CRJ-502225",
+    "nome": "Linha 561- ENCHEDORA - PROCEDIMENTO DE LUBRI",
+    "due": "2026-11-30",
+    "comp": "2026-12-02",
+    "status": "failed",
+    "nota": "0",
+    "exec": "Lucas Correa",
+    "link": "E7D97AAC-7AB9-45F2-B4988303B30C48F4"
+   }
+  ]
+ },
+ {
+  "nome": "Mariana de Souza Pinto",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-02",
+    "doc": "CRJ-NR514006",
+    "nomeDoc": "L514 - EMPACOTADORA - PROCEDIMENTO DE BLOQUE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 79.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-02"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 7,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "04/09/2026",
+    "venc": "11/09/2026",
+    "dias": 103,
+    "status": "Fechamento solicitado",
+    "desc": "Organizar materiais que estão no fundo da linha.",
+    "reuniao": "SAC CRJ",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=13594144"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Pamella Cristina Gonzaga Nascimento Nazareth",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-509255",
+    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 93.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-01",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Paulo Cesar Santos de Almeida",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-508918",
+    "nomeDoc": "L542 - DESPALETIZADORA TRANSPAK - BLOQUEIO D",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-502260",
+    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-17",
+    "doc": "CRJ-502260",
+    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-17"
+   ],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 4
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Anderson Miranda dos Santos (responsável)",
+    "criacao": "22/09/2026",
+    "venc": "10/12/2026",
+    "dias": 86,
+    "status": "Não iniciada",
+    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542.",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-503586",
+    "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Pablo Souza",
+    "link": "43C228E8-1244-492F-BB9EED7D37F2543B"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-503586",
+    "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Diego Silva",
+    "link": "6A1441B0-E9F2-4AD6-8721418453A190FB"
+   }
+  ]
+ },
+ {
+  "nome": "Paulo Francisco Nascimento",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-507471",
+    "nomeDoc": "TRANSPORTE OWC - LOTOTO no Transportador",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 88.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-508727",
+    "nomeDoc": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO DO CO",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 90.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-505616",
+    "nomeDoc": "L514 - ALIMENTADOR - SUBSTITUIR FACA DA UNID",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 50.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Klaus Teixeira Schmitt Avila (responsável)",
+    "criacao": "28/05/2026",
+    "venc": "04/06/2026",
+    "dias": 202,
+    "status": "Fechamento solicitado",
+    "desc": "Direcionar time para reformar os guarda-corpos do fundo de linha da 514",
+    "reuniao": "Facilities - Cervejaria Rio de Janeiro",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/42790?action=12683957"
+   }
+  ],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-501684",
+    "nome": "L514 - EMPACOTADORA - ZONA DE CORTE - ROLOS",
+    "due": "2026-10-30",
+    "comp": "2026-12-16",
+    "status": "failed",
+    "nota": "72",
+    "exec": "",
+    "link": "3082ACB3-7F5A-437F-997026BD3633CBB9"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-502056",
+    "nome": "L514 - MESA DIVERTER - PROCEDIMENTO DE LIMPE",
+    "due": "2026-10-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "CD7D8B84-0C6C-427A-81591D6247AA4A03"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505540",
+    "nome": "L514 - PTP de Codificação",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Lucas Silva",
+    "link": "1F364169-9718-405B-93A929CA1ED098B9"
+   }
+  ]
+ },
+ {
+  "nome": "Ravardier Vargas Antunes Junior",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-10",
+    "doc": "CRJ-500133",
+    "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCEDIMENT",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 91.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-500131",
+    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 96.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-09"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 3,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400817",
+    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "1653B083-782D-41CA-82CC043DBFE6BE05"
+   }
+  ]
+ },
+ {
+  "nome": "Renan de Oliveira dos Santos",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-30",
+    "doc": "CRJ-502697",
+    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-06",
+    "doc": "CRJ-506425",
+    "nomeDoc": "Check de Carregamento e Bloqueio de Caminhão",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-504882",
+    "nomeDoc": "LAVADORA DE GARRAFAS - COLETA DE SODA NA LAV",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 86.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-02",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 2,
+   "recon": 4
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-501971",
+    "nome": "Arrolhador -  Check de Altura dos lacradores",
+    "due": "2026-11-20",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "Anildo Santos",
+    "link": "1D3B4840-DB01-4631-87143E02F73C87EC"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507414",
+    "nome": "RET 1 - Acesso a redzone para intervenções",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "467B62D1-E456-4665-9C49F79585587F76"
+   }
+  ]
+ },
+ {
+  "nome": "Renan dos Santos Cavalleiro",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 3,
+   "saidas": 3,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-11-18",
+    "doc": "CRJ-507311",
+    "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp coloc",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500802",
+    "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 80.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-08",
+    "doc": "CRJ-500802",
+    "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507311",
+    "nome": "CRJ 562 Paletizadora - 2016H-Insp comp coloc",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "1429E10E-4434-48BA-818311C5193483BB"
+   }
+  ]
+ },
+ {
+  "nome": "Renato Mangia da Silva",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-11-20",
+    "doc": "CRJ-509460",
+    "nomeDoc": "L512 - Enchedora - Jog",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 81.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "28/07/2026",
+    "venc": "30/07/2026",
+    "dias": 141,
+    "status": "Não iniciada",
+    "desc": "Fazer marcação nas áreas dos corrimãos da enchedora 512",
+    "reuniao": "Semanal OWC",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/35921?action=13220419"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Renato Paulinha Machado Assis",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-17"
+   ],
+   "comAcoes": 0,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 0,
+   "recon": 0
+  },
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Andre Monteiro Souza (responsável)",
+    "criacao": "24/09/2026",
+    "venc": "10/12/2026",
+    "dias": 83,
+    "status": "Em andamento",
+    "desc": "Instalar fixação nas portas frontais da ROT 01",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13794534"
+   }
+  ],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Robert Leonardo Carreiro de Barros",
+  "cargo": "Coordinator",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 4,
+   "saidas": 3,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-501838",
+    "nomeDoc": "511 e 512 - ESTANQUEIDADE",
+    "kpi": "Acadia",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-501838",
+    "nomeDoc": "511 e 512 - ESTANQUEIDADE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 70.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-501838",
+    "nomeDoc": "511 e 512 - ESTANQUEIDADE",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 50.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-14",
+    "doc": "CRJ-400165",
+    "nomeDoc": "L511-EMPACOTADORA KISTER -ABASTECIMENTO DE F",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 76.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-11",
+    "2026-12-16"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": 2,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": null,
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Rodrigo de Oliveira Silva",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 0,
+   "saidas": 0,
+   "acoesIAL": 0
+  },
+  "dtos": [],
+  "subarea": "RET 2",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-11"
+   ],
+   "comAcoes": 1,
+   "totalAcoes": null,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 0
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-500048",
+    "nome": "L506 - ROTULADORA - KRONES - ANOMALIAS E SOL",
+    "due": "2026-10-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "550B5058-0E1B-4EEC-BB7EF860EDD1C02C"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-501753",
+    "nome": "CORRENTES TRANSMISSORAS - PROCEDIMENTO DE LU",
+    "due": "2026-11-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "EDA35689-21FC-4C50-ADD8839BB95D26DB"
+   }
+  ]
+ },
+ {
+  "nome": "Susan Melo da Rocha",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 2,
+   "saidas": 2,
+   "acoesIAL": 2
+  },
+  "dtos": [
+   {
+    "data": "2026-12-04",
+    "doc": "CRJ-505468",
+    "nomeDoc": "Sala de Químicos OWC - Tríplice Lavagem de B",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 60.0,
+    "acoes": 0
+   },
+   {
+    "data": "2026-12-09",
+    "doc": "CRJ-508628",
+    "nomeDoc": "ADEGAS - PREPARO DE BANHO DE GUARDA",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 7.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "OWC",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-09",
+    "2026-12-17"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 9,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 4,
+   "recon": 2
+  },
+  "acoes80": [],
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507497",
+    "nome": "L511 - ENCHEDORA - Lubrificação manual dos p",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "",
+    "exec": "",
+    "link": "2738E709-922E-47BD-B47D12E2473FFAB9"
+   }
+  ]
+ },
+ {
+  "nome": "Thais Wilhelm Caldas",
+  "cargo": "Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 0
+  },
+  "dtos": [
+   {
+    "data": "2026-12-15",
+    "doc": "CRJ-505305",
+    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 56.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "RET 1",
+  "mon": {
+   "feitos": [
+    "2026-12-03",
+    "2026-12-10",
+    "2026-12-15"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 4,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 4,
+   "recon": 3
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ },
+ {
+  "nome": "Vinicius Lourenco Bardi",
+  "cargo": "Maintenance Supervisor",
+  "unidade": "Cervejaria Rio de Janeiro",
+  "area": "Packaging",
+  "mes": "2026-12",
+  "owd": {
+   "previstos": 2,
+   "executado": 1,
+   "saidas": 1,
+   "acoesIAL": 1
+  },
+  "dtos": [
+   {
+    "data": "2026-12-16",
+    "doc": "CRJ-502121",
+    "nomeDoc": "LINHA 512 - EMPACOTADORA KHS - SHUTDOWN",
+    "kpi": "Acadia",
+    "status": "failed",
+    "nota": 75.0,
+    "acoes": 0
+   }
+  ],
+  "subarea": "ENG. PACK",
+  "mon": {
+   "feitos": [
+    "2026-12-04",
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "comAcoes": 2,
+   "totalAcoes": 5,
+   "rotina": "Monitoramento Segurança Liderança"
+  },
+  "guardian": {
+   "atos": 1,
+   "recon": 1
+  },
+  "acoes80": [],
+  "acoes90Ind": 0
+ }
+];
+
+// Totais da área (DTO – Packaging RJ, 202612, Safety Commitment)
+const AREA = {lideres:53, lideresExec:16, previstos:106, executado:55, saidas:42, acoesIAL:34};
+
+// ====== REGRAS ======
+const D = s => new Date(s+"T00:00");
+function statusDTO(dto, diaPrazo, mes){
+  const [a,m] = mes.split('-').map(Number);
+  const prazo = new Date(a,m-1,diaPrazo);
+  if(dto) return {txt:"Realizado ✓",cls:"ok",pts:1,cor:"var(--ok)"};
+  if(HOJE>prazo) return {txt:"Vencido",cls:"bad",pts:0,cor:"var(--bad)"};
+  const dias = Math.round((prazo-HOJE)/864e5);
+  return dias===0 ? {txt:"Vence hoje",cls:"bad",pts:0,cor:"var(--bad)"}
+                  : {txt:`Faltam ${dias} dia(s)`,cls:"info",pts:0,cor:"var(--info)"};
+}
+// 1 monitoramento por semana
+function statusSemanas(p){
+  return SEMANAS.map(s=>{
+    const feito = p.mon.feitos.find(d=>d>=s.ini && d<=s.fim);
+    if(feito) return {...s, st:"ok", ic:"✅", txt:fmt(feito)};
+    if(D(s.fim) < HOJE) return {...s, st:"bad", ic:"❌", txt:"não feito"};
+    if(D(s.ini) <= HOJE) return {...s, st:"info", ic:"⏳", txt:"até "+fmt(s.fim)};
+    return {...s, st:"off", ic:"·", txt:"futura"};
+  });
+}
+const fmt = d => d ? d.split('-').reverse().slice(0,2).join('/') : "—";
+const ini = n => n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(p=>p[0]).join('');
+const $ = id => document.getElementById(id);
+const dtosOrd = p => [...p.dtos].sort((a,b)=>a.data.localeCompare(b.data));
+const corPct = v => v>=100?'var(--ok)':v>=50?'var(--warn)':'var(--bad)';
+const UNIDADE = "Cervejaria Rio de Janeiro", AREA_NOME = "Packaging";
+// Filtro de Área: Packaging todo · ENG. PACK · Retornáveis (RET 1 + RET 2) · OWC · Refri
+const GRUPOS = {
+  TODOS:{lb:'Packaging', subs:null},
+  ENG:{lb:'ENG Pack', subs:['ENG. PACK']},
+  RET:{lb:'Retornáveis', subs:['RET 1','RET 2']},
+  OWC:{lb:'OWC', subs:['OWC']},
+  REFRI:{lb:'Refri', subs:['REFRI']},
+};
+let GRUPO='TODOS', SUB='';
+const noGrupo = (p,g) => !GRUPOS[g].subs || GRUPOS[g].subs.includes(p.subarea);
+const filtrados = () => DADOS.filter(p=>p.unidade===UNIDADE && p.area===AREA_NOME && p.mes===$('fMes').value
+                                   && noGrupo(p,GRUPO) && (!SUB || p.subarea===SUB));
+function renderAreas(){
+  const base = DADOS.filter(p=>p.mes===$('fMes').value);
+  $('barAreas').innerHTML = Object.entries(GRUPOS).map(([k,g])=>`<button class="${k===GRUPO?'active':''}" onclick="setGrupo('${k}')">${g.lb}<small>${base.filter(p=>noGrupo(p,k)).length}</small></button>`).join('');
+  const subs = GRUPOS[GRUPO].subs && GRUPOS[GRUPO].subs.length>1 ? GRUPOS[GRUPO].subs : null;
+  $('barSub').classList.toggle('hidden',!subs);
+  if(subs) $('barSub').innerHTML = [['','Todos'],...subs.map(x=>[x,x])].map(([v,l])=>`<button class="${v===SUB?'active':''}" onclick="setSub('${v}')">${l}</button>`).join('');
+  const atual=$('fNome').value, lista=filtrados();
+  $('fNome').innerHTML = lista.map(p=>`<option>${p.nome}</option>`).join('');
+  if(lista.some(p=>p.nome===atual)) $('fNome').value=atual;
+}
+function setGrupo(g){ GRUPO=g; SUB=''; render(); }
+function setSub(s){ SUB=s; render(); }
+
+function calc(p){
+  const [d1,d2]=dtosOrd(p);
+  const s1=statusDTO(d1,PRAZOS.dto1,p.mes), s2=statusDTO(d2,PRAZOS.dto2,p.mes);
+  const sem=statusSemanas(p);
+  const vencidas=sem.filter(s=>s.st==='ok'||s.st==='bad');           // semanas já fechadas ou feitas
+  const monOk=sem.filter(s=>s.st==='ok').length;
+  const semCorrIni = (SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim))||{}).ini || '9999';
+  const feitosFechados = p.mon.feitos.filter(d=>d<semCorrIni);          // semana atual ainda não tem 'com ação' no Power BI
+  const semAcao=Math.max(feitosFechados.length-p.mon.comAcoes,0);
+  const monCump=Math.max(monOk-semAcao,0);                           // semana só conta se teve ação
+  // Monitoramento = compromisso SEMANAL: só a semana corrente conta (feito = 100%, não feito = 0%)
+  const semCorr = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  const monPct = semCorr ? (semCorr.st==='ok'?100:0) : 100;
+  const dtoNE = p.owd===null;
+  // DTO: só conta o que já venceu ou já foi feito (DTO ainda no prazo não penaliza)
+  // DTO = compromisso MENSAL: 2 DTOs no mês (cada um vale 50%)
+  const dtoPct = dtoNE? null : Math.round(Math.min(p.dtos.length,2)/2*100);
+  const semAtual = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  const dtoFeitos = p.dtos.length;
+  const g=p.guardian;
+  const gPct = g? Math.round((Math.min(g.atos,META_GUARDIAN.atos)+Math.min(g.recon,META_GUARDIAN.recon))/(META_GUARDIAN.atos+META_GUARDIAN.recon)*100) : null;
+  const gOk = g? (g.atos>=META_GUARDIAN.atos && g.recon>=META_GUARDIAN.recon) : null;
+  const partes=[monPct].concat(dtoPct===null?[]:[dtoPct]).concat(gPct===null?[]:[gPct]);
+  if(dtoNE){ s1.cls=s2.cls='off'; s1.cor=s2.cor='var(--off)'; s1.txt=s2.txt='n/e'; }
+  return {feitosFechados,d1,d2,s1,s2,sem,semAtual,dtoFeitos,monOk,semAcao,monCump,dtoNE,monDevidos:vencidas.length,monPct,dtoPct,gPct,gOk,geral:Math.round(partes.reduce((a,b)=>a+b,0)/partes.length)};
+}
+
+// ====== INDIVIDUAL ======
+function renderInd(){
+  const p = filtrados().find(x=>x.nome===$('fNome').value);
+  if(!p){ $('vInd').innerHTML='<div class="card">Sem dados para o filtro.</div>'; return; }
+  const c = calc(p);
+  const blocoDTO = (t,s,d,pz)=>`
+    <div class="card">
+      <div class="commit">
+        <div><h3>${t} – até dia ${String(pz).padStart(2,'0')}</h3><p>Concluído em: <b>${d?fmt(d.data):'—'}</b></p></div>
+        <span class="badge ${s.cls}">${s.txt}</span>
+      </div>
+      <div class="bar"><i style="width:${s.pts*100||6}%;background:${s.cor}"></i></div>
+      ${d?`<div class="doc"><b>${d.doc}</b> · ${d.nomeDoc}<br>
+        <span>KPI: ${d.kpi} · Nota: ${d.nota.toFixed(1).replace('.',',')}% · ${d.status==='passed'?'✅ passed':'⚠️ failed'} · ${d.acoes} ação(ões) criada(s)</span></div>`:''}
+    </div>`;
+  const nFech = c.feitosFechados.length, nComAc = Math.min(p.mon.comAcoes, nFech), semanaPend = p.mon.feitos.length - nFech;
+  const acoesOk = nFech===0 ? null : nComAc>=nFech;
+  $('vInd').innerHTML = `
+    <div class="section-title">Resumo</div>
+    <div class="card person">
+      <div class="avatar">${ini(p.nome)}</div>
+      <div><h2>${p.nome}</h2><small>${p.cargo} · ${p.area} <span class="atag">${p.subarea}</span> · Rio de Janeiro</small></div>
+      <div class="score"><b style="color:${corPct(c.geral)}">${c.geral}%</b><small>aderência geral</small></div>
+    </div>
+
+    <div class="section-title"><span class="n">1</span> DTOs de Segurança</div>
+    ${c.dtoNE?`<div class="card"><div class="commit"><div><h3>Não encontrado</h3><p>Nome não aparece na base de DTO de Packaging RJ (Plant Level · 202612)</p></div><span class="badge off">n/e</span></div></div>`:`
+    ${blocoDTO("DTO 1",c.s1,c.d1,PRAZOS.dto1)}
+    ${blocoDTO("DTO 2",c.s2,c.d2,PRAZOS.dto2)}
+    <div class="card">
+      <div class="commit"><div><h3>OWD no mês</h3><p>Safety Commitment · Dezembro/2026</p></div></div>
+      <div class="owd">
+        <div><b>${p.owd.previstos}</b><small>Previstos</small></div>
+        <div><b>${p.owd.executado}</b><small>Executados</small></div>
+        <div><b>${p.owd.saidas}</b><small>Com saída</small></div>
+        <div><b>${p.owd.acoesIAL}</b><small>Saída c/ ação IAL</small></div>
+      </div>
+    </div>`}
+    ${alertasDTO(p)}
+
+    <div class="section-title"><span class="n">2</span> Monitoramento de Segurança</div>
+    <div class="card">
+      <div class="commit">
+        <div><h3>1 por semana · com ação</h3><p>${p.mon.rotina}</p></div>
+        <span class="badge ${c.monPct>=100?'ok':'bad'}">${c.monPct>=100?'Semana atual ✓':'Semana atual pendente'}</span>
+      </div>
+      <div class="weeks">
+        ${c.sem.map(s=>`<div class="wk ${s.st}"><b>S${s.n}</b><span class="ic">${s.ic}</span>${s.txt}</div>`).join('')}
+      </div>
+      <div class="owd">
+        <div><b>${p.mon.feitos.length}</b><small>Realizados</small></div>
+        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${nComAc}/${nFech}</b><small>Com ação criada${semanaPend?' <br>(+'+semanaPend+' da semana atual, confirma na seg.)':''}</small></div>
+        <div><b>${p.mon.totalAcoes ?? '—'}</b><small>Ações criadas</small></div>
+      </div>
+      ${c.semAcao?`<p style="font-size:12px;color:var(--bad);margin-top:8px">⚠️ ${c.semAcao} monitoramento(s) sem ação criada – não conta como semana cumprida.</p>`:''}
+    </div>
+
+    <div class="card">
+      <div class="commit">
+        <div><h3>Ações abertas há mais de ${LIMITE_DIAS_ACAO} dias</h3><p>Onde é responsável ou foi quem abriu · <b style="color:#7f0d1c">crítica &gt; ${LIMITE_CRITICO} dias</b></p></div>
+        <span class="badge ${nCrit(p)?'bad':nAten(p)?'warn':'ok'}">${nCrit(p)?nCrit(p)+' crítica(s)':nAten(p)?nAten(p)+' em atenção':'Nenhuma ✓'}</span>
+      </div>
+      ${p.acoes80.map(a=>`<div class="act ${ehCrit(a)?'crit':'aten'}">
+        <span class="tag">${ehCrit(a)?'🔴 Crítica':'⚠️ Atenção'}</span><b>${a.dias} dias aberta</b>${a.dias===LIMITE_CRITICO?' · vira crítica amanhã':''}
+        <div class="reu">📍 ${a.reuniao}</div>
+        ${a.desc}<br>
+        <span>Você é: <b>${a.papel}</b>${a.outro!=='—'?' · '+a.outro:''} · ${a.status} · venc. ${a.venc}</span><br>
+        ${a.link?`<a class="lk" href="${a.link}" target="_blank" rel="noopener">Abrir ação no Interaction Log ↗</a>`:''}
+      </div>`).join('')}
+      ${p.acoes90Ind?`<div class="act crit"><span class="tag">🔴 Crítica</span><b>${p.acoes90Ind} ação(ões) abertas há mais de ${LIMITE_CRITICO} dias</b>
+        <div class="reu">📍 Reunião não aparece na tabela de ações</div>
+        <span>Contadas no indicador "Acciones Abiertas más de 90 días" do Power BI, como responsável. O detalhe não aparece na lista de ações.</span><br>
+        <a class="lk" href="${LINK_PBI_ACOES}" target="_blank" rel="noopener">Ver no Power BI ↗</a></div>`:''}
+    </div>
+
+    <div class="section-title"><span class="n">3</span> Cumprimento Guardian</div>
+    <div class="card">
+      <div class="commit">
+        <div><h3>${META_GUARDIAN.atos} atos inseguros + ${META_GUARDIAN.recon} reconhecimentos</h3><p>Relatos no Guardian · Dezembro/2026</p></div>
+        <span class="badge ${p.guardian===null?'off':c.gOk?'ok':'bad'}">${p.guardian===null?'Não encontrado':c.gOk?'Cumprido ✓':'Pendente'}</span>
+      </div>
+      ${p.guardian===null?`<div class="doc"><span>Nome não localizado no relatório do Guardian para F. Rio Janeiro em 12/26. Verificar cadastro/unidade no Guardian.</span></div>`:`
+      <div class="owd">
+        ${[['Atos inseguros',p.guardian.atos,META_GUARDIAN.atos],['Reconhecimentos',p.guardian.recon,META_GUARDIAN.recon]].map(([t,v,m])=>`
+        <div><b style="color:${v>=m?'var(--ok)':'var(--bad)'}">${v}<span style="font-size:13px;color:var(--muted)">/${m}</span></b><small>${t}</small>
+        <div class="bar" style="margin:6px 8px 0"><i style="width:${Math.min(v/m,1)*100||4}%;background:${v>=m?'var(--ok)':'var(--bad)'}"></i></div></div>`).join('')}
+      </div>
+      ${!c.gOk?`<p style="font-size:12px;color:var(--muted);margin-top:8px">Faltam: ${[Math.max(META_GUARDIAN.atos-p.guardian.atos,0)?Math.max(META_GUARDIAN.atos-p.guardian.atos,0)+' ato(s) inseguro(s)':null, Math.max(META_GUARDIAN.recon-p.guardian.recon,0)?Math.max(META_GUARDIAN.recon-p.guardian.recon,0)+' reconhecimento(s)':null].filter(Boolean).join(' e ')}</p>`:''}`}
+    </div>`;
+}
+
+// ====== ALERTAS DE DTO (Acadia) ======
+const LINK_ACADIA = id => 'https://ab-inbev.acadia.sysalli.com/evaluations/'+id;
+const temAlertas = () => DADOS.some(p=>p.dtoAlertas);
+function textoAlerta(a){
+  return a.tipo==='fora'
+    ? `<b>⚠️ Não conta: feito em ${fmt(a.comp)}, data limite ${fmt(a.due)}</b><br>${a.nome}<br><span>${a.doc} · ${a.status} · nota ${a.nota}</span>`
+    : `<b>⏳ Não finalizado · data limite ${fmt(a.due)}${a.due<isoHoje()?' (vencido)':''}</b><br>${a.nome}<br><span>${a.doc}${a.exec?' · avaliando '+a.exec:''}</span>`;
+}
+const isoHoje = () => HOJE.getFullYear()+'-'+String(HOJE.getMonth()+1).padStart(2,'0')+'-'+String(HOJE.getDate()).padStart(2,'0');
+function alertasDTO(p){
+  if(!p.dtoAlertas || !p.dtoAlertas.length) return '';
+  return `<div class="card"><div class="commit"><div><h3>Alertas no Acadia</h3><p>Não contam para o compromisso do mês</p></div><span class="badge warn">${p.dtoAlertas.length}</span></div>
+    ${p.dtoAlertas.map(a=>`<div class="alz ${a.tipo==='fora'?'':'nf'}">${textoAlerta(a)}${a.link?`<br><a href="${LINK_ACADIA(a.link)}" target="_blank" rel="noopener">Abrir no Acadia ↗</a>`:''}</div>`).join('')}</div>`;
+}
+function listaAlertas(tipo){
+  const st=time().filter(x=>(x.p.dtoAlertas||[]).some(a=>a.tipo===tipo));
+  const t = tipo==='fora' ? '⚠️ Feito em dezembro, data limite de outro mês' : '⏳ DTO não finalizado';
+  const sub = tipo==='fora' ? 'Foi executado no mês, mas a data limite é de outro mês: não conta para o compromisso' : 'Avaliação aberta no Acadia e não concluída (data limite entre out e dez)';
+  $('sheetBody').innerHTML=`<h3>${t}</h3><p class="sub">${sub}</p>`+ st.map(x=>`<div class="ghd"><span class="avatar" style="width:28px;height:28px;font-size:10px">${ini(x.p.nome)}</span><div><span onclick="fecharLista();abrir('${x.p.nome}')" style="cursor:pointer">${nomeCurto(x.p.nome)} ›</span><br><small>${x.p.subarea}</small></div></div>`+
+    x.p.dtoAlertas.filter(a=>a.tipo===tipo).map(a=>`<div class="alz ${tipo==='fora'?'':'nf'}">${textoAlerta(a)}${a.link?`<br><a href="${LINK_ACADIA(a.link)}" target="_blank" rel="noopener">Abrir no Acadia ↗</a>`:''}</div>`).join('')).join('');
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function blocoAlertasDTO(head){
+  if(!temAlertas()) return '';
+  const st=time(), n=t=>st.reduce((s,x)=>s+(x.p.dtoAlertas||[]).filter(a=>a.tipo===t).length,0), np=t=>st.filter(x=>(x.p.dtoAlertas||[]).some(a=>a.tipo===t)).length;
+  const venc = st.reduce((s,x)=>s+(x.p.dtoAlertas||[]).filter(a=>a.tipo==='nf'&&a.due<isoHoje()).length,0);
+  return `<div class="sec">${head('🧪','Alertas de DTO · Acadia','Casos que não contam para o compromisso')}
+    <div class="st" onclick="listaAlertas('fora')"><div class="lb"><b>⚠️ Feito em dezembro, data limite de outro mês</b><small>${np('fora')} pessoa(s) · não conta</small></div><span class="v" style="color:var(--warn)">${n('fora')}</span><span class="go">›</span></div>
+    <div class="st" onclick="listaAlertas('nf')"><div class="lb"><b>⏳ DTO não finalizado</b><small>${np('nf')} pessoa(s) · ${venc} já vencido(s)</small></div><span class="v" style="color:var(--info)">${n('nf')}</span><span class="go">›</span></div>
+  </div>`;
+}
+
+// ====== RANKING ======
+let CRIT = 'geral';
+const CRITERIOS = {
+  geral:{lb:'Geral', sub:'média de DTO (2 no mês) + monitoramento (semana atual) + Guardian (meta do mês)'},
+  dtoPct:{lb:'DTO', sub:'2 DTOs no mês · cada um vale 50%'},
+  monPct:{lb:'Monitoramento', sub:'monitoramento da semana atual · feito = 100%'},
+  gPct:{lb:'Guardian', sub:'2 atos + 2 reconhecimentos no mês · cada relato vale 25%'}
+};
+function setCrit(k){ CRIT=k; renderRank(); }
+function renderRank(){
+  const st = filtrados().map(p=>({p,c:calc(p)}));
+  const val = x => x.c[CRIT];
+  const comValor = st.filter(x=>val(x)!==null).sort((a,b)=>val(b)-val(a) || a.p.nome.localeCompare(b.p.nome));
+  const semValor = st.filter(x=>val(x)===null).sort((a,b)=>a.p.nome.localeCompare(b.p.nome));
+  // posição com empate (1,1,3…)
+  comValor.forEach((x,i)=>{ x.pos = i && val(x)===val(comValor[i-1]) ? comValor[i-1].pos : i+1; });
+  const nome2 = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+  const media = comValor.length ? Math.round(comValor.reduce((a,x)=>a+val(x),0)/comValor.length) : 0;
+  const cheios = comValor.filter(x=>val(x)>=100).length;
+  const abaixo = comValor.filter(x=>val(x)<50).length;
+  const medalha = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||'');
+  const pill = (lb,v) => v===null ? `<span class="off">${lb} n/e</span>`
+    : `<span style="background:${v>=100?'var(--ok-bg)':v>=50?'var(--warn-bg)':'var(--bad-bg)'};color:${corPct(v)}">${lb} ${v}%</span>`;
+  const top3 = comValor.slice(0,3);
+  const ordemPod = [top3[1],top3[0],top3[2]].filter(Boolean);
+  const pod = x => `<div class="pod ${x===top3[0]?'p1':''}" onclick="abrir('${x.p.nome}')">
+      <div class="md">${medalha(x.pos)}</div>
+      <div class="avatar">${ini(x.p.nome)}</div>
+      <div class="nm">${nome2(x.p.nome)}</div>
+      <div class="pct" style="color:${corPct(val(x))}">${val(x)}%</div></div>`;
+
+  $('vRank').innerHTML = `
+    <div class="chips">${Object.entries(CRITERIOS).map(([k,v])=>`<button class="${k===CRIT?'active':''}" onclick="setCrit('${k}')">${v.lb}</button>`).join('')}</div>
+    <button class="wa" onclick="abrirWhats()">📲 Gerar WhatsApp <small>· ranking ${CRITERIOS[CRIT].lb} · ${nomeFiltro()}</small></button>
+
+    <div class="section-title">Pódio · ${CRITERIOS[CRIT].lb}</div>
+    <div class="podium">${ordemPod.map(pod).join('')}</div>
+
+    <div class="kpis" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">
+      <div class="kpi"><small>Média</small><b style="color:${corPct(media)}">${media}%</b></div>
+      <div class="kpi"><small>Em 100%</small><b style="color:var(--ok)">${cheios}</b><span>de ${comValor.length}</span></div>
+      <div class="kpi"><small>Abaixo de 50%</small><b style="color:${abaixo?'var(--bad)':'var(--ok)'}">${abaixo}</b><span>de ${comValor.length}</span></div>
+    </div>
+
+    <div class="section-title">Classificação <span class="n">${st.length}</span></div>
+    <div class="card" style="padding:4px 12px">
+      ${comValor.map(x=>`
+      <div class="rk" onclick="abrir('${x.p.nome}')">
+        <div class="pos">${medalha(x.pos)||x.pos+'º'}</div>
+        <div class="who">
+          <b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · ${x.p.subarea}</small>
+          <div class="bar"><i style="width:${Math.max(val(x),3)}%;background:${corPct(val(x))}"></i></div>
+          ${CRIT==='geral'?`<div class="parts">${pill('DTO',x.c.dtoPct)}${pill('Monit.',x.c.monPct)}${pill('Guardian',x.c.gPct)}</div>`:''}
+        </div>
+        <div class="val" style="color:${corPct(val(x))}">${val(x)}%</div>
+      </div>`).join('')}
+      ${semValor.map(x=>`
+      <div class="rk" onclick="abrir('${x.p.nome}')" style="opacity:.6">
+        <div class="pos">–</div>
+        <div class="who"><b>${nome2(x.p.nome)}</b><small>${x.p.cargo} · ${x.p.subarea} · não encontrado na base</small></div>
+        <div class="val" style="color:var(--muted);font-size:13px">n/e</div>
+      </div>`).join('')}
+    </div>
+    <p class="legend">Critério: ${CRITERIOS[CRIT].sub}. Cor: <span style="color:var(--ok)">■</span> 100% · <span style="color:var(--warn)">■</span> 50–99% · <span style="color:var(--bad)">■</span> abaixo de 50%. Toque no nome para ver o individual.</p>`;
+}
+
+// ====== WHATSAPP ======
+const LINK_PAINEL = 'https://leeogois.github.io/compromisso-seguranca/';
+function nomeFiltro(){ return SUB ? SUB : GRUPOS[GRUPO].lb; }
+function textoWhats(){
+  const st = filtrados().map(p=>({p,c:calc(p)}));
+  const val = x => x.c[CRIT];
+  const com = st.filter(x=>val(x)!==null).sort((a,b)=>val(b)-val(a) || a.p.nome.localeCompare(b.p.nome));
+  const sem = st.filter(x=>val(x)===null).sort((a,b)=>a.p.nome.localeCompare(b.p.nome));
+  com.forEach((x,i)=>{ x.pos = i && val(x)===val(com[i-1]) ? com[i-1].pos : i+1; });
+  const nm = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+    const md = pos => ({1:'🥇',2:'🥈',3:'🥉'}[pos]||pos+'º');
+  const L = [];
+  L.push('*🏆 Ranking Segurança – '+CRITERIOS[CRIT].lb+' · '+nomeFiltro()+'*');
+  L.push('Atualizado em '+ATUALIZADO);
+  L.push('');
+  const det = x => ' (DTO '+(x.c.dtoNE?'n/e':Math.min(x.c.dtoFeitos,2))+' · Monit '+(x.c.monPct>=100?'OK':'NOK')+' · Guard '+(x.c.gOk===null?'n/e':x.c.gOk?'OK':'NOK')+')';
+  com.forEach(x=>L.push(md(x.pos)+' '+nm(x.p.nome)+' – '+val(x)+'%'+det(x)));
+  sem.forEach(x=>L.push('– '+nm(x.p.nome)+' – n/e'+det(x)));
+  L.push('');
+  L.push('Fonte: '+LINK_PAINEL);
+  return L.join('\n');
+}
+function abrirWhats(){
+  const t = textoWhats();
+  $('sheetBody').innerHTML = `<h3>📲 Mensagem para o WhatsApp</h3>
+    <p class="sub">Ranking ${CRITERIOS[CRIT].lb} · ${nomeFiltro()} · ${filtrados().length} pessoas. Pode editar o texto antes de enviar.</p>
+    <textarea id="waTxt" class="waTxt">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+    <div class="waBtns"><button onclick="copiarWhats(this)">📋 Copiar</button>
+    <a id="waGo" href="#" target="_blank" rel="noopener" onclick="this.href='https://wa.me/?text='+encodeURIComponent($('waTxt').value)">Abrir WhatsApp</a></div>`;
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function copiarWhats(b){
+  const t=$('waTxt'); t.select();
+  const ok=()=>{ b.textContent='✅ Copiado'; setTimeout(()=>b.textContent='📋 Copiar',1800); };
+  if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{document.execCommand('copy');ok();});
+  else { document.execCommand('copy'); ok(); }
+}
+
+// ====== GERENCIAL ======
+const dot = (cor,t) => `<span class="dot" style="background:${cor}" title="${t||''}"></span>`;
+const semCor = s => ({ok:'var(--ok)',bad:'var(--bad)',info:'var(--info)',off:'var(--off)'}[s.st]);
+const nomeCurto = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
+const time = () => filtrados().map(p=>({p,c:calc(p)}));
+const semanaAtual = () => SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+const dd = n => String(n).padStart(2,'0');
+
+// Listas para o "toque para ver quem está devendo"
+function lista(tipo){
+  if(tipo==='acoes') return listaAcoes('pessoa');
+  const st=time(), sa=semanaAtual(), mm=$('fMes').value.split('-')[1];
+  const G=(t,cor,arr,det)=>({t,cor,itens:arr.map(x=>({x,det:det(x)}))});
+  const dtoG=(k,n)=>{
+    const s=x=>x.c[k], d=x=>x.c[k==='s1'?'d1':'d2'];
+    return [
+      G('Devendo · vencido','var(--bad)',st.filter(x=>!x.c.dtoNE&&s(x).cls==='bad'),x=>s(x).txt),
+      G('Ainda não feito · no prazo','var(--info)',st.filter(x=>!x.c.dtoNE&&s(x).cls==='info'),x=>s(x).txt),
+      G('Feito com atraso','var(--warn)',st.filter(x=>s(x).cls==='warn'),x=>'Feito em '+fmt(d(x).data)),
+      G('Feito no prazo','var(--ok)',st.filter(x=>s(x).cls==='ok'),x=>'Feito em '+fmt(d(x).data)+' · '+d(x).doc),
+      G('Não encontrado na base','var(--muted)',st.filter(x=>x.c.dtoNE),x=>'n/e')];
+  };
+  const L={
+    batido:{t:'Compromisso batido · 2 DTOs',sub:'Quem já fez os 2 DTOs no mês',g:[
+      G('Faltam DTOs','var(--bad)',st.filter(x=>x.c.dtoFeitos<2),x=>`${x.c.dtoFeitos}/2 feitos · falta ${2-x.c.dtoFeitos}`),
+      G('Batido ✓','var(--ok)',st.filter(x=>x.c.dtoFeitos>=2),x=>x.p.dtos.map(d=>fmt(d.data)).join(' e '))]},
+    dto1:{t:`DTO 1 · até ${dd(PRAZOS.dto1)}/${mm}`,sub:'Primeiro DTO do mês',g:dtoG('s1')},
+    dto2:{t:`DTO 2 · até ${dd(PRAZOS.dto2)}/${mm}`,sub:'Segundo DTO do mês',g:dtoG('s2')},
+    mon:{t:`Monitoramento · semana ${sa?sa.n:''}`,sub:sa?`Semana corrente: ${fmt(sa.ini)} a ${fmt(sa.fim)} · fonte: ${FONTE_SEMANA}`:'',g:[
+      G('Ainda não fez nesta semana','var(--bad)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st!=='ok'),x=>'Prazo até '+fmt(sa.fim)),
+      G('Feito ✓','var(--ok)',st.filter(x=>x.c.semAtual&&x.c.semAtual.st==='ok'),x=>'Feito em '+x.c.semAtual.txt)]},
+    acoes:{t:`Ações abertas > ${LIMITE_DIAS_ACAO} dias`,sub:'Responsável ou quem abriu',g:[
+      G(`🔴 Críticas · mais de ${LIMITE_CRITICO} dias`,'#7f0d1c',st.flatMap(x=>x.p.acoes80.filter(ehCrit).map(a=>({...x,a}))).concat(st.filter(x=>x.p.acoes90Ind)),
+        x=>x.a?`<b style="color:#7f0d1c">${x.a.dias} dias</b> · 📍 ${x.a.reuniao}<br>${x.a.desc}`:`<b style="color:#7f0d1c">${x.p.acoes90Ind} ação(ões)</b> · indicador do Power BI (sem detalhe na tabela de ações)`),
+      G(`⚠️ Atenção · ${LIMITE_DIAS_ACAO+1} a ${LIMITE_CRITICO} dias`,'var(--warn)',st.flatMap(x=>x.p.acoes80.filter(a=>!ehCrit(a)).map(a=>({...x,a}))),
+        x=>`${x.a.dias} dias${x.a.dias===LIMITE_CRITICO?' (crítica amanhã)':''} · 📍 ${x.a.reuniao}<br>${x.a.desc}`)]},
+    guardian:{t:'Guardian',sub:`Meta: ${META_GUARDIAN.atos} atos inseguros + ${META_GUARDIAN.recon} reconhecimentos`,g:[
+      G('Devendo','var(--bad)',st.filter(x=>x.p.guardian&&!x.c.gOk),x=>`Atos ${x.p.guardian.atos}/${META_GUARDIAN.atos} · Reconhec. ${x.p.guardian.recon}/${META_GUARDIAN.recon}`),
+      G('Cumprido ✓','var(--ok)',st.filter(x=>x.c.gOk),x=>`Atos ${x.p.guardian.atos} · Reconhec. ${x.p.guardian.recon}`),
+      G('Não encontrado no Guardian','var(--muted)',st.filter(x=>!x.p.guardian),x=>'n/e')]}
+  }[tipo];
+  $('sheetBody').innerHTML=`<h3>${L.t}</h3><p class="sub">${L.sub}</p>`+
+    L.g.filter(g=>g.itens.length).map(g=>`<div class="grp" style="color:${g.cor}">${g.t} <span class="n" style="background:${g.cor}">${g.itens.length}</span></div>`+
+      g.itens.map(({x,det})=>`<div class="li" onclick="fecharLista();abrir('${x.p.nome}')"><span class="avatar">${ini(x.p.nome)}</span>
+        <div><b>${nomeCurto(x.p.nome)}</b><small>${det}</small></div><span class="go">›</span></div>`).join('')).join('');
+  $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
+}
+function fecharLista(){ $('ov').classList.remove('show'); $('sheet').classList.remove('show'); }
+
+// ====== AÇÕES ATRASADAS (Gerencial) ======
+const FAIXAS = [
+  {k:'f4', lb:'Mais de 180 dias', min:181, max:1e9, cor:'#4a0712'},
+  {k:'f3', lb:'121 a 180 dias',   min:121, max:180, cor:'#7f0d1c'},
+  {k:'f2', lb:'91 a 120 dias',    min:91,  max:120, cor:'#c0392b'},
+  {k:'f1', lb:'81 a 90 dias',     min:LIMITE_DIAS_ACAO+1, max:LIMITE_CRITICO, cor:'var(--warn)'}];
+const faixaDe = d => FAIXAS.find(f=>d>=f.min&&d<=f.max);
+// Ações únicas do filtro atual (uma ação pode estar em 2 pessoas: quem criou e o responsável)
+function acoesTime(){
+  const M = new Map();
+  time().forEach(x=>x.p.acoes80.forEach(a=>{
+    const k = a.link || (a.reuniao+'|'+a.desc);
+    const resp = a.papel==='Criador' ? a.outro.replace(' (responsável)','') : x.p.nome;
+    const criou = a.papel==='Responsável' ? a.outro.replace(' (criou)','') : x.p.nome;
+    if(!M.has(k)) M.set(k,{...a, resp, criou, pessoas:[]});
+    M.get(k).pessoas.push(x.p.nome);
+  }));
+  return [...M.values()].sort((a,b)=>b.dias-a.dias);
+}
+const pilulas = L => { const c=L.filter(ehCrit).length, a=L.length-c;
+  return (c?`<span class="pc">🔴 ${c}</span>`:'')+(a?`<span class="pa">⚠️ ${a}</span>`:''); };
+const ordenaGrupo = (a,b) => b.L.filter(ehCrit).length-a.L.filter(ehCrit).length || b.L.length-a.L.length || b.max-a.max;
+function porPessoa(){
+  return time().filter(x=>x.p.acoes80.length).map(x=>({nome:x.p.nome, sub:x.p.subarea, L:x.p.acoes80, max:Math.max(...x.p.acoes80.map(a=>a.dias))})).sort(ordenaGrupo);
+}
+function porReuniao(){
+  const G = {}; acoesTime().forEach(a=>{ (G[a.reuniao]=G[a.reuniao]||[]).push(a); });
+  return Object.entries(G).map(([r,L])=>({nome:r, L, max:Math.max(...L.map(a=>a.dias))})).sort(ordenaGrupo);
+}
+const cartaoAcao = (a, modo) => `<div class="act ${ehCrit(a)?'crit':'aten'}">
+  <span class="tag">${ehCrit(a)?'🔴 Crítica':'⚠️ Atenção'}</span><b>${a.dias} dias aberta</b>${a.dias===LIMITE_CRITICO?' · vira crítica amanhã':''}
+  ${modo==='reuniao'?'':`<div class="reu">📍 ${a.reuniao}</div>`}
+  <div style="margin-top:${modo==='reuniao'?'4px':'0'}">${a.desc}</div>
+  <span>${modo==='pessoa'?`<b>${a.papel}</b>${a.outro!=='—'?' · '+a.outro:''}`:`Responsável: <b>${nomeCurto(a.resp)}</b>${a.criou!==a.resp?' · criou: '+nomeCurto(a.criou):''}`} · ${a.status} · venc. ${a.venc}</span><br>
+  ${a.link?`<a class="lk" href="${a.link}" target="_blank" rel="noopener">Abrir ação no Interaction Log ↗</a>`:''}
+</div>`;
+let AC_MODO = 'pessoa';
+function listaAcoes(modo, foco){
+  AC_MODO = modo || AC_MODO;
+  const U = acoesTime(), nC = U.filter(ehCrit).length;
+  const seg = `<div class="seg">${[['pessoa','👤 Por pessoa'],['reuniao','📍 Por reunião'],['faixa','⏱️ Por tempo']].map(([k,t])=>
+    `<button class="${AC_MODO===k?'on':''}" onclick="listaAcoes('${k}')">${t}</button>`).join('')}</div>`;
+  let corpo = '';
+  if(AC_MODO==='pessoa'){
+    corpo = porPessoa().map(g=>`<div class="ghd" id="g-${btoa(unescape(encodeURIComponent(g.nome))).replace(/=/g,'')}"><span class="avatar" style="width:28px;height:28px;font-size:10px">${ini(g.nome)}</span>
+      <div><span onclick="fecharLista();abrir('${g.nome}')" style="cursor:pointer">${nomeCurto(g.nome)} ›</span><br><small>${g.sub} · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span></div>`+
+      g.L.map(a=>cartaoAcao(a,'pessoa')).join('')).join('');
+  } else if(AC_MODO==='reuniao'){
+    corpo = porReuniao().map(g=>`<div class="ghd" id="g-${btoa(unescape(encodeURIComponent(g.nome))).replace(/=/g,'')}"><span>📍</span><div>${g.nome}<br><small>${g.L.length} ação(ões) · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span></div>`+
+      g.L.map(a=>cartaoAcao(a,'reuniao')).join('')).join('');
+  } else {
+    corpo = FAIXAS.map(f=>({f,L:U.filter(a=>faixaDe(a.dias)===f)})).filter(x=>x.L.length).map(({f,L})=>
+      `<div class="ghd" id="g-${f.k}"><em style="width:12px;height:12px;border-radius:3px;background:${f.cor};display:inline-block"></em><div>${f.lb}</div><span class="pl"><span class="${f.k==='f1'?'pa':'pc'}">${L.length}</span></span></div>`+
+      L.map(a=>cartaoAcao(a,'faixa')).join('')).join('');
+  }
+  $('sheetBody').innerHTML = `<h3>⏰ Ações atrasadas</h3><p class="sub">${U.length} ações · ${nC} críticas (&gt; ${LIMITE_CRITICO} dias) · ${nomeFiltro()} · responsável ou quem abriu</p>${seg}`+
+    (corpo || '<p class="hint">Nenhuma ação atrasada neste filtro. 🎉</p>');
+  $('ov').classList.add('show'); $('sheet').classList.add('show');
+  const el = foco && document.getElementById('g-'+foco);
+  $('sheet').scrollTop = el ? el.offsetTop-8 : 0;
+}
+const focoId = n => btoa(unescape(encodeURIComponent(n))).replace(/=/g,'');
+
+function blocoAcoes(head){
+  const U = acoesTime(), nC = U.filter(ehCrit).length, nA = U.length-nC;
+  const nP = time().filter(x=>x.p.acoes80.length).length;
+  if(!U.length) return `<div class="sec">${head('⏰','Ações atrasadas',`Abertas há mais de ${LIMITE_DIAS_ACAO} dias`)}<p class="hint" style="margin-top:10px">Nenhuma ação atrasada neste filtro. 🎉</p></div>`;
+  const fx = FAIXAS.map(f=>({f,n:U.filter(a=>faixaDe(a.dias)===f).length}));
+  const pes = porPessoa(), reu = porReuniao();
+  const linhaP = g => `<div class="ac-r" onclick="listaAcoes('pessoa','${focoId(g.nome)}')"><span class="avatar">${ini(g.nome)}</span>
+    <div class="lb"><b>${nomeCurto(g.nome)}</b><small>${g.sub} · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span><span class="go">›</span></div>`;
+  const linhaR = g => `<div class="ac-r" onclick="listaAcoes('reuniao','${focoId(g.nome)}')"><span class="ri">📍</span>
+    <div class="lb"><b>${g.nome}</b><small>${g.L.length} ação(ões) · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span><span class="go">›</span></div>`;
+  return `<div class="sec">
+    ${head('⏰','Ações atrasadas',`Abertas há mais de ${LIMITE_DIAS_ACAO} dias · responsável ou quem abriu`)}
+    <div class="ac-k">
+      <div class="kc" onclick="listaAcoes('faixa')"><b>${nC}</b><small>🔴 críticas<br>&gt; ${LIMITE_CRITICO} dias</small></div>
+      <div class="ka" onclick="listaAcoes('faixa','f1')"><b>${nA}</b><small>⚠️ atenção<br>${LIMITE_DIAS_ACAO+1}–${LIMITE_CRITICO} dias</small></div>
+      <div onclick="listaAcoes('pessoa')"><b>${nP}</b><small>pessoas<br>envolvidas</small></div>
+      <div onclick="listaAcoes('faixa')"><b>${U[0].dias}</b><small>dias da<br>mais antiga</small></div>
+    </div>
+    <div class="fx">${fx.filter(x=>x.n).map(x=>`<i style="flex:${x.n};background:${x.f.cor}" onclick="listaAcoes('faixa','${x.f.k}')" title="${x.f.lb}: ${x.n}"></i>`).join('')}</div>
+    <div class="fxl">${FAIXAS.map(f=>{const n=U.filter(a=>faixaDe(a.dias)===f).length;return `<span onclick="listaAcoes('faixa','${f.k}')"><em style="background:${f.cor}"></em>${f.lb}: <b>${n}</b></span>`;}).join('')}</div>
+    <div class="ac-sub">👤 Quem mais deve</div>
+    ${pes.slice(0,5).map(linhaP).join('')}
+    ${pes.length>5?`<button class="ac-more" onclick="listaAcoes('pessoa')">Ver as ${pes.length} pessoas ›</button>`:''}
+    <div class="ac-sub">📍 Por reunião</div>
+    ${reu.slice(0,5).map(linhaR).join('')}
+    ${reu.length>5?`<button class="ac-more" onclick="listaAcoes('reuniao')">Ver as ${reu.length} reuniões ›</button>`:''}
+  </div>`;
+}
+
+function renderGer(){
+  const st = time(), N = st.length, sa = semanaAtual(), mm=$('fMes').value.split('-')[1];
+  const media = k => { const v=st.map(x=>x.c[k]).filter(v=>v!==null); return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0; };
+  const cnt = f => st.filter(f).length;
+  const pc = (a,b)=> b? (a/b*100).toFixed(1).replace('.',',')+'%' : '—';
+  const ader = media('geral');
+  const d100 = cnt(x=>x.c.geral>=100), d50 = cnt(x=>x.c.geral>=50&&x.c.geral<100), d0 = N-d100-d50;
+  const batido = cnt(x=>x.c.dtoFeitos>=2);
+  const f1 = cnt(x=>x.c.s1.cls==='ok'), v1 = cnt(x=>x.c.s1.cls==='bad');
+  const f2 = cnt(x=>x.c.s2.cls==='ok'), v2 = cnt(x=>x.c.s2.cls==='bad');
+  const monSem = cnt(x=>x.c.semAtual&&x.c.semAtual.st==='ok');
+  const nAc = st.reduce((a,x)=>a+x.p.acoes80.length+(x.p.acoes90Ind||0),0);
+  const nCr = st.reduce((a,x)=>a+nCrit(x.p),0), nAt = st.reduce((a,x)=>a+nAten(x.p),0);
+  const gOk = cnt(x=>x.c.gOk), gNE = cnt(x=>!x.p.guardian);
+  const atos = st.reduce((a,x)=>a+(x.p.guardian?.atos||0),0), rec = st.reduce((a,x)=>a+(x.p.guardian?.recon||0),0);
+
+  const head = (ic,t,sub,pct) => `<div class="sec-h"><span class="ic">${ic}</span><div><h3>${t}</h3><p>${sub}</p></div>
+      ${pct===undefined?'':`<span class="big" style="color:${corPct(pct)}">${pct}%</span>`}</div>`;
+  const row = (onclk,lb,sub,a,b,corFix) => { const p=b?Math.round(a/b*100):0, cor=corFix||corPct(p);
+    return `<div class="st" onclick="${onclk}"><div class="lb"><b>${lb}</b><small>${sub}</small>
+      <div class="bar"><i style="width:${Math.max(p,3)}%;background:${cor}"></i></div></div>
+      <span class="v" style="color:${cor}">${a}/${b}</span><span class="go">›</span></div>`; };
+
+  $('vGer').innerHTML = `
+    <div class="sec">
+      ${head('🎯','Aderência geral',`${N} pessoas · DTO + monitoramento + Guardian`,ader)}
+      <div class="dist">
+        ${d100?`<i style="flex:${d100};background:var(--ok)"></i>`:''}${d50?`<i style="flex:${d50};background:var(--warn)"></i>`:''}${d0?`<i style="flex:${d0};background:var(--bad)"></i>`:''}
+      </div>
+      <div class="dleg"><span>🟢 100%: <b>${d100}</b></span><span>🟡 50–99%: <b>${d50}</b></span><span>🔴 &lt;50%: <b>${d0}</b></span></div>
+      <div class="st" onclick="tab('rank')" style="margin-top:10px"><div class="lb"><b>Ver ranking completo</b></div><span class="go">›</span></div>
+    </div>
+
+    <div class="sec">
+      ${head('📋','DTO','Compromisso mensal · 2 DTOs no mês',media('dtoPct'))}
+      ${row("lista('batido')",'Compromisso batido (2 DTOs)',`${N-batido} pessoa(s) ainda sem os 2`,batido,N)}
+      ${row("lista('dto1')",`DTO 1 · até ${dd(PRAZOS.dto1)}/${mm}`,v1?`${v1} vencido(s)`:'todos em dia',f1,N)}
+      ${row("lista('dto2')",`DTO 2 · até ${dd(PRAZOS.dto2)}/${mm}`,v2?`${v2} vencido(s)`:`${N-f2} ainda no prazo`,f2,N)}
+      <p class="hint" style="margin-top:10px">Área toda (Packaging RJ): ${AREA.executado}/${AREA.previstos} OWD executados (${pc(AREA.executado,AREA.previstos)}) · ${AREA.lideresExec}/${AREA.lideres} líderes executando</p>
+    </div>
+
+    ${blocoAlertasDTO(head)}
+
+    <div class="sec">
+      ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)}) · ${FONTE_SEMANA}`:'Compromisso semanal',media('monPct'))}
+      ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
+    </div>
+
+    ${blocoAcoes(head)}
+
+    <div class="sec">
+      ${head('🛡️','Guardian',`Compromisso mensal · ${META_GUARDIAN.atos} atos + ${META_GUARDIAN.recon} reconhecimentos`,media('gPct'))}
+      ${row("lista('guardian')",'Meta cumprida',`${N-gOk-gNE} devendo${gNE?' · '+gNE+' não encontrado(s)':''}`,gOk,N)}
+      <div class="st" onclick="lista('guardian')"><div class="lb"><b>Relatos no mês</b><small>atos inseguros · reconhecimentos</small></div>
+        <span class="v">${atos} · ${rec}</span><span class="go">›</span></div>
+    </div>
+    <p class="hint">👆 Toque em qualquer linha para ver quem está devendo.</p>`;
+}
+
+// ====== CONTROLE ======
+function tab(t){
+  fecharLista();
+  ['rank','ind','ger'].forEach(k=>{
+    const id={rank:'Rank',ind:'Ind',ger:'Ger'}[k];
+    $('t'+id).classList.toggle('active',t===k); $('v'+id).classList.toggle('hidden',t!==k);
+  });
+  $('boxNome').classList.toggle('hidden',t!=='ind');
+}
+function abrir(n){ $('fNome').value=n; render(); tab('ind'); window.scrollTo({top:0,behavior:'smooth'}); }
+function render(){
+  renderAreas();
+  if(!filtrados().length){
+    const msg = `<div class="vazio"><b>📭</b>Nenhuma pessoa cadastrada em <b style="display:inline;font-size:14px">${GRUPOS[GRUPO].lb}</b> ainda.<br>Envie a lista de nomes desta área para incluir.</div>`;
+    ['vRank','vInd','vGer'].forEach(id=>$(id).innerHTML=msg); return;
+  }
+  renderRank(); renderInd(); renderGer();
+}
+$('upd').textContent = ATUALIZADO;
+if(TESTE) $('testeBox').innerHTML = `<div class="teste">${TESTE}</div>`;
+render();
+</script>
+</body>
+</html>

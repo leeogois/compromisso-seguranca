@@ -14,7 +14,9 @@ Entradas (todas nesta pasta):
 import calendar, datetime as dt, json, os, re, sys, unicodedata
 
 C = os.path.dirname(os.path.abspath(__file__))
-IDX = os.path.join(C, '..', 'index.html')
+IDX_TEMPLATE = os.path.join(C, '..', 'index.html')
+IDX = os.path.join(C, '..', os.environ.get('OUT', 'index.html'))
+TESTE = os.environ.get('TESTE', '')
 J = lambda f: json.load(open(os.path.join(C, f), encoding='utf-8'))
 
 def nz(x):
@@ -37,7 +39,7 @@ while ini.month == mes:
     semanas.append((len(semanas) + 1, ini.isoformat(), fim.isoformat()))
     ini = fim + dt.timedelta(days=1)
 
-pessoas = J('pessoas.json'); dto = J('dto.json'); mon_pbi = J('mon_pbi.json'); semana = J('semana_il.json')
+pessoas = J('pessoas.json'); dto = J(os.environ.get('DTO_FILE', 'dto.json')); mon_pbi = J('mon_pbi.json'); semana = J('semana_il.json')
 mon_pessoa = {x['n']: x for x in J('mon_pessoa.json')}; acoes = J('acoes.json'); guardian = J('guardian.json')
 
 feitos = {}
@@ -76,9 +78,10 @@ for p in pessoas:
                              rotina='Monitoramento Segurança Liderança'),
                     guardian={'atos': g['atos'], 'recon': g['recon']} if g else None,
                     acoes80=acoes_de(N), acoes90Ind=0))
+    if t.get('alertas'): out[-1]['dtoAlertas'] = t['alertas']
 out.sort(key=lambda d: d['nome'])
 
-s = open(IDX, encoding='utf-8').read()
+s = open(IDX_TEMPLATE, encoding='utf-8').read()
 def sub(pat, rep, flags=0):
     global s
     s2, k = re.subn(pat, rep, s, count=1, flags=flags)
@@ -89,6 +92,7 @@ s = s[:m.start(1)] + json.dumps(out, ensure_ascii=False, indent=1) + s[m.end(1):
 hm = agora.strftime('%d/%m/%Y %H:%M')
 sub(r"const HOJE = new Date\([^)]*\);", f"const HOJE = new Date({ano},{mes-1},{agora.day});")
 sub(r"const ATUALIZADO = '[^']*';", f"const ATUALIZADO = '{hm}';")
+sub(r"const TESTE = '[^']*';", "const TESTE = '" + TESTE.replace("'", "\\'") + "';")
 sub(r"const FONTE_SEMANA = '[^']*';", f"const FONTE_SEMANA = 'Interaction Log · {agora.strftime('%d/%m %H:%M')}';")
 sub(r"const SEMANAS = \[.*?\n\];", "const SEMANAS = [\n" + ''.join(
     f'  {{n:{n}, ini:"{i}", fim:"{f}"}},\n' for n, i, f in semanas) + "];", re.S)
