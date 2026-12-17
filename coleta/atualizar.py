@@ -50,9 +50,13 @@ ST = {'Not started': 'Não iniciada', 'In progress': 'Em andamento', 'Requested 
 PARTS = {'de', 'da', 'dos', 'das', 'do', 'e'}
 bonito = lambda n: ' '.join(w.lower() if w.lower() in PARTS else w.capitalize() for w in n.split())
 
+# Reuniões cujas ações NÃO entram no painel (decisão do Leonardo em 17/12/2026)
+REUNIOES_IGNORADAS = {'FAROL RET 1'}
+
 def acoes_de(n):
     L = []
     for a in acoes:
+        if nz(a['reuniao']) in REUNIOES_IGNORADAS: continue
         ic, ir = nz(a['criador']) == n, nz(a['resp']) == n
         if not (ic or ir) or a['dias'] <= 80: continue
         papel = 'Criador e responsável' if ic and ir else ('Criador' if ic else 'Responsável')

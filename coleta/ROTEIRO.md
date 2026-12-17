@@ -20,6 +20,8 @@ Não tem horário fixo: o notebook pode estar desligado. A pasta `aviso_windows/
 
 Ações com status *Requested to close* (fechamento solicitado) **contam como abertas** (decisão do Leonardo em 16/12/2026).
 
+Ações da reunião **Farol RET 1** **não entram** no painel (decisão do Leonardo em 17/12/2026). Pode continuar gravando tudo no `acoes.json`: o `atualizar.py` ignora essa reunião (lista `REUNIOES_IGNORADAS`).
+
 ## Pessoas
 
 A lista oficial fica em `pessoas.json`: 47 pessoas, com a área de cada uma (ENG. PACK, RET 1, RET 2, OWC, REFRI). Para mudar alguém de área ou incluir/remover pessoas, altere só esse arquivo.

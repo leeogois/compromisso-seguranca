@@ -93,6 +93,7 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
 - **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close. **Para as ações, use Año Mes = Selecionar tudo** (com o mês atual a tabela só traz ações que vencem no mês). O link de cada ação é o cadeado da coluna *IAL Link* (vai direto para a ação no Interaction Log).
   - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
   - **⚠️ Atenção:** de 81 a 90 dias. Fica em laranja; com 90 dias aparece o aviso "vira crítica amanhã".
+  - **Ações da reunião Farol RET 1 não entram** (decisão de 17/12/2026; lista `REUNIOES_IGNORADAS` no `coleta/atualizar.py`).
   - **O painel não mostra o código da ação.** Mostra a **reunião** em que ela está, a descrição, o status e o botão **"Abrir ação no Interaction Log"**. O link vem da coluna "IAL Link" da tabela de ações.
   - **Ações do indicador:** se o indicador "Acciones Abiertas más de 90 días" (tabela por pessoa) mostrar ações que não aparecem na tabela de ações, elas entram como crítica só pelo número, com link para o Power BI. Caso atual: o Edson, com 4.
 
@@ -166,6 +167,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 16/12/2026 | **Botão "📲 Gerar WhatsApp"** na aba Ranking: monta a mensagem com o ranking do critério escolhido (Geral, DTO, Monitoramento ou Guardian), respeitando o filtro de Área/subárea, só com posição, nome e %. Dá para editar, copiar ou abrir direto no WhatsApp |
 | 16/12/2026 | **Atualização automática preparada:** dados e scripts na pasta `coleta/` (`atualizar.py` monta o painel; `ROTEIRO.md` explica a coleta). DTO segunda e quinta; o resto todo dia. Ações com fechamento solicitado contam como abertas |
 | 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
+| 17/12/2026 | Regra nova: ações da reunião **Farol RET 1** deixam de entrar no painel a partir da próxima atualização |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
 ---
