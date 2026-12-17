@@ -115,7 +115,7 @@ Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só
 - Gravar em `acadia_raw.txt` só as linhas relevantes para o mês (data limite no mês, concluída no mês, ou não finalizada com data limite até o fim do mês), datas como AAAAMMDD, no formato descrito no cabeçalho do arquivo (idx da pessoa em `pessoas.json`).
 - Rodar `python3 coleta/acadia_para_dto.py AAAA-MM` → gera `dto_acadia.json`.
 - **KPI:** para cada avaliação relevante, ler `GET /api/v1/evaluations/<id>` (id = final da coluna url) e pegar o metadado `f2ba2dce0328465674c26a76d33915f0` (títulos em `_embedded.metadata`). **Safety Commitment = "TRI + cTRI" ou "SIF (Severe Incident / Fatality)"** (conferido contra o Power BI em 17/12/2026). Gravar na última coluna do `acadia_raw.txt`.
-- **Regras:** conta só avaliação concluída (passed/failed) com **data limite no mês** e **KPI Safety Commitment**. Alertas: 🚫 data limite no mês mas KPI não é de segurança (não conta); ⚠️ feito no mês com data limite de outro mês (não conta); ⏳ não finalizada (incomplete, KPI de segurança ou ainda sem KPI). **Alertas só com data limite no mês vigente ou depois**: data limite anterior ao mês não aparece.
+- **Regras:** conta só avaliação concluída (passed/failed) com **data limite no mês** e **KPI Safety Commitment**. Alertas: 🚫 data limite no mês mas KPI não é de segurança (não conta); ⚠️ feito no mês com data limite de outro mês (não conta); ⏳ não finalizada (incomplete, **só KPI de segurança**; sem KPI ou outro KPI não aparece). **Alertas só com data limite no mês vigente ou depois**: data limite anterior ao mês não aparece.
 
 ## 4. Guardian (todo dia) → `guardian.json`
 

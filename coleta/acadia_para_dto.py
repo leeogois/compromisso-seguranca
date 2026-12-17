@@ -5,7 +5,7 @@ Regras (decisão do Leonardo em 17/12/2026):
   (TRI + cTRI ou SIF). O KPI é o metadado f2ba2dce0328465674c26a76d33915f0 da avaliação (GET /api/v1/evaluations/<id>).
 - Alerta "kpi": concluída com data limite no mês, mas o KPI não é de segurança -> não conta.
 - Alerta "fora": concluída no mês atual (KPI de segurança), mas com data limite de outro mês -> não conta.
-- Alerta "nf": avaliação não finalizada (incomplete), KPI de segurança ou ainda sem KPI, data limite até o fim do mês atual.
+- Alerta "nf": avaliação não finalizada (incomplete), só KPI de segurança (sem KPI ou outro KPI não aparece), data limite até o fim do mês atual.
 - Alertas só para data limite no mês vigente ou depois (data limite anterior ao mês não aparece).
 - Coleta: data limite de 2 meses para trás até 2 meses para frente (ex.: dez/26 -> 01/10/2026 a 28/02/2027).
 
@@ -38,7 +38,7 @@ for i, p in enumerate(P):
             t = 'kpi'
         elif r[7] in 'pf' and nomes(r[6]).startswith(ym) and not nomes(r[5]).startswith(ym) and seg(r):
             t = 'fora'
-        elif r[7] == 'i' and r[10] in ('', 'S', 'Safety Commitment') and nomes(r[5]) <= ym + '31':
+        elif r[7] == 'i' and seg(r) and nomes(r[5]) <= ym + '31':  # só KPI de segurança (decisão de 17/12/2026)
             t = 'nf'
         else:
             continue

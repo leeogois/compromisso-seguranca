@@ -127,18 +127,6 @@
     "exec": "Luiz Silva",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "E33DB227-F59B-4D75-901E4BC64519A364",
-    "kpi": ""
    }
   ]
  },
@@ -199,18 +187,6 @@
     "exec": "",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Thiago Camargo",
-    "link": "026E3B75-7A8A-4BBB-81F66D7979C5FF3A",
-    "kpi": ""
    }
   ]
  },
@@ -235,20 +211,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "ANDERSON MIRANDA DOS SANTOS": {
   "owd": {
@@ -437,42 +400,6 @@
     "exec": "Denilton Souza",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-503068",
-    "nome": "Descarregamento de carretas de Soda Cáustica",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Yhan Benedito",
-    "link": "E9EB8FD9-2C90-43E6-AC08BC78D0B7F1BE",
-    "kpi": ""
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-508182",
-    "nome": "QA - Sistemática de Bloqueio e Segregação de",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Rodrigo Silva",
-    "link": "DB4D4643-4B40-48A7-BE3FC20F612E3055",
-    "kpi": ""
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-506722",
-    "nome": "QUALIDADE (QRM) - BOOK DE FALHAS DE INSUMOS",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Fabiano Moraes",
-    "link": "7F5073F5-597C-49CB-9C8A75C5A56BD126",
-    "kpi": ""
    }
   ]
  },
@@ -533,18 +460,6 @@
     "exec": "Ronald Claudino",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
-    "due": "2026-12-11",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Ronald Claudino",
-    "link": "AF1F3CD6-40C6-4BFA-913004507AE46492",
-    "kpi": ""
    }
   ]
  },
@@ -744,20 +659,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-505985",
-    "nome": "L501 - AVALIAÇÃO DE RISCO",
-    "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Rafael Silva",
-    "link": "46EEA233-FEB9-422B-A015673F6E223E6F",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "FABIANO LEMOS DE MELO": {
   "owd": {
@@ -890,18 +792,6 @@
   "alertas": [
    {
     "tipo": "nf",
-    "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
-    "due": "2026-12-11",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Alexandre Cardoso",
-    "link": "2A42C12C-5A4C-4FB8-B627386D2E8EE05D",
-    "kpi": ""
-   },
-   {
-    "tipo": "nf",
     "doc": "CRJ-508348",
     "nome": "L512 - Empacotadora GPI - Limpeza e Inspeção",
     "due": "2026-12-30",
@@ -911,18 +801,6 @@
     "exec": "David Silva",
     "link": "3EFE4417-16D0-4F56-80E8BAE5FC6264D5",
     "kpi": "Safety Commitment"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Alexandre Cardoso",
-    "link": "F91B6098-4C34-4A5A-AEAC0CA4574D3C86",
-    "kpi": ""
    }
   ]
  },
@@ -1279,20 +1157,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
-    "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "03F17799-92CD-462D-83C6178CC783F3E5",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "LEANDRO LEITE FERRAZ": {
   "owd": {
@@ -1386,18 +1251,6 @@
     "exec": "Wesley Souza",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-2020",
-    "nome": "L562 - Sopradora SIDEL - SBO10 - PROCEDIMENT",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Donizete Marins",
-    "link": "9DA4EE5A-D421-480C-AF96CF2EBF21E883",
-    "kpi": ""
    }
   ]
  },
@@ -1538,18 +1391,6 @@
     "exec": "Marcio Pinto",
     "link": "1019A1AA-DD73-4B83-9C700E9E0C80E668",
     "kpi": "Safety Commitment"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-400817",
-    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "FF8A7595-0AB7-4849-A60A9F35AC7884CD",
-    "kpi": ""
    }
   ]
  },
@@ -1788,32 +1629,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-503586",
-    "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Pablo Souza",
-    "link": "43C228E8-1244-492F-BB9EED7D37F2543B",
-    "kpi": ""
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-503586",
-    "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Diego Silva",
-    "link": "6A1441B0-E9F2-4AD6-8721418453A190FB",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "PAULO FRANCISCO NASCIMENTO": {
   "owd": {
@@ -1860,18 +1676,6 @@
     "exec": "",
     "link": "",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-505540",
-    "nome": "L514 - PTP de Codificação",
-    "due": "2026-12-30",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Lucas Silva",
-    "link": "1F364169-9718-405B-93A929CA1ED098B9",
-    "kpi": ""
    }
   ]
  },
@@ -1908,20 +1712,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-400817",
-    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "RENAN DE OLIVEIRA DOS SANTOS": {
   "owd": {
@@ -1968,20 +1759,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-507414",
-    "nome": "RET 1 - Acesso a redzone para intervenções",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "467B62D1-E456-4665-9C49F79585587F76",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "RENAN DOS SANTOS CAVALLEIRO": {
   "owd": {
@@ -2167,20 +1945,7 @@
     "link": ""
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-507497",
-    "nome": "L511 - ENCHEDORA - Lubrificação manual dos p",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "2738E709-922E-47BD-B47D12E2473FFAB9",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "THAIS WILHELM CALDAS": {
   "owd": {
