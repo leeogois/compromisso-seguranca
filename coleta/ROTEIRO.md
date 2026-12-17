@@ -104,7 +104,7 @@ Relatório: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a
 
 ## 3. DTO – Acadia (todo dia) → `acadia_raw.txt` → `dto_acadia.json`
 
-Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só 2x por semana). O `dto.json` do Power BI fica guardado só como histórico.
+Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só 2x por semana). **Não entrar mais no relatório de DTO do Power BI** (decisão do Leonardo em 17/12/2026). O `dto.json` do Power BI fica guardado só como histórico.
 
 - Entrar em https://ab-inbev.acadia.sysalli.com/report/evaluations pelo navegador do Claude (login da empresa, SSO). Se aparecer **"Você já está conectado em outro local"**, **clicar em Continuar sempre** (derruba a outra sessão; autorizado pelo Leonardo em 17/12/2026).
 - Ler pela API do próprio relatório (só leitura), na página do Acadia:
