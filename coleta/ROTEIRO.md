@@ -106,7 +106,7 @@ Relatório: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a
 
 Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só 2x por semana). O `dto.json` do Power BI fica guardado só como histórico.
 
-- Entrar em https://ab-inbev.acadia.sysalli.com/report/evaluations pelo navegador do Claude (login da empresa, SSO). Se aparecer **"Você já está conectado em outro local"**, o Leonardo pode estar usando o Acadia: **perguntar antes de clicar em Continuar** (derruba a outra sessão).
+- Entrar em https://ab-inbev.acadia.sysalli.com/report/evaluations pelo navegador do Claude (login da empresa, SSO). Se aparecer **"Você já está conectado em outro local"**, **clicar em Continuar sempre** (derruba a outra sessão; autorizado pelo Leonardo em 17/12/2026).
 - Ler pela API do próprio relatório (só leitura), na página do Acadia:
   `GET /api/v1/reports/actions/evaluations?page=N&pagesize=100&filter=status-eql:active,locked+duedate-gte:AAAAMM01000000000+duedate-lte:AAAAMMDD235959999+<filtro>&fields=documentnumber,documentname,templatename,evaluationtype,evaluator_firstname,evaluator_lastname,evaluator_username,executor_firstname,executor_lastname,distributiondate,duedate,completiondate,evaluationstatus,score,url`
   - **Data limite (duedate): do 1º dia de 2 meses atrás até o fim do mês atual** (ex.: dezembro → 01/10 a 31/12).
