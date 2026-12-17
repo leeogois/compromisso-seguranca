@@ -167,6 +167,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 16/12/2026 | **Botão "📲 Gerar WhatsApp"** na aba Ranking: monta a mensagem com o ranking do critério escolhido (Geral, DTO, Monitoramento ou Guardian), respeitando o filtro de Área/subárea, só com posição, nome e %. Dá para editar, copiar ou abrir direto no WhatsApp |
 | 16/12/2026 | **Atualização automática preparada:** dados e scripts na pasta `coleta/` (`atualizar.py` monta o painel; `ROTEIRO.md` explica a coleta). DTO segunda e quinta; o resto todo dia. Ações com fechamento solicitado contam como abertas |
 | 16/12/2026 | Monitoramento da semana atual passa a vir do Interaction Log (Formulários Unidade); semana 14–20/12: Alessandro e Edson feitos em 16/12 |
+| 17/12/2026 | **Gerencial – bloco "⏰ Ações atrasadas"**: totais (críticas, atenção, pessoas, mais antiga), barra por tempo (>180, 121–180, 91–120, 81–90 dias), "Quem mais deve" (top 5) e "Por reunião" (top 5). A lista abre em 3 visões: por pessoa, por reunião e por tempo, cada ação com link do Interaction Log |
 | 17/12/2026 | Regra nova: ações da reunião **Farol RET 1** deixam de entrar no painel a partir da próxima atualização |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 

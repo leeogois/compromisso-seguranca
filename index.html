@@ -112,6 +112,34 @@
   .act.aten .tag{background:var(--warn);color:#fff}
   .act .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:10px;margin-right:6px;text-transform:uppercase}
   .act .reu{font-weight:700;font-size:13px;margin:4px 0 2px}
+  .ac-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .ac-k div{background:var(--bg);border-radius:10px;padding:8px 4px;text-align:center}
+  .ac-k b{display:block;font-size:20px;font-weight:800}
+  .ac-k small{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+  .ac-k .kc{background:#7f0d1c;color:#fff}.ac-k .kc small{color:#f3d3d8}
+  .ac-k .ka{background:var(--warn-bg)}.ac-k .ka b{color:var(--warn)}
+  .fx{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;gap:2px}
+  .fx i{display:block;cursor:pointer}
+  .fxl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;color:var(--muted);margin-top:7px}
+  .fxl span{cursor:pointer;display:flex;align-items:center;gap:5px}
+  .fxl em{width:9px;height:9px;border-radius:3px;display:inline-block;flex-shrink:0}
+  .ac-sub{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:16px 0 2px}
+  .ac-r{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .ac-r .avatar{width:32px;height:32px;font-size:11px}
+  .ac-r .ri{width:32px;height:32px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+  .ac-r .lb{flex:1;min-width:0}.ac-r .lb b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac-r .lb small{font-size:11px;color:var(--muted)}
+  .ac-r .pl{display:flex;gap:4px;flex-shrink:0}
+  .ac-r .pl span{font-size:11px;font-weight:800;border-radius:9px;padding:2px 7px}
+  .pc{background:#7f0d1c;color:#fff}.pa{background:var(--warn-bg);color:var(--warn)}
+  .ac-r .go{color:var(--muted);font-size:18px}
+  .ac-more{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+  .seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin:8px 0 4px}
+  .seg button{flex:1;border:0;background:none;padding:7px;font-size:12px;font-weight:700;color:var(--muted);border-radius:8px;cursor:pointer}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .ghd{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-size:14px;font-weight:800}
+  .ghd .pl{margin-left:auto;display:flex;gap:4px}.ghd .pl span{font-size:11px;font-weight:800;border-radius:9px;padding:2px 7px}
+  .ghd small{font-weight:600;color:var(--muted);font-size:11px}
   .act a.lk{display:inline-block;margin-top:6px;font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.08);color:inherit}
   .act.crit a.lk{background:rgba(255,255,255,.18);color:#fff}
   table{width:100%;border-collapse:collapse;font-size:13px}
@@ -2977,6 +3005,7 @@ const dd = n => String(n).padStart(2,'0');
 
 // Listas para o "toque para ver quem está devendo"
 function lista(tipo){
+  if(tipo==='acoes') return listaAcoes('pessoa');
   const st=time(), sa=semanaAtual(), mm=$('fMes').value.split('-')[1];
   const G=(t,cor,arr,det)=>({t,cor,itens:arr.map(x=>({x,det:det(x)}))});
   const dtoG=(k,n)=>{
@@ -3014,6 +3043,98 @@ function lista(tipo){
   $('ov').classList.add('show'); $('sheet').classList.add('show'); $('sheet').scrollTop=0;
 }
 function fecharLista(){ $('ov').classList.remove('show'); $('sheet').classList.remove('show'); }
+
+// ====== AÇÕES ATRASADAS (Gerencial) ======
+const FAIXAS = [
+  {k:'f4', lb:'Mais de 180 dias', min:181, max:1e9, cor:'#4a0712'},
+  {k:'f3', lb:'121 a 180 dias',   min:121, max:180, cor:'#7f0d1c'},
+  {k:'f2', lb:'91 a 120 dias',    min:91,  max:120, cor:'#c0392b'},
+  {k:'f1', lb:'81 a 90 dias',     min:LIMITE_DIAS_ACAO+1, max:LIMITE_CRITICO, cor:'var(--warn)'}];
+const faixaDe = d => FAIXAS.find(f=>d>=f.min&&d<=f.max);
+// Ações únicas do filtro atual (uma ação pode estar em 2 pessoas: quem criou e o responsável)
+function acoesTime(){
+  const M = new Map();
+  time().forEach(x=>x.p.acoes80.forEach(a=>{
+    const k = a.link || (a.reuniao+'|'+a.desc);
+    const resp = a.papel==='Criador' ? a.outro.replace(' (responsável)','') : x.p.nome;
+    const criou = a.papel==='Responsável' ? a.outro.replace(' (criou)','') : x.p.nome;
+    if(!M.has(k)) M.set(k,{...a, resp, criou, pessoas:[]});
+    M.get(k).pessoas.push(x.p.nome);
+  }));
+  return [...M.values()].sort((a,b)=>b.dias-a.dias);
+}
+const pilulas = L => { const c=L.filter(ehCrit).length, a=L.length-c;
+  return (c?`<span class="pc">🔴 ${c}</span>`:'')+(a?`<span class="pa">⚠️ ${a}</span>`:''); };
+const ordenaGrupo = (a,b) => b.L.filter(ehCrit).length-a.L.filter(ehCrit).length || b.L.length-a.L.length || b.max-a.max;
+function porPessoa(){
+  return time().filter(x=>x.p.acoes80.length).map(x=>({nome:x.p.nome, sub:x.p.subarea, L:x.p.acoes80, max:Math.max(...x.p.acoes80.map(a=>a.dias))})).sort(ordenaGrupo);
+}
+function porReuniao(){
+  const G = {}; acoesTime().forEach(a=>{ (G[a.reuniao]=G[a.reuniao]||[]).push(a); });
+  return Object.entries(G).map(([r,L])=>({nome:r, L, max:Math.max(...L.map(a=>a.dias))})).sort(ordenaGrupo);
+}
+const cartaoAcao = (a, modo) => `<div class="act ${ehCrit(a)?'crit':'aten'}">
+  <span class="tag">${ehCrit(a)?'🔴 Crítica':'⚠️ Atenção'}</span><b>${a.dias} dias aberta</b>${a.dias===LIMITE_CRITICO?' · vira crítica amanhã':''}
+  ${modo==='reuniao'?'':`<div class="reu">📍 ${a.reuniao}</div>`}
+  <div style="margin-top:${modo==='reuniao'?'4px':'0'}">${a.desc}</div>
+  <span>${modo==='pessoa'?`<b>${a.papel}</b>${a.outro!=='—'?' · '+a.outro:''}`:`Responsável: <b>${nomeCurto(a.resp)}</b>${a.criou!==a.resp?' · criou: '+nomeCurto(a.criou):''}`} · ${a.status} · venc. ${a.venc}</span><br>
+  ${a.link?`<a class="lk" href="${a.link}" target="_blank" rel="noopener">Abrir ação no Interaction Log ↗</a>`:''}
+</div>`;
+let AC_MODO = 'pessoa';
+function listaAcoes(modo, foco){
+  AC_MODO = modo || AC_MODO;
+  const U = acoesTime(), nC = U.filter(ehCrit).length;
+  const seg = `<div class="seg">${[['pessoa','👤 Por pessoa'],['reuniao','📍 Por reunião'],['faixa','⏱️ Por tempo']].map(([k,t])=>
+    `<button class="${AC_MODO===k?'on':''}" onclick="listaAcoes('${k}')">${t}</button>`).join('')}</div>`;
+  let corpo = '';
+  if(AC_MODO==='pessoa'){
+    corpo = porPessoa().map(g=>`<div class="ghd" id="g-${btoa(unescape(encodeURIComponent(g.nome))).replace(/=/g,'')}"><span class="avatar" style="width:28px;height:28px;font-size:10px">${ini(g.nome)}</span>
+      <div><span onclick="fecharLista();abrir('${g.nome}')" style="cursor:pointer">${nomeCurto(g.nome)} ›</span><br><small>${g.sub} · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span></div>`+
+      g.L.map(a=>cartaoAcao(a,'pessoa')).join('')).join('');
+  } else if(AC_MODO==='reuniao'){
+    corpo = porReuniao().map(g=>`<div class="ghd" id="g-${btoa(unescape(encodeURIComponent(g.nome))).replace(/=/g,'')}"><span>📍</span><div>${g.nome}<br><small>${g.L.length} ação(ões) · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span></div>`+
+      g.L.map(a=>cartaoAcao(a,'reuniao')).join('')).join('');
+  } else {
+    corpo = FAIXAS.map(f=>({f,L:U.filter(a=>faixaDe(a.dias)===f)})).filter(x=>x.L.length).map(({f,L})=>
+      `<div class="ghd" id="g-${f.k}"><em style="width:12px;height:12px;border-radius:3px;background:${f.cor};display:inline-block"></em><div>${f.lb}</div><span class="pl"><span class="${f.k==='f1'?'pa':'pc'}">${L.length}</span></span></div>`+
+      L.map(a=>cartaoAcao(a,'faixa')).join('')).join('');
+  }
+  $('sheetBody').innerHTML = `<h3>⏰ Ações atrasadas</h3><p class="sub">${U.length} ações · ${nC} críticas (&gt; ${LIMITE_CRITICO} dias) · ${nomeFiltro()} · responsável ou quem abriu</p>${seg}`+
+    (corpo || '<p class="hint">Nenhuma ação atrasada neste filtro. 🎉</p>');
+  $('ov').classList.add('show'); $('sheet').classList.add('show');
+  const el = foco && document.getElementById('g-'+foco);
+  $('sheet').scrollTop = el ? el.offsetTop-8 : 0;
+}
+const focoId = n => btoa(unescape(encodeURIComponent(n))).replace(/=/g,'');
+
+function blocoAcoes(head){
+  const U = acoesTime(), nC = U.filter(ehCrit).length, nA = U.length-nC;
+  const nP = time().filter(x=>x.p.acoes80.length).length;
+  if(!U.length) return `<div class="sec">${head('⏰','Ações atrasadas',`Abertas há mais de ${LIMITE_DIAS_ACAO} dias`)}<p class="hint" style="margin-top:10px">Nenhuma ação atrasada neste filtro. 🎉</p></div>`;
+  const fx = FAIXAS.map(f=>({f,n:U.filter(a=>faixaDe(a.dias)===f).length}));
+  const pes = porPessoa(), reu = porReuniao();
+  const linhaP = g => `<div class="ac-r" onclick="listaAcoes('pessoa','${focoId(g.nome)}')"><span class="avatar">${ini(g.nome)}</span>
+    <div class="lb"><b>${nomeCurto(g.nome)}</b><small>${g.sub} · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span><span class="go">›</span></div>`;
+  const linhaR = g => `<div class="ac-r" onclick="listaAcoes('reuniao','${focoId(g.nome)}')"><span class="ri">📍</span>
+    <div class="lb"><b>${g.nome}</b><small>${g.L.length} ação(ões) · mais antiga ${g.max} dias</small></div><span class="pl">${pilulas(g.L)}</span><span class="go">›</span></div>`;
+  return `<div class="sec">
+    ${head('⏰','Ações atrasadas',`Abertas há mais de ${LIMITE_DIAS_ACAO} dias · responsável ou quem abriu`)}
+    <div class="ac-k">
+      <div class="kc" onclick="listaAcoes('faixa')"><b>${nC}</b><small>🔴 críticas<br>&gt; ${LIMITE_CRITICO} dias</small></div>
+      <div class="ka" onclick="listaAcoes('faixa','f1')"><b>${nA}</b><small>⚠️ atenção<br>${LIMITE_DIAS_ACAO+1}–${LIMITE_CRITICO} dias</small></div>
+      <div onclick="listaAcoes('pessoa')"><b>${nP}</b><small>pessoas<br>envolvidas</small></div>
+      <div onclick="listaAcoes('faixa')"><b>${U[0].dias}</b><small>dias da<br>mais antiga</small></div>
+    </div>
+    <div class="fx">${fx.filter(x=>x.n).map(x=>`<i style="flex:${x.n};background:${x.f.cor}" onclick="listaAcoes('faixa','${x.f.k}')" title="${x.f.lb}: ${x.n}"></i>`).join('')}</div>
+    <div class="fxl">${FAIXAS.map(f=>{const n=U.filter(a=>faixaDe(a.dias)===f).length;return `<span onclick="listaAcoes('faixa','${f.k}')"><em style="background:${f.cor}"></em>${f.lb}: <b>${n}</b></span>`;}).join('')}</div>
+    <div class="ac-sub">👤 Quem mais deve</div>
+    ${pes.slice(0,5).map(linhaP).join('')}
+    ${pes.length>5?`<button class="ac-more" onclick="listaAcoes('pessoa')">Ver as ${pes.length} pessoas ›</button>`:''}
+    <div class="ac-sub">📍 Por reunião</div>
+    ${reu.slice(0,5).map(linhaR).join('')}
+    ${reu.length>5?`<button class="ac-more" onclick="listaAcoes('reuniao')">Ver as ${reu.length} reuniões ›</button>`:''}
+  </div>`;
+}
 
 function renderGer(){
   const st = time(), N = st.length, sa = semanaAtual(), mm=$('fMes').value.split('-')[1];
@@ -3059,11 +3180,9 @@ function renderGer(){
     <div class="sec">
       ${head('🔍','Monitoramento',sa?`Compromisso semanal · semana ${sa.n} (${fmt(sa.ini)} a ${fmt(sa.fim)}) · ${FONTE_SEMANA}`:'Compromisso semanal',media('monPct'))}
       ${row("lista('mon')",'Feitos nesta semana',`${N-monSem} pessoa(s) ainda não fizeram`,monSem,N)}
-      <div class="st" onclick="lista('acoes')"><div class="lb"><b style="color:#7f0d1c">🔴 Ações críticas · &gt; ${LIMITE_CRITICO} dias</b><small>${cnt(x=>nCrit(x.p))} pessoa(s) · prioridade máxima</small></div>
-        <span class="v" style="color:${nCr?'#7f0d1c':'var(--ok)'}">${nCr}</span><span class="go">›</span></div>
-      <div class="st" onclick="lista('acoes')"><div class="lb"><b>⚠️ Ações em atenção · ${LIMITE_DIAS_ACAO+1} a ${LIMITE_CRITICO} dias</b><small>${cnt(x=>nAten(x.p))} pessoa(s) · vão virar críticas</small></div>
-        <span class="v" style="color:${nAt?'var(--warn)':'var(--ok)'}">${nAt}</span><span class="go">›</span></div>
     </div>
+
+    ${blocoAcoes(head)}
 
     <div class="sec">
       ${head('🛡️','Guardian',`Compromisso mensal · ${META_GUARDIAN.atos} atos + ${META_GUARDIAN.recon} reconhecimentos`,media('gPct'))}
