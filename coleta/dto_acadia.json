@@ -11,25 +11,25 @@
     "data": "2026-12-04",
     "limite": "2026-12-30",
     "doc": "CRJ-500131",
-    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 69.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "128F837C-02CD-4CA4-B488F969C8175FEA"
    },
    {
     "data": "2026-12-12",
     "limite": "2026-12-30",
     "doc": "CRJ-509269",
-    "nomeDoc": "505 - LAVADORA DE GARRAFAS - BL - 2 - 01 - T",
+    "nomeDoc": "505 - LAVADORA DE GARRAFAS - BL - 2 - 0",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 55.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "2F633F2B-258F-4F60-91D3E292FCA80483"
    }
   ],
   "alertas": [
@@ -42,7 +42,7 @@
     "status": "failed",
     "nota": "63",
     "exec": "",
-    "link": "",
+    "link": "A3C20301-86F0-4CCE-87E06161BF72D56A",
     "kpi": "OSE: GLY"
    }
   ]
@@ -59,24 +59,24 @@
     "data": "2026-12-09",
     "limite": "2026-12-31",
     "doc": "CRJ-400207",
-    "nomeDoc": "OWC Linha 511 / Linha 512- ENCHEDORA SIMONAZ",
+    "nomeDoc": "OWC Linha 511 / Linha 512- ENCHEDORA SI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 69.0,
     "acoes": 0,
-    "exec": "Gabriel Marcolino",
-    "link": ""
+    "exec": "Gabriel Dos Santos Marcolino",
+    "link": "173BBB59-B9D2-44F6-A271E7253448CDB0"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-502561",
-    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "62581EFD-017E-4A80-90A188B7BB9FF151",
     "kpi": "OSE: GLY"
@@ -95,60 +95,60 @@
     "data": "2026-12-11",
     "limite": "2026-12-30",
     "doc": "CRJ-505305",
-    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
+    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 80.0,
     "acoes": 0,
-    "exec": "Alcir Filho",
-    "link": ""
+    "exec": "Alcir Da Silva Bomfim Filho",
+    "link": "E8654C1B-1465-4A6F-B0A838199B539062"
    },
    {
     "data": "2026-12-16",
     "limite": "2026-12-30",
     "doc": "CRJ-501102",
-    "nomeDoc": "PROCESSO CERVEJA PROCEDIMENTO DE ATIVIDADE À",
+    "nomeDoc": "PROCESSO CERVEJA PROCEDIMENTO DE ATIVID",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 92.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "616AD132-FBBE-4FE1-A562AD1A0D48E86D"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-400268",
-    "nome": "L505 - INSPETOR ELETRÔNICO - HEUFT - TESTE C",
+    "nome": "L505 - INSPETOR ELETRÔNICO - HEUFT - TE",
     "due": "2026-12-30",
     "comp": "2026-12-14",
     "status": "failed",
     "nota": "92",
-    "exec": "Daniel Santos",
-    "link": "",
+    "exec": "Daniel Da Silva Santos",
+    "link": "996B3623-3891-4A0C-B6702651AD09CAA7",
     "kpi": "Consumer Complaints"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-30",
     "comp": "2026-12-14",
     "status": "failed",
     "nota": "96",
-    "exec": "Luiz Silva",
-    "link": "",
+    "exec": "Luiz Sergio Peitudo Silva",
+    "link": "42F6164E-AF1F-4CE2-9F74D1D047C70376",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-23",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "E33DB227-F59B-4D75-901E4BC64519A364",
     "kpi": ""
@@ -167,60 +167,60 @@
     "data": "2026-12-03",
     "limite": "2026-12-15",
     "doc": "CRJ-501124",
-    "nomeDoc": "L541 - PALETIZADORA - TRANSPORTE DE ROLOS",
+    "nomeDoc": "L541 - PALETIZADORA - TRANSPORTE DE ROL",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 60.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "71146234-B546-4AAD-B535E14A6F4D6BC0"
    },
    {
     "data": "2026-12-15",
     "limite": "2026-12-23",
     "doc": "CRJ-500643",
-    "nomeDoc": "L541 - ENCHEDORA - Circulação de produtos qu",
+    "nomeDoc": "L541 - ENCHEDORA - Circulação de produt",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 28.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "857CD118-652B-410B-9ACF1154DA8EEA3F"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "nome": "L541 - Insp Garrafas -   Procedimento d",
     "due": "2026-12-11",
     "comp": "2026-11-15",
     "status": "failed",
     "nota": "71",
     "exec": "Thiago Camargo",
-    "link": "",
+    "link": "CA7E7214-5977-47B8-862B28234C56979E",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-503760",
-    "nome": "541 - ARROLHADOR - LIMPEZA DIÁRIA DO ARROLHA",
+    "nome": "541 - ARROLHADOR - LIMPEZA DIÁRIA DO AR",
     "due": "2026-12-15",
     "comp": "2026-12-03",
     "status": "failed",
     "nota": "79",
     "exec": "",
-    "link": "",
+    "link": "A23BF343-3A56-44C3-87FAF7F3146A9B90",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanai",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "Thiago Camargo",
     "link": "026E3B75-7A8A-4BBB-81F66D7979C5FF3A",
     "kpi": ""
@@ -239,24 +239,24 @@
     "data": "2026-12-04",
     "limite": "2026-12-29",
     "doc": "CRJ-508984",
-    "nomeDoc": "L543 - DESPALETIZADORA KUKA - ORIENTAÇÕES PA",
+    "nomeDoc": "L543 - DESPALETIZADORA KUKA - ORIENTAÇÕ",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 94.0,
     "acoes": 0,
-    "exec": "Rogerio Silva",
-    "link": ""
+    "exec": "Rogerio Gomes Da Silva",
+    "link": "BF5A321A-325B-4EAA-9DB4675AFA5FF987"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-23",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627",
     "kpi": ""
@@ -275,36 +275,36 @@
     "data": "2026-12-06",
     "limite": "2026-12-06",
     "doc": "ZBS-504209",
-    "nomeDoc": "SAZ VPO PILAR SEGURANÇA - Treinamento - Gest",
+    "nomeDoc": "SAZ VPO PILAR SEGURANÇA - Treinamento - Gestã",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 81.0,
     "acoes": 0,
-    "exec": "Luis Santos",
-    "link": ""
+    "exec": "Luis Paulo Bispo Dos Santos",
+    "link": "233B68D5-2643-4F6D-B4A4847C474004AB"
    },
    {
     "data": "2026-12-13",
     "limite": "2026-12-13",
     "doc": "CRJ-400874",
-    "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE CIP P",
+    "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 83.0,
     "acoes": 0,
-    "exec": "Bruno Santos",
-    "link": ""
+    "exec": "Bruno Yan Reis Dos Santos",
+    "link": "377219F4-7161-4308-AFCBF0AA0495A5F3"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "ZBS-500695",
-    "nome": "SAZ - Diretrizes / Aprendizados Glass Inclus",
+    "nome": "SAZ - Diretrizes / Aprendizados Glass Inclusi",
     "due": "2026-12-16",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "FACFBE82-4E4E-461E-B1F87F766F2215FB",
     "kpi": "BQI"
@@ -329,19 +329,19 @@
     "nota": 48.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "C3E4CDE6-7808-4192-9B7ECDF25948C82F"
    },
    {
     "data": "2026-12-16",
     "limite": "2026-12-31",
     "doc": "CRJ-508955",
-    "nomeDoc": "RET II - ACESSO A REDZONE PELA ÁREA DE DESCA",
+    "nomeDoc": "RET II - ACESSO A REDZONE PELA ÁREA DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 77.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "70BF6362-A907-447F-82FD9290081F3546"
    }
   ],
   "alertas": []
@@ -358,61 +358,61 @@
     "data": "2026-12-03",
     "limite": "2026-12-30",
     "doc": "CRJ-506376",
-    "nomeDoc": "L502 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "nomeDoc": "L502 - SEGURANÇA - PROCEDIMENTO DE BLOQ",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 63.0,
     "acoes": 0,
-    "exec": "Gisely Silva",
-    "link": ""
+    "exec": "Gisely Martins Bastos Da Silva",
+    "link": "C7E36DB1-664E-43BE-AAE379AA59DA687F"
    },
    {
     "data": "2026-12-17",
     "limite": "2026-12-29",
     "doc": "CRJ-501729",
-    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP (fer",
+    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 75.0,
     "acoes": 0,
-    "exec": "Otavio Coutinho",
-    "link": ""
+    "exec": "Otavio Santana Coutinho",
+    "link": "3CADEE42-5EAD-4B1E-85400F4079619FEB"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-509466",
-    "nome": "LINHA 543 - ENCHEDORA - SETUP (210ml/ 330ml)",
+    "nome": "LINHA 543 - ENCHEDORA - SETUP (210ml/ 3",
     "due": "2026-12-22",
     "comp": "2026-12-17",
     "status": "failed",
     "nota": "49",
     "exec": "Fabio Ferreira",
-    "link": "",
+    "link": "5485C202-DE8F-486C-A9782ADBE4A5725F",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-30",
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "72",
-    "exec": "Pablo Souza",
-    "link": "",
+    "exec": "Pablo Alves Silveira De Souza",
+    "link": "92CA1FF4-4A50-4B63-8882FE0E8E8C5611",
     "kpi": "Heat"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-23",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Pablo Souza",
+    "nota": "0",
+    "exec": "Pablo Alves Silveira De Souza",
     "link": "11D3122B-5A4E-4405-BE43474A4DE9AA3B",
     "kpi": "Safety Commitment"
    }
@@ -430,25 +430,25 @@
     "data": "2026-12-09",
     "limite": "2026-12-31",
     "doc": "CRJ-503068",
-    "nomeDoc": "Descarregamento de carretas de Soda Cáustica",
+    "nomeDoc": "Descarregamento de carretas de Soda Cáu",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 96.0,
     "acoes": 0,
-    "exec": "Walter Junior",
-    "link": ""
+    "exec": "Walter Da Cunha Junior",
+    "link": "BA2D6230-BE5B-45B1-B8DB091B9D26B5CF"
    }
   ],
   "alertas": [
    {
     "tipo": "fora",
     "doc": "CRJ-503068",
-    "nome": "Descarregamento de carretas de Soda Cáustica",
+    "nome": "Descarregamento de carretas de Soda Cáu",
     "due": "2027-01-16",
     "comp": "2026-12-17",
     "status": "failed",
     "nota": "84",
-    "exec": "Marcelo Nascimento",
+    "exec": "Marcelo De Oliveira Nascimento",
     "link": "FBE3EE05-0890-4C13-99B3E1D24FA2BDF0",
     "kpi": "Safety Commitment"
    },
@@ -460,43 +460,43 @@
     "comp": "2026-12-17",
     "status": "failed",
     "nota": "87",
-    "exec": "Denilton Souza",
-    "link": "",
+    "exec": "Denilton Bahiense De Souza",
+    "link": "C95EABB7-2BE9-4518-AE6EEA9C56172C07",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-503068",
-    "nome": "Descarregamento de carretas de Soda Cáustica",
+    "nome": "Descarregamento de carretas de Soda Cáu",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Yhan Benedito",
+    "nota": "0",
+    "exec": "Yhan Frank Dos Santos Benedito",
     "link": "E9EB8FD9-2C90-43E6-AC08BC78D0B7F1BE",
     "kpi": ""
    },
    {
     "tipo": "nf",
     "doc": "CRJ-508182",
-    "nome": "QA - Sistemática de Bloqueio e Segregação de",
+    "nome": "QA - Sistemática de Bloqueio e Segregaç",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Rodrigo Silva",
+    "nota": "0",
+    "exec": "Rodrigo Siqueira Da Silva",
     "link": "DB4D4643-4B40-48A7-BE3FC20F612E3055",
     "kpi": ""
    },
    {
     "tipo": "nf",
     "doc": "CRJ-506722",
-    "nome": "QUALIDADE (QRM) - BOOK DE FALHAS DE INSUMOS",
+    "nome": "QUALIDADE (QRM) - BOOK DE FALHAS DE INS",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Fabiano Moraes",
+    "nota": "0",
+    "exec": "Fabiano Cariello De Moraes",
     "link": "7F5073F5-597C-49CB-9C8A75C5A56BD126",
     "kpi": ""
    }
@@ -520,7 +520,7 @@
     "nota": 48.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "CCC3A772-228F-4ECC-B432089AFAC5F84F"
    },
    {
     "data": "2026-12-16",
@@ -532,43 +532,43 @@
     "nota": 51.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "C6D50594-2A87-4945-9781172916B8DED6"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-506940",
-    "nome": "L541 - ENCHEDORA - KHS - INSPEÇÃO CILINDRO E",
+    "nome": "L541 - ENCHEDORA - KHS - INSPEÇÃO CILIN",
     "due": "2026-12-11",
     "comp": "2026-11-19",
     "status": "failed",
     "nota": "45",
-    "exec": "Anne Assis",
-    "link": "",
+    "exec": "Anne Pereira Rangel De Assis",
+    "link": "0BF6418F-499F-443C-A8E2B4489645D3F9",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanai",
     "due": "2026-12-31",
     "comp": "2026-11-19",
     "status": "failed",
     "nota": "25",
-    "exec": "Ronald Claudino",
-    "link": "",
+    "exec": "Ronald Souza Claudino",
+    "link": "BB4ECCA3-9BFB-4BB4-8851205A3A059211",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "nome": "L541 - Insp Garrafas -   Procedimento d",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Ronald Claudino",
+    "nota": "0",
+    "exec": "Ronald Souza Claudino",
     "link": "AF1F3CD6-40C6-4BFA-913004507AE46492",
     "kpi": ""
    }
@@ -596,13 +596,13 @@
     "data": "2026-12-04",
     "limite": "2026-12-31",
     "doc": "CRJ-502461",
-    "nomeDoc": "L542 - EMPACOTADORA - AUTOFLEX GPI 3 - BLOQU",
+    "nomeDoc": "L542 - EMPACOTADORA - AUTOFLEX GPI 3 -",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
-    "exec": "Gabriel Costa",
-    "link": ""
+    "exec": "Gabriel Do Nascimento Costa",
+    "link": "A6AF46DC-3DCC-4F5A-9A2F573E29ADF711"
    }
   ],
   "alertas": []
@@ -619,50 +619,62 @@
     "data": "2026-12-03",
     "limite": "2026-12-30",
     "doc": "CRJ-506662",
-    "nomeDoc": "L561/L562 - Paletizadoras- PROCEDIMENTO DE B",
+    "nomeDoc": "L561/L562 - Paletizadoras- PROCEDIMENTO",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
-    "exec": "Anderson Silva",
-    "link": ""
+    "exec": "Anderson Dias Da Silva",
+    "link": "1ECDF9F3-20FC-4422-B3C4004F7986FE0A"
    },
    {
     "data": "2026-12-07",
     "limite": "2026-12-30",
     "doc": "CRJ-2087",
-    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
+    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
-    "exec": "Fernando Vicente",
-    "link": ""
+    "exec": "Fernando Henrique Vicente",
+    "link": "70E652D9-9D6F-4280-8985E9952EAEC574"
    },
    {
     "data": "2026-12-12",
     "limite": "2026-12-30",
     "doc": "CRJ-2087",
-    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDIMENTO",
+    "nomeDoc": "L562 - Empacotadora Packmatic - PROCEDI",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Israel Silva",
-    "link": ""
+    "exec": "Israel Rosa Da Silva",
+    "link": "39A88F52-1EDB-4218-9CBBDD47430D2953"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
+    "doc": "CRJ-2096",
+    "nome": "L562 - Empacotadora Packmatic - TROCA D",
+    "due": "2026-12-30",
+    "comp": "2026-12-17",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Cinara Ferreira",
+    "link": "764D4586-EA08-4875-B6E7BA07C48B8D92",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
     "doc": "CRJ-502988",
-    "nome": "L562 - Paletizadora Krones - LUBRIFICAÇÃO DA",
+    "nome": "L562 - Paletizadora Krones - LUBRIFICAÇ",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "failed",
     "nota": "55",
-    "exec": "Elizabeth Matsumoto",
-    "link": "",
+    "exec": "Elizabeth Pimentel Goncalves Matsumoto",
+    "link": "386C72B7-F86A-4619-942DA70B797F8A0D",
     "kpi": "OSE: GLY"
    }
   ]
@@ -679,37 +691,37 @@
     "data": "2026-11-26",
     "limite": "2026-12-31",
     "doc": "CRJ-400447",
-    "nomeDoc": "TRANSPORTE OWC - MANUTENÇÃO PREVENTIVA - LIM",
+    "nomeDoc": "TRANSPORTE OWC - MANUTENÇÃO PREVENTIVA",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 67.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "FDAFB6D5-AEAC-4374-93BB33ABD088E13D"
    },
    {
     "data": "2026-12-04",
     "limite": "2026-12-31",
     "doc": "CRJ-500289",
-    "nomeDoc": "TRANSPORTE - INSPEÇÃO DE ROTA TRANSPORTE DE",
+    "nomeDoc": "TRANSPORTE - INSPEÇÃO DE ROTA TRANSPORT",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 52.0,
     "acoes": 0,
-    "exec": "Paulo Rocha",
-    "link": ""
+    "exec": "Paulo Fernando Santana Rocha",
+    "link": "4789FA89-DA07-46A6-93D8C9D48430BCD6"
    },
    {
     "data": "2026-12-10",
     "limite": "2026-12-31",
     "doc": "CCI-501228",
-    "nomeDoc": "INSPEÇÃO E MANUTENÇÃO EM TRANSPORTADOR DE ES",
+    "nomeDoc": "INSPEÇÃO E MANUTENÇÃO EM TRANSPORTADOR DE EST",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 59.0,
     "acoes": 0,
-    "exec": "Paulo Rocha",
-    "link": ""
+    "exec": "Paulo Fernando Santana Rocha",
+    "link": "0DA48807-2913-424E-A1F4DF43B2E675A4"
    }
   ],
   "alertas": []
@@ -726,25 +738,25 @@
     "data": "2026-12-03",
     "limite": "2026-12-03",
     "doc": "CRJ-500380",
-    "nomeDoc": "L503 - LAVADORA DE GRFS - SAN MATINS - QUALI",
+    "nomeDoc": "L503 - LAVADORA DE GRFS - SAN MATINS -",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 72.0,
     "acoes": 0,
-    "exec": "Lucas Silva",
-    "link": ""
+    "exec": "Lucas De Aguiar Silva",
+    "link": "927FDA73-8C43-4E47-882FD902E6679445"
    },
    {
     "data": "2026-12-11",
     "limite": "2026-12-11",
     "doc": "CRJ-505870",
-    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSAS",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
     "acoes": 0,
-    "exec": "Lucas Silva",
-    "link": ""
+    "exec": "Lucas De Aguiar Silva",
+    "link": "D9A18720-E574-4682-997C41A1DAF353B8"
    }
   ],
   "alertas": []
@@ -752,8 +764,8 @@
  "EDSON DE BARROS PEREIRA": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -766,24 +778,23 @@
     "status": "failed",
     "nota": 89.0,
     "acoes": 0,
-    "exec": "Leandro Penha",
-    "link": ""
+    "exec": "Leandro De Barros Penha",
+    "link": "022429DE-50C5-425C-A5D2116ED12D7252"
+   },
+   {
+    "data": "2026-12-18",
+    "limite": "2026-12-23",
+    "doc": "CRJ-505985",
+    "nomeDoc": "L501 - AVALIAÇÃO DE RISCO",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 61.0,
+    "acoes": 0,
+    "exec": "Rafael Camilo Da Silva",
+    "link": "46EEA233-FEB9-422B-A015673F6E223E6F"
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-505985",
-    "nome": "L501 - AVALIAÇÃO DE RISCO",
-    "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Rafael Silva",
-    "link": "46EEA233-FEB9-422B-A015673F6E223E6F",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "FABIANO LEMOS DE MELO": {
   "owd": {
@@ -802,8 +813,8 @@
     "status": "failed",
     "nota": 38.0,
     "acoes": 0,
-    "exec": "Marcelo Alves",
-    "link": ""
+    "exec": "Marcelo Lazari Alves",
+    "link": "03897091-E7F5-4818-A1B00D974F0330C6"
    },
    {
     "data": "2026-12-03",
@@ -814,33 +825,33 @@
     "status": "failed",
     "nota": 78.0,
     "acoes": 0,
-    "exec": "Monique Silva",
-    "link": ""
+    "exec": "Monique Ellen Da Silva",
+    "link": "11ED05A5-AE8E-4C7F-A9CFDBB48EE9B7FE"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-502942",
-    "nome": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
+    "nome": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO",
     "due": "2026-12-31",
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
-    "exec": "Israel Silva",
-    "link": "",
+    "exec": "Israel Rosa Da Silva",
+    "link": "33E56895-EACF-4EEE-B395257ACBC95043",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-502942",
-    "nome": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO DE",
+    "nome": "LINHA 561 - EMPACOTADORA - PROCEDIMENTO",
     "due": "2026-12-31",
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
     "exec": "",
-    "link": "",
+    "link": "BF3CD744-A5D1-4E73-8D9BB7CD7794B492",
     "kpi": "OSE: GLY"
    }
   ]
@@ -863,19 +874,19 @@
     "nota": 71.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "B5A45709-674C-4751-A410C92515C5AFC8"
    },
    {
     "data": "2026-12-09",
     "limite": "2026-12-26",
     "doc": "CRJ-504438",
-    "nomeDoc": "Retornáveis - Assepsia Diária das Enchedoras",
+    "nomeDoc": "Retornáveis - Assepsia Diária das Enche",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 59.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "EE34275F-BD3D-48C7-88606A522192B3A9"
    }
   ],
   "alertas": []
@@ -892,61 +903,61 @@
     "data": "2026-12-04",
     "limite": "2026-12-30",
     "doc": "CRJ-501132",
-    "nomeDoc": "L541 - EMPACOTADORA 02 - Book de CIL - Quinz",
+    "nomeDoc": "L541 - EMPACOTADORA 02 - Book de CIL -",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 74.0,
     "acoes": 0,
-    "exec": "David Silva",
-    "link": ""
+    "exec": "David Maycon Da Silva",
+    "link": "CE2F3F3A-F7F2-4248-9B524B34E51EB723"
    },
    {
     "data": "2026-12-09",
     "limite": "2026-12-30",
     "doc": "CRJ-508660",
-    "nomeDoc": "L514 - Sala de CIP - Dosagem de produtos quí",
+    "nomeDoc": "L514 - Sala de CIP - Dosagem de produto",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 36.0,
     "acoes": 0,
-    "exec": "Jorge Moreira",
-    "link": ""
+    "exec": "Jorge Da Silva Moreira",
+    "link": "ED1FD368-BF45-4EB1-8E8950B0D9C2E751"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de Ins",
+    "nome": "L541 - Insp Garrafas -   Procedimento d",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Alexandre Cardoso",
+    "nota": "0",
+    "exec": "Alexandre Oliveira Cardoso",
     "link": "2A42C12C-5A4C-4FB8-B627386D2E8EE05D",
     "kpi": ""
    },
    {
     "tipo": "nf",
     "doc": "CRJ-508348",
-    "nome": "L512 - Empacotadora GPI - Limpeza e Inspeção",
+    "nome": "L512 - Empacotadora GPI - Limpeza e Ins",
     "due": "2026-12-30",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "David Silva",
+    "nota": "0",
+    "exec": "David Maycon Da Silva",
     "link": "3EFE4417-16D0-4F56-80E8BAE5FC6264D5",
     "kpi": "Safety Commitment"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanai",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Alexandre Cardoso",
+    "nota": "0",
+    "exec": "Alexandre Oliveira Cardoso",
     "link": "F91B6098-4C34-4A5A-AEAC0CA4574D3C86",
     "kpi": ""
    }
@@ -964,110 +975,110 @@
     "data": "2026-12-04",
     "limite": "2026-12-30",
     "doc": "CRJ-502601",
-    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limpe",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Roberto Santos",
-    "link": ""
+    "exec": "Roberto Cesar Costa Dos Santos",
+    "link": "72954CC3-B46B-415F-B2D3A8D007361156"
    },
    {
     "data": "2026-12-08",
     "limite": "2026-12-30",
     "doc": "CRJ-502601",
-    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "nomeDoc": "L511 - [PROCEDIMENTOS] - Paletizadora - Limpe",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 96.0,
     "acoes": 0,
-    "exec": "Jose Junior",
-    "link": ""
+    "exec": "Jose Esterdie Machado Junior",
+    "link": "7D1BEEB5-00A3-45C8-B90E8C16AC3E5C97"
    },
    {
     "data": "2026-12-15",
     "limite": "2026-12-30",
     "doc": "CRJ-502561",
-    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COM",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Bruno Lioi",
-    "link": ""
+    "exec": "Bruno De Souza Lioi",
+    "link": "E5D7C418-D4FD-481B-9BBB2266C0CF55BA"
    },
    {
     "data": "2026-12-15",
     "limite": "2026-12-30",
     "doc": "CRJ-502561",
-    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nomeDoc": "L511 - Cronogramas de Limpeza - GUIA COM",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Jose Junior",
-    "link": ""
+    "exec": "Jose Esterdie Machado Junior",
+    "link": "C08519DB-C810-4A50-89FA5056CB346678"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-502561",
-    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Diogo Trombine",
-    "link": "",
+    "exec": "Diogo Henrique Carvalho Trombine",
+    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-502561",
-    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
     "comp": "2026-12-08",
     "status": "failed",
     "nota": "96",
-    "exec": "Bruno Maia",
-    "link": "",
+    "exec": "Bruno De Salles Barbosa Maia",
+    "link": "0DB3D105-D68A-4D87-99CDEBFE6ACD66EE",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-502561",
-    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Roberto Santos",
-    "link": "",
+    "exec": "Roberto Cesar Costa Dos Santos",
+    "link": "9C5D91AB-3797-4D4A-94805100C8448C20",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-502561",
-    "nome": "L511 - Cronogramas de Limpeza - GUIA COMPLET",
+    "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Cleverland Monteiro",
-    "link": "",
+    "exec": "Cleverland Da Silva Monteiro",
+    "link": "2F76587A-8495-41B0-9EFEF24DBE34427B",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-502601",
-    "nome": "L511 - [PROCEDIMENTOS] - Paletizadora - Limp",
+    "nome": "L511 - [PROCEDIMENTOS] - Paletizadora - Limpe",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Bruno Lioi",
-    "link": "",
+    "exec": "Bruno De Souza Lioi",
+    "link": "C8A01F7D-5429-42BD-983A4C8165C8B324",
     "kpi": "OSE: GLY"
    }
   ]
@@ -1090,19 +1101,19 @@
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "79B31B9D-B73C-4105-A550D0D5552A16DD"
    },
    {
     "data": "2026-12-08",
     "limite": "2026-12-31",
     "doc": "CRJ-505870",
-    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSA",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOSAS",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "89366EDA-97A6-43E0-94F863C2DAB18D68"
    }
   ],
   "alertas": []
@@ -1119,13 +1130,13 @@
    {
     "tipo": "kpi",
     "doc": "CRJ-507375",
-    "nome": "L512 - PROCEDIMENTO DE LUBRIFICAÇÃO DA ENCHE",
+    "nome": "L512 - PROCEDIMENTO DE LUBRIFICAÇÃO DA",
     "due": "2026-12-09",
     "comp": "2026-11-09",
     "status": "failed",
     "nota": "41",
-    "exec": "Joel Silva",
-    "link": "",
+    "exec": "Joel Klimascheviski Da Silva",
+    "link": "AB37F44F-85D1-4647-ABF0777B68977E99",
     "kpi": "OSE: GLY"
    }
   ]
@@ -1142,25 +1153,25 @@
     "data": "2026-11-17",
     "limite": "2026-12-17",
     "doc": "ZBS-504014",
-    "nomeDoc": "ABI SAFE SAZ - Pilar de Segurança - Treiname",
+    "nomeDoc": "ABI SAFE SAZ - Pilar de Segurança - Treinamen",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 58.0,
     "acoes": 0,
-    "exec": "Ana Castro",
-    "link": ""
+    "exec": "Ana Beatriz Lima De Castro",
+    "link": "12B7E3E2-0158-437C-809FD1CFA6BB8BDF"
    },
    {
     "data": "2026-12-04",
     "limite": "2026-12-31",
     "doc": "CRJ-509494",
-    "nomeDoc": "514 - SEGURANÇA - PROCEDIMENTO SAM - DESPALE",
+    "nomeDoc": "514 - SEGURANÇA - PROCEDIMENTO SAM - DE",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "0ADDBB98-3E4F-463B-86E96C15211E7A1C"
    }
   ],
   "alertas": [
@@ -1172,32 +1183,32 @@
     "comp": "2026-11-17",
     "status": "failed",
     "nota": "98",
-    "exec": "Jair Junior",
-    "link": "",
+    "exec": "Jair Jose Da Silva Junior",
+    "link": "A16D0BB5-4190-4509-B38BFD468D83D62E",
     "kpi": "BQI: Micro Index"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-507433",
-    "nome": "L514 - INSPEÇÃO PREVENTIVA DE VÁLVULAS DE EN",
+    "nome": "L514 - INSPEÇÃO PREVENTIVA DE VÁLVULAS",
     "due": "2026-12-31",
     "comp": "2026-12-04",
     "status": "failed",
     "nota": "96",
-    "exec": "Ana Castro",
-    "link": "",
+    "exec": "Ana Beatriz Lima De Castro",
+    "link": "476D2371-CAFF-43AF-9E19A91228214E7F",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-509344",
-    "nome": "PACKAGING - PROCEDIMENTO DE INSPEÇÃO DE LATA",
+    "nome": "PACKAGING - PROCEDIMENTO DE INSPEÇÃO DE",
     "due": "2026-12-31",
     "comp": "2026-12-04",
     "status": "passed",
     "nota": "100",
     "exec": "",
-    "link": "",
+    "link": "64D7BC86-4230-401C-8F1E13519E25171F",
     "kpi": "Consumer Complaints"
    }
   ]
@@ -1214,25 +1225,25 @@
     "data": "2026-12-09",
     "limite": "2026-12-30",
     "doc": "CRJ-507051",
-    "nomeDoc": "511/512- SALA DE CIP - ACESSO SEGURO + CIP",
+    "nomeDoc": "511/512- SALA DE CIP - ACESSO SEGURO +",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "95973137-EC21-4BFE-A5139B101C8A0450"
    },
    {
     "data": "2026-12-17",
     "limite": "2026-12-19",
     "doc": "CRJ-505923",
-    "nomeDoc": "L512 - DESPALETIZADORA - LIMPEZA E INSPEÇÃO",
+    "nomeDoc": "L512 - DESPALETIZADORA - LIMPEZA E INSP",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 90.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "BC7686A0-E0D8-42DC-8605C4516587368F"
    }
   ],
   "alertas": []
@@ -1249,37 +1260,37 @@
     "data": "2026-12-10",
     "limite": "2026-12-31",
     "doc": "CRJ-509377",
-    "nomeDoc": "505 - ENCHEDORA - SIDEL - ASSEPSIA DIÁRIA",
+    "nomeDoc": "505 - ENCHEDORA - SIDEL - ASSEPSIA DIÁR",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 32.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "CF085F91-C0AA-44F5-866D7AE35EA686C2"
    },
    {
     "data": "2026-12-14",
     "limite": "2026-12-31",
     "doc": "CRJ-508889",
-    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  - DESTR",
+    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  -",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
     "acoes": 0,
-    "exec": "Marcio Silva",
-    "link": ""
+    "exec": "Marcio Rocha Da Silva",
+    "link": "D01637A6-ACF1-4D0C-A54C4A695E90892A"
    },
    {
     "data": "2026-12-17",
     "limite": "2026-12-31",
     "doc": "CRJ-506310",
-    "nomeDoc": "RET 2 - Acesso a redzone para intervenções.",
+    "nomeDoc": "RET 2 - Acesso a redzone para intervenç",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 89.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "09FF021F-0CB4-467F-A65FCA6212561B60"
    }
   ],
   "alertas": []
@@ -1296,24 +1307,24 @@
     "data": "2026-12-16",
     "limite": "2026-12-30",
     "doc": "CRJ-508399",
-    "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nomeDoc": "L542 - Pasteurizador - Limpeza do Filtr",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 89.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "D51B0094-FAAF-4ACD-9D0B4A84F2675372"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-508399",
-    "nome": "L542 - Pasteurizador - Limpeza do Filtro de",
+    "nome": "L542 - Pasteurizador - Limpeza do Filtr",
     "due": "2026-12-23",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "03F17799-92CD-462D-83C6178CC783F3E5",
     "kpi": ""
@@ -1323,70 +1334,95 @@
  "LEANDRO LEITE FERRAZ": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 1,
+   "saidas": 1,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-17",
+    "limite": "2026-12-31",
+    "doc": "CRJ-2020",
+    "nomeDoc": "L562 - Sopradora SIDEL - SBO10 - PROCED",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 93.0,
+    "acoes": 0,
+    "exec": "Donizete Marins",
+    "link": "9DA4EE5A-D421-480C-AF96CF2EBF21E883"
+   }
+  ],
   "alertas": [
    {
     "tipo": "fora",
     "doc": "CRJ-508541",
-    "nome": "L561 - Sopradora SIDEL SBO24 - Acesso à part",
+    "nome": "L561 - Sopradora SIDEL SBO24 - Acesso à",
     "due": "2027-01-02",
     "comp": "2026-12-03",
     "status": "failed",
     "nota": "80",
-    "exec": "Alex Freitas",
+    "exec": "Alex Luiz Lopes Freitas",
     "link": "85446F87-E7A5-4716-AF918348588680B3",
+    "kpi": "Safety Commitment"
+   },
+   {
+    "tipo": "fora",
+    "doc": "CRJ-2001",
+    "nome": "L561 - Sopradora SIDEL - PROCEDIMENTO D",
+    "due": "2027-01-16",
+    "comp": "2026-12-17",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Wesley Borges De Souza",
+    "link": "9B47A520-787D-448E-9B08A18282C6BACE",
     "kpi": "Safety Commitment"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508150",
-    "nome": "L562 - SBO10 - SOPRADORA - LIMPEZA E INSPEÇÃ",
+    "nome": "L562 - SBO10 - SOPRADORA - LIMPEZA E IN",
     "due": "2026-12-24",
     "comp": "2026-11-23",
     "status": "passed",
     "nota": "100",
-    "exec": "Wesley Souza",
-    "link": "",
+    "exec": "Wesley Borges De Souza",
+    "link": "6D875945-E65C-43ED-95917E9E3174A3B4",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508295",
-    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO",
     "due": "2026-12-24",
     "comp": "2026-11-23",
     "status": "passed",
     "nota": "100",
     "exec": "Donizete Marins",
-    "link": "",
+    "link": "E90DFF7D-A758-48B8-B8DE1487BDE8CF16",
     "kpi": "Consumer Complaints"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508295",
-    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO",
     "due": "2026-12-27",
     "comp": "2026-11-26",
     "status": "failed",
     "nota": "88",
-    "exec": "Wesley Souza",
-    "link": "",
+    "exec": "Nivaldo Barbosa De Paiva",
+    "link": "BB342ADC-0935-49E3-BC76B1797D817D4C",
     "kpi": "Consumer Complaints"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-508295",
-    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO BURST",
+    "nome": "PACKAGING PET - PROCEDIMENTO DE USO DO",
     "due": "2026-12-27",
     "comp": "2026-11-26",
     "status": "failed",
     "nota": "88",
-    "exec": "Nivaldo Paiva",
-    "link": "",
+    "exec": "Wesley Borges De Souza",
+    "link": "0CA20A0A-9E2C-4174-8CAA03465D7F4784",
     "kpi": "Consumer Complaints"
    },
    {
@@ -1398,32 +1434,20 @@
     "status": "passed",
     "nota": "100",
     "exec": "",
-    "link": "",
+    "link": "DFCAC6BB-E15B-4D75-A7B3246455D4C40C",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-503188",
-    "nome": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BRAÇOS",
+    "nome": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BR",
     "due": "2026-12-31",
     "comp": "2026-12-03",
     "status": "passed",
     "nota": "100",
-    "exec": "Wesley Souza",
-    "link": "",
+    "exec": "Wesley Borges De Souza",
+    "link": "7B2C501C-5E27-48F0-B7708716F351EE7D",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-2020",
-    "nome": "L562 - Sopradora SIDEL - SBO10 - PROCEDIMENT",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "Donizete Marins",
-    "link": "9DA4EE5A-D421-480C-AF96CF2EBF21E883",
-    "kpi": ""
    }
   ]
  },
@@ -1449,74 +1473,74 @@
     "data": "2026-11-26",
     "limite": "2026-12-26",
     "doc": "CRJ-506463",
-    "nomeDoc": "L503 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "nomeDoc": "L503 - SEGURANÇA - PROCEDIMENTO DE BLOQ",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Joao Lopes",
-    "link": ""
+    "exec": "Joao Vitor Da Rosa Jose Lopes",
+    "link": "103D4A69-6354-418E-9349F9B411A459F0"
    },
    {
     "data": "2026-12-02",
     "limite": "2026-12-31",
     "doc": "CRJ-504984",
-    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTI",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "7A0D9A9A-5902-43C0-805BF373BCFCC230"
    },
    {
     "data": "2026-12-02",
     "limite": "2026-12-31",
     "doc": "CRJ-509419",
-    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PROCEDIM",
+    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PRO",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "E4FDCEFD-0904-4FBA-AD46EC1B5B156542"
    },
    {
     "data": "2026-12-08",
     "limite": "2026-12-31",
     "doc": "CRJ-507997",
-    "nomeDoc": "L506 - ENCAIXOTADORA - PROCEDIMENTO DE BLOQU",
+    "nomeDoc": "L506 - ENCAIXOTADORA - PROCEDIMENTO DE",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Estevao Silva",
-    "link": ""
+    "exec": "Estevao Rodrigues Da Silva",
+    "link": "DD2E47AC-2FE3-4504-B3B6CC295A4D1338"
    },
    {
     "data": "2026-12-15",
     "limite": "2026-12-17",
     "doc": "CRJ-502023",
-    "nomeDoc": "L506 - PALETIZADORA - SANMARTIN - PROCEDIMEN",
+    "nomeDoc": "L506 - PALETIZADORA - SANMARTIN - PROCE",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "672A43BD-DE31-4820-94CBCBE9E7E807BB"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-503862",
-    "nome": "L503-Inspeção Preventiva Modulação do Alinha",
+    "nome": "L503-Inspeção Preventiva Modulação do A",
     "due": "2026-12-09",
     "comp": "2026-12-09",
     "status": "passed",
     "nota": "100",
-    "exec": "Estevao Silva",
-    "link": "",
+    "exec": "Estevao Rodrigues Da Silva",
+    "link": "D0DBE072-C199-4B92-A91E0C84F8575B74",
     "kpi": "GLY: Disponibilidade"
    }
   ]
@@ -1538,8 +1562,8 @@
     "status": "failed",
     "nota": 63.0,
     "acoes": 0,
-    "exec": "Amarildo Silva",
-    "link": ""
+    "exec": "Amarildo Correa Da Silva",
+    "link": "8C18DD64-3467-4420-AC1427BD82F492A8"
    }
   ],
   "alertas": []
@@ -1561,18 +1585,18 @@
     "comp": "2026-12-11",
     "status": "failed",
     "nota": "80",
-    "exec": "Marcio Pinto",
+    "exec": "Marcio De Souza Pinto",
     "link": "1019A1AA-DD73-4B83-9C700E9E0C80E668",
     "kpi": "Safety Commitment"
    },
    {
     "tipo": "nf",
     "doc": "CRJ-400817",
-    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODUÇ",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "FF8A7595-0AB7-4849-A60A9F35AC7884CD",
     "kpi": ""
@@ -1591,25 +1615,25 @@
     "data": "2026-12-08",
     "limite": "2026-12-15",
     "doc": "CRJ-502757",
-    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN - A",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTI",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Carlos Fagundes",
-    "link": ""
+    "exec": "Carlos Magno De Santana Fagundes",
+    "link": "AD768BED-38BE-4A0B-A9D9FD797C7655AA"
    },
    {
     "data": "2026-12-08",
     "limite": "2026-12-14",
     "doc": "CRJ-507791",
-    "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E COLOC",
+    "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Wilson Barradas",
-    "link": ""
+    "exec": "Wilson De Oliveira Barradas",
+    "link": "1C707F6E-13EE-4B62-BD1CB1D14DB6754D"
    }
   ],
   "alertas": [
@@ -1621,20 +1645,20 @@
     "comp": "2026-12-08",
     "status": "passed",
     "nota": "100",
-    "exec": "Douglas Carmo",
-    "link": "",
+    "exec": "Douglas Bitencourt Do Carmo",
+    "link": "FF001083-DC88-41F3-AF4260A23352AE38",
     "kpi": "GLY: LEF"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-500416",
-    "nome": "L503 - FLUXOGRAMA DE CODIFICAÇÃO E ROTULAGEM",
+    "nome": "L503 - FLUXOGRAMA DE CODIFICAÇÃO E ROTU",
     "due": "2026-12-14",
     "comp": "2026-12-08",
     "status": "passed",
     "nota": "100",
-    "exec": "Carlos Silva",
-    "link": "",
+    "exec": "Carlos Eduardo Batista Da Silva",
+    "link": "A5C18CE6-2BD8-409D-AABAE509DC0D6A1E",
     "kpi": "Consumer Complaints"
    }
   ]
@@ -1651,74 +1675,74 @@
     "data": "2026-11-18",
     "limite": "2026-12-03",
     "doc": "CRJ-506654",
-    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 0.0,
     "acoes": 0,
-    "exec": "Robson Silva",
-    "link": ""
+    "exec": "Robson Da Silva",
+    "link": "E2AEEC8A-57F3-4C55-B1C6EB8AF6F59C08"
    },
    {
     "data": "2026-11-18",
     "limite": "2026-12-03",
     "doc": "CRJ-506654",
-    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 0.0,
     "acoes": 0,
-    "exec": "Lucas Moreira",
-    "link": ""
+    "exec": "Lucas Ramos Moreira",
+    "link": "85CDA3C8-8B78-4644-8EDDD51F3FF1F2F1"
    },
    {
     "data": "2026-11-18",
     "limite": "2026-12-18",
     "doc": "CRJ-506654",
-    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 89.0,
     "acoes": 0,
-    "exec": "Lucas Moreira",
-    "link": ""
+    "exec": "Lucas Ramos Moreira",
+    "link": "35831F06-855E-4CF5-97546FDC5D865442"
    },
    {
     "data": "2026-11-18",
     "limite": "2026-12-18",
     "doc": "CRJ-506654",
-    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCEDIMEN",
+    "nomeDoc": "L562 - Enchedora Zegla 72 80 20 - PROCE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 93.0,
     "acoes": 0,
-    "exec": "Robson Silva",
-    "link": ""
+    "exec": "Robson Da Silva",
+    "link": "5FC1971D-02D5-42F1-AF1C8818014691D0"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-500464",
-    "nome": "REFRI - L561/L562 - Paletizadora - Inspeção",
+    "nome": "REFRI - L561/L562 - Paletizadora - Insp",
     "due": "2026-12-31",
     "comp": "2026-12-16",
     "status": "failed",
     "nota": "80",
-    "exec": "Jose Farias",
-    "link": "",
+    "exec": "Jose Ricardo Farias",
+    "link": "3B050B17-9137-45DE-9DDF0079D9D31F8E",
     "kpi": "OSE: GLY"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-200001",
-    "nome": "565-Enchedora-Insp. réguas de alívio cip/pro",
+    "nome": "565-Enchedora-Insp. réguas de alívio cip/",
     "due": "2026-12-31",
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "80",
-    "exec": "Robson Silva",
-    "link": "",
+    "exec": "Robson Da Silva",
+    "link": "A90660D5-7F87-4212-A47C47C022AD9550",
     "kpi": "Consumer Complaints"
    }
   ]
@@ -1735,13 +1759,13 @@
     "data": "2026-12-02",
     "limite": "2026-12-30",
     "doc": "CRJ-NR514006",
-    "nomeDoc": "L514 - EMPACOTADORA - PROCEDIMENTO DE BLOQUE",
+    "nomeDoc": "L514 - EMPACOTADORA - PROCEDIMENTO DE B",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 79.0,
     "acoes": 0,
-    "exec": "Dimas Pereira",
-    "link": ""
+    "exec": "Dimas Miranda Pereira",
+    "link": "725569A9-E0BB-4847-A605E24EC56D2A4D"
    }
   ],
   "alertas": []
@@ -1758,13 +1782,13 @@
     "data": "2026-12-10",
     "limite": "2026-12-25",
     "doc": "CRJ-509255",
-    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQ",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 93.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "F6849341-FD82-4E77-AA3EE95E7CA8D5A9"
    }
   ],
   "alertas": []
@@ -1781,37 +1805,37 @@
     "data": "2026-12-17",
     "limite": "2026-12-31",
     "doc": "CRJ-508918",
-    "nomeDoc": "L542 - DESPALETIZADORA TRANSPAK - BLOQUEIO D",
+    "nomeDoc": "L542 - DESPALETIZADORA TRANSPAK - BLOQU",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 80.0,
     "acoes": 0,
-    "exec": "Jorge Silva",
-    "link": ""
+    "exec": "Jorge Portela Da Silva",
+    "link": "6C986E40-CE3A-47AE-8FFB432D4C26D347"
    },
    {
     "data": "2026-12-17",
     "limite": "2026-12-31",
     "doc": "CRJ-502260",
-    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
+    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LO",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 80.0,
     "acoes": 0,
-    "exec": "Diego Silva",
-    "link": ""
+    "exec": "Diego Santos Da Silva",
+    "link": "575738FA-4327-40BC-806035CA9FAE0F55"
    },
    {
     "data": "2026-12-17",
     "limite": "2026-12-31",
     "doc": "CRJ-502260",
-    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOTOTO",
+    "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LO",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
-    "exec": "Luis Santos",
-    "link": ""
+    "exec": "Luis Paulo Bispo Dos Santos",
+    "link": "E593619B-F519-474A-A51FE00015D87DF5"
    }
   ],
   "alertas": [
@@ -1822,8 +1846,8 @@
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Pablo Souza",
+    "nota": "0",
+    "exec": "Pablo Alves Silveira De Souza",
     "link": "43C228E8-1244-492F-BB9EED7D37F2543B",
     "kpi": ""
    },
@@ -1834,8 +1858,8 @@
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Diego Silva",
+    "nota": "0",
+    "exec": "Diego Santos Da Silva",
     "link": "6A1441B0-E9F2-4AD6-8721418453A190FB",
     "kpi": ""
    }
@@ -1853,38 +1877,38 @@
     "data": "2026-12-14",
     "limite": "2026-12-19",
     "doc": "CRJ-507471",
-    "nomeDoc": "TRANSPORTE OWC - LOTOTO no Transportador",
+    "nomeDoc": "TRANSPORTE OWC - LOTOTO no Transportado",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
     "acoes": 0,
-    "exec": "Andre Filho",
-    "link": ""
+    "exec": "Andre Amaro Mello Filho",
+    "link": "5294EBAC-1479-465E-998D49AB21E04C34"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-508727",
-    "nome": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO DO CO",
+    "nome": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "failed",
     "nota": "90",
-    "exec": "Lucas Silva",
-    "link": "",
+    "exec": "Lucas Miguel Ribeiro Da Silva",
+    "link": "C8534EF4-16FB-4988-8AC89A7AB46D42C0",
     "kpi": "TEL"
    },
    {
     "tipo": "kpi",
     "doc": "CRJ-505616",
-    "nome": "L514 - ALIMENTADOR - SUBSTITUIR FACA DA UNID",
+    "nome": "L514 - ALIMENTADOR - SUBSTITUIR FACA DA",
     "due": "2026-12-31",
     "comp": "2026-12-16",
     "status": "failed",
     "nota": "50",
     "exec": "",
-    "link": "",
+    "link": "4D5B1543-507F-4E80-835DD09BF060BD29",
     "kpi": "OSE: GLY"
    },
    {
@@ -1894,10 +1918,22 @@
     "due": "2026-12-30",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
-    "exec": "Lucas Silva",
+    "nota": "0",
+    "exec": "Lucas Miguel Ribeiro Da Silva",
     "link": "1F364169-9718-405B-93A929CA1ED098B9",
     "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-509349",
+    "nome": "OWC - ANÁLISE DE RECRAVAÇÃO SAZ - RECRA",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Fernando Gomes Da Cunha",
+    "link": "B8F7F62D-87D7-45F0-B4527BD4726CCBC9",
+    "kpi": "Consumer Complaints"
    }
   ]
  },
@@ -1913,36 +1949,36 @@
     "data": "2026-12-10",
     "limite": "2026-12-24",
     "doc": "CRJ-500133",
-    "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCEDIMENT",
+    "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCED",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 91.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "9E6EEE3B-8C76-4730-AF2F3857DA9F7016"
    },
    {
     "data": "2026-12-15",
     "limite": "2026-12-18",
     "doc": "CRJ-500131",
-    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTIN - P",
+    "nomeDoc": "L505 - LAVADORA DE GARRAFAS - SAN MARTI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 96.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "E8DA01D8-D07A-42F0-9C547D18E0B81815"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-400817",
-    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l  FECHAMENTO DE LINHAS DE PRODUÇ",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
     "kpi": ""
@@ -1952,8 +1988,8 @@
  "RENAN DE OLIVEIRA DOS SANTOS": {
   "owd": {
    "previstos": 2,
-   "executado": 3,
-   "saidas": 1,
+   "executado": 4,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -1961,53 +1997,52 @@
     "data": "2026-11-30",
     "limite": "2026-12-24",
     "doc": "CRJ-502697",
-    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQUEIO",
+    "nomeDoc": "L501 - SEGURANÇA - PROCEDIMENTO DE BLOQ",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Gabriel Xavier",
-    "link": ""
+    "exec": "Gabriel Antunes Xavier",
+    "link": "38425A75-DF89-4CC5-846E3177D1E35A26"
    },
    {
     "data": "2026-12-06",
     "limite": "2026-12-31",
     "doc": "CRJ-506425",
-    "nomeDoc": "Check de Carregamento e Bloqueio de Caminhão",
+    "nomeDoc": "Check de Carregamento e Bloqueio de Cam",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "655B639D-13E3-4032-832F987C337D716F"
    },
    {
     "data": "2026-12-09",
     "limite": "2026-12-30",
     "doc": "CRJ-504882",
-    "nomeDoc": "LAVADORA DE GARRAFAS - COLETA DE SODA NA LAV",
+    "nomeDoc": "LAVADORA DE GARRAFAS - COLETA DE SODA N",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 86.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "6706428D-0DAA-4562-83C4FA33E624B682"
+   },
+   {
+    "data": "2026-12-17",
+    "limite": "2026-12-31",
+    "doc": "CRJ-507414",
+    "nomeDoc": "RET 1 - Acesso a redzone para intervenç",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "467B62D1-E456-4665-9C49F79585587F76"
    }
   ],
-  "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-507414",
-    "nome": "RET 1 - Acesso a redzone para intervenções",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "",
-    "exec": "",
-    "link": "467B62D1-E456-4665-9C49F79585587F76",
-    "kpi": ""
-   }
-  ]
+  "alertas": []
  },
  "RENAN DOS SANTOS CAVALLEIRO": {
   "owd": {
@@ -2021,38 +2056,38 @@
     "data": "2026-11-18",
     "limite": "2026-12-18",
     "doc": "CRJ-507311",
-    "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp coloc",
+    "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp coloca",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "09C60FC7-3492-472F-AADDB9C8BC138123"
    },
    {
     "data": "2026-12-08",
     "limite": "2026-12-08",
     "doc": "CRJ-500802",
-    "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
+    "nomeDoc": "L561-Empacotadora Kisters N3ZYF012-192 MA",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "2286AE20-5629-46F1-8963C744846F2FE6"
    }
   ],
   "alertas": [
    {
     "tipo": "kpi",
     "doc": "CRJ-500802",
-    "nome": "L561-Empacotadora Kisters N3ZYF012-192 MANUT",
+    "nome": "L561-Empacotadora Kisters N3ZYF012-192 MA",
     "due": "2026-12-08",
     "comp": "2026-12-08",
     "status": "failed",
     "nota": "80",
     "exec": "",
-    "link": "",
+    "link": "AF6EF3B7-E117-48E1-8BDA3F4FE438054D",
     "kpi": "OSE: GLY"
    }
   ]
@@ -2074,8 +2109,8 @@
     "status": "passed",
     "nota": 81.0,
     "acoes": 0,
-    "exec": "Anderson Menezes",
-    "link": ""
+    "exec": "Anderson Motta Menezes",
+    "link": "731A209F-B08F-4053-B186718245DBC9CB"
    }
   ],
   "alertas": []
@@ -2108,19 +2143,19 @@
     "nota": 50.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "90573829-9A81-445F-9F710FE15B9DA3BE"
    },
    {
     "data": "2026-12-14",
     "limite": "2026-12-31",
     "doc": "CRJ-400165",
-    "nomeDoc": "L511-EMPACOTADORA KISTER -ABASTECIMENTO DE F",
+    "nomeDoc": "L511-EMPACOTADORA KISTER -ABASTECIMENTO D",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 76.0,
     "acoes": 0,
-    "exec": "Emerson Silva",
-    "link": ""
+    "exec": "Emerson Ferreira Da Silva",
+    "link": "8065A81B-CFA1-49A0-9354D05057BCC39B"
    }
   ],
   "alertas": [
@@ -2132,8 +2167,8 @@
     "comp": "2026-12-14",
     "status": "passed",
     "nota": "100",
-    "exec": "Wendell Tasso",
-    "link": "",
+    "exec": "Wendell Pereira Tasso",
+    "link": "409188C8-FC12-41EA-8872B284D4A46274",
     "kpi": "OSE: GLY"
    },
    {
@@ -2144,8 +2179,8 @@
     "comp": "2026-12-14",
     "status": "failed",
     "nota": "70",
-    "exec": "Gabriel Moreira",
-    "link": "",
+    "exec": "Gabriel Macedo Mendes Moreira",
+    "link": "CC8A55D8-9616-4947-91A210A19440566B",
     "kpi": "OSE: GLY"
    }
   ]
@@ -2172,13 +2207,13 @@
     "data": "2026-12-04",
     "limite": "2026-12-31",
     "doc": "CRJ-505468",
-    "nomeDoc": "Sala de Químicos OWC - Tríplice Lavagem de B",
+    "nomeDoc": "Sala de Químicos OWC - Tríplice Lavagem",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 60.0,
     "acoes": 0,
-    "exec": "Lucas Guimares",
-    "link": ""
+    "exec": "Lucas Lopes Guimares",
+    "link": "2620BEC6-6D6D-46FD-A80E6A219F300F22"
    },
    {
     "data": "2026-12-09",
@@ -2189,19 +2224,19 @@
     "status": "failed",
     "nota": 7.0,
     "acoes": 0,
-    "exec": "Gabriel Moreira",
-    "link": ""
+    "exec": "Gabriel Macedo Mendes Moreira",
+    "link": "69FD192B-4E91-4917-A859A6D23E3592E6"
    }
   ],
   "alertas": [
    {
     "tipo": "nf",
     "doc": "CRJ-507497",
-    "nome": "L511 - ENCHEDORA - Lubrificação manual dos p",
+    "nome": "L511 - ENCHEDORA - Lubrificação manual",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
-    "nota": "",
+    "nota": "0",
     "exec": "",
     "link": "2738E709-922E-47BD-B47D12E2473FFAB9",
     "kpi": ""
@@ -2220,16 +2255,65 @@
     "data": "2026-12-15",
     "limite": "2026-12-31",
     "doc": "CRJ-505305",
-    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A TRECH",
+    "nomeDoc": "RETORNÁVEIS - PROCEDIMENTO DE ACESSO A",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 56.0,
     "acoes": 0,
-    "exec": "Felipe Balmant",
-    "link": ""
+    "exec": "Felipe Pinheiro Balmant",
+    "link": "8B846BD2-13D5-48AE-9DBF18DCDBAD53F1"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400512",
+    "nome": "L521 - ALINHAMENTO DA 1ª e 2ª CAMADA DE",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Thaylaine Vitoria Perrut De Abreu",
+    "link": "77B82B7F-52D3-439D-A53B89DA48EB1980",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-509510",
+    "nome": "L521 - CCP Keg Monitor/ Barril Teste",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "2B09A46D-2B73-4F21-AB9226A38778F254",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505150",
+    "nome": "L521 - TROCA DOS REPAROS DO CILINDRO PN",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Nilson Pacheco Gomes",
+    "link": "DB702E56-EBBA-49FC-B32B311617E08D24",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505150",
+    "nome": "L521 - TROCA DOS REPAROS DO CILINDRO PN",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Leandro Ferreira Estevam Luz",
+    "link": "AB48C000-97AE-474C-859B1EDA7A8A8C93",
+    "kpi": ""
+   }
+  ]
  },
  "VINICIUS LOURENCO BARDI": {
   "owd": {
@@ -2249,7 +2333,7 @@
     "nota": 75.0,
     "acoes": 0,
     "exec": "",
-    "link": ""
+    "link": "E0163B60-85E0-4CB3-9410A2B92BA51889"
    }
   ],
   "alertas": []

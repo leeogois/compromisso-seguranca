@@ -1,17 +1,5 @@
 [
 {
-"id": "11688071",
-"criador": "CAIQUE BORTOLUCI BASTOS",
-"resp": "CAIQUE BORTOLUCI BASTOS",
-"criacao": "18/02/2026",
-"venc": "30/12/2026",
-"reuniao": "SAC CRJ",
-"desc": "Realizar a limpeza do fosso da lavadora da 505 na próxima oportunidade de grandes paradas",
-"status": "Requested to close",
-"dias": 301,
-"link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=11688071"
-},
-{
 "id": "11820225",
 "criador": "LAERCIO DA SILVA",
 "resp": "ANDERSON MIRANDA DOS SANTOS",
@@ -20,7 +8,7 @@
 "reuniao": "Semanal de Manutenção 542",
 "desc": "Adquirir maleta para célula C.",
 "status": "Not started",
-"dias": 288,
+"dias": 289,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/47807?action=11820225"
 },
 {
@@ -32,7 +20,7 @@
 "reuniao": "Comitê ergonômico - MP ergonomia CRJ",
 "desc": "Isolar área de descarte da talha elétrica até corrigirmos o problema elétrico e conseguirmos descer o carrinho. (VER E AGIR)",
 "status": "Requested to close",
-"dias": 280,
+"dias": 281,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/47066?action=11912089"
 },
 {
@@ -44,7 +32,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Instalar uma chapa na parte vazada da plataforma da lavadora de caixa da linha 501.",
 "status": "Not started",
-"dias": 244,
+"dias": 245,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=12278723"
 },
 {
@@ -56,7 +44,7 @@
 "reuniao": "Facilities - Cervejaria Rio de Janeiro",
 "desc": "Direcionar time para reformar os guarda-corpos do fundo de linha da 514",
 "status": "Requested to close",
-"dias": 202,
+"dias": 203,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/42790?action=12683957"
 },
 {
@@ -68,7 +56,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Instalar alarme sonoro próximo a linha de Chopp para saída de emergência",
 "status": "Not started",
-"dias": 189,
+"dias": 190,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=12810654"
 },
 {
@@ -80,7 +68,7 @@
 "reuniao": "Produtividade 502",
 "desc": "Excesso de garrafeiras quebradas sendo abastecidas pela Logística, sem o terceiro para retirada; comunicado ao Sup. da Log",
 "status": "Not started",
-"dias": 182,
+"dias": 183,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12866606"
 },
 {
@@ -92,7 +80,7 @@
 "reuniao": "Produtividade 502",
 "desc": "Comunicar em troca de turno o baixo relato no GUARDIAN pela operação",
 "status": "Not started",
-"dias": 182,
+"dias": 183,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12866607"
 },
 {
@@ -104,7 +92,7 @@
 "reuniao": "Produtividade 502",
 "desc": "Workstation desorganizada, carrinho de ferramentas desorganizado, chão molhado",
 "status": "Not started",
-"dias": 176,
+"dias": 177,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12918157"
 },
 {
@@ -116,7 +104,7 @@
 "reuniao": "Produtividade 502",
 "desc": "Chão molhado durante PCM",
 "status": "Not started",
-"dias": 176,
+"dias": 177,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12918158"
 },
 {
@@ -128,7 +116,7 @@
 "reuniao": "Produtividade 502",
 "desc": "Garantir a operacionalidade da Despal2",
 "status": "Requested to close",
-"dias": 176,
+"dias": 177,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12919067"
 },
 {
@@ -140,7 +128,7 @@
 "reuniao": "Segurança Facilities",
 "desc": "Realizar desobstrução do ralo no interior da sala de lubrificantes de esteiras de transporte da Ret 2.",
 "status": "Requested to close",
-"dias": 167,
+"dias": 168,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/38687?action=13002051"
 },
 {
@@ -152,7 +140,7 @@
 "reuniao": "Semanal OWC",
 "desc": "Fazer marcação nas áreas dos corrimãos da enchedora 512",
 "status": "Not started",
-"dias": 141,
+"dias": 142,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/35921?action=13220419"
 },
 {
@@ -164,7 +152,7 @@
 "reuniao": "Semanal OWC",
 "desc": "Reposição de alguns itens de manutenção",
 "status": "Not started",
-"dias": 139,
+"dias": 140,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/35921?action=13247829"
 },
 {
@@ -176,7 +164,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Adequar toda estratégia de território seguro da L543 nas células.",
 "status": "Not started",
-"dias": 138,
+"dias": 139,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13256094"
 },
 {
@@ -188,7 +176,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Restabelecer funcionamento da cancela do fundo de linha 501/543 após obra",
 "status": "Not started",
-"dias": 133,
+"dias": 134,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13299375"
 },
 {
@@ -200,7 +188,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Disponibilizar FDS para ácido peracético na WS",
 "status": "Not started",
-"dias": 129,
+"dias": 130,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13328376"
 },
 {
@@ -212,7 +200,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Corrigir corrimão de passagem segura do inspetor para o tamanho do transporte com proteção e sinalização",
 "status": "Not started",
-"dias": 129,
+"dias": 130,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13328379"
 },
 {
@@ -224,7 +212,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Imprimir e plastificar um novo check de território seguro para célula C.",
 "status": "Requested to close",
-"dias": 128,
+"dias": 129,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13336598"
 },
 {
@@ -236,7 +224,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Realizar marcação do piso onde é para armazenar os paletes de garrafas verdes na retirada pelo terceiro.",
 "status": "Requested to close",
-"dias": 125,
+"dias": 126,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13366058"
 },
 {
@@ -248,7 +236,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Adequar organização do carrinho de ferramentas da LGF.",
 "status": "Requested to close",
-"dias": 125,
+"dias": 126,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13366061"
 },
 {
@@ -260,7 +248,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Cobrar da operação a utilização do Guardian",
 "status": "Requested to close",
-"dias": 120,
+"dias": 121,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13414757"
 },
 {
@@ -272,7 +260,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Cobrar os relatos no Guardian",
 "status": "Requested to close",
-"dias": 113,
+"dias": 114,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13486548"
 },
 {
@@ -284,7 +272,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar colaborador quanto aos procedimentos de emergência",
 "status": "Requested to close",
-"dias": 113,
+"dias": 114,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13486549"
 },
 {
@@ -296,7 +284,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar operador quanto à realização de relato de SIF",
 "status": "Requested to close",
-"dias": 113,
+"dias": 114,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13486550"
 },
 {
@@ -308,7 +296,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Cobrar da equipe a utilização do Guardian",
 "status": "Requested to close",
-"dias": 106,
+"dias": 107,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13564318"
 },
 {
@@ -320,20 +308,8 @@
 "reuniao": "Farol RET 1",
 "desc": "Verificar o preenchimento do CHECK TERRITÓRIO SEGURO NO TURNO, baixa aderência de preenchimento e ações de 5S nos quadros",
 "status": "Requested to close",
-"dias": 103,
+"dias": 104,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13591010"
-},
-{
-"id": "13594144",
-"criador": "MARIANA DE SOUZA PINTO",
-"resp": "MARIANA DE SOUZA PINTO",
-"criacao": "04/09/2026",
-"venc": "11/09/2026",
-"reuniao": "SAC CRJ",
-"desc": "Organizar materiais que estão no fundo da linha.",
-"status": "Requested to close",
-"dias": 103,
-"link": "https://interactionlog.ab-inbev.com/my-meetings/20090?action=13594144"
 },
 {
 "id": "13632907",
@@ -344,7 +320,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Cobrar da equipe os relatos no Guardian",
 "status": "Requested to close",
-"dias": 99,
+"dias": 100,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13632907"
 },
 {
@@ -356,20 +332,8 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar colaboradora quanto ao procedimento de emergência da cervejaria",
 "status": "Requested to close",
-"dias": 99,
+"dias": 100,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13632908"
-},
-{
-"id": "13711084",
-"criador": "LAERCIO DA SILVA",
-"resp": "ANDERSON MIRANDA DOS SANTOS",
-"criacao": "16/09/2026",
-"venc": "31/12/2026",
-"reuniao": "Semanal de Segurança e MAMB Retornaveis",
-"desc": "Faltando cadeado de bloqueio na caixa de bloqueio",
-"status": "Not started",
-"dias": 91,
-"link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13711084"
 },
 {
 "id": "13716991",
@@ -380,7 +344,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Cobrar da equipe relatos no Guardian",
 "status": "Requested to close",
-"dias": 91,
+"dias": 92,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13716991"
 },
 {
@@ -392,7 +356,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar colaborador quanto aos canais de emergência da Cervejaria",
 "status": "Requested to close",
-"dias": 91,
+"dias": 92,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13716992"
 },
 {
@@ -404,7 +368,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar colaborador quanto às regras que salvam vidas",
 "status": "Requested to close",
-"dias": 91,
+"dias": 92,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13716993"
 },
 {
@@ -416,7 +380,7 @@
 "reuniao": "Semanal de Segurança e MAMB Retornaveis",
 "desc": "Colocar corrimão no inspetor de garrafa vazia na 542.",
 "status": "Not started",
-"dias": 86,
+"dias": 87,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
 },
 {
@@ -428,7 +392,7 @@
 "reuniao": "Produtividade L543",
 "desc": "Garrafas caídas dentro da área da paletizadora, paletes espalhados no entorno",
 "status": "Not started",
-"dias": 84,
+"dias": 85,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/52733?action=13787078"
 },
 {
@@ -440,7 +404,7 @@
 "reuniao": "Farol RET 1",
 "desc": "Orientar colaboradora quanto aos canais de emergência da Cervejaria",
 "status": "Requested to close",
-"dias": 84,
+"dias": 85,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19994?action=13787089"
 },
 {
@@ -452,7 +416,7 @@
 "reuniao": "Semanal de Segurança e MAMB Retornaveis",
 "desc": "Instalar fixação nas portas frontais da ROT 01",
 "status": "In progress",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13794534"
 },
 {
@@ -464,7 +428,7 @@
 "reuniao": "Produtividade 503",
 "desc": "Repor os cadeados de bloqueio da desencaixotadora",
 "status": "Requested to close",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19992?action=13796305"
 },
 {
@@ -476,7 +440,7 @@
 "reuniao": "Produtividade 501",
 "desc": "Revisar procedimento de LOTOTO do transporte de paletes",
 "status": "Not started",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796463"
 },
 {
@@ -488,7 +452,7 @@
 "reuniao": "Produtividade 501",
 "desc": "Revisar procedimento de LOTOTO do magazine de paletes",
 "status": "Not started",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796464"
 },
 {
@@ -500,7 +464,7 @@
 "reuniao": "Produtividade 501",
 "desc": "Repor proteção de ventoinhas dos transportes de paletes",
 "status": "In progress",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796466"
 },
 {
@@ -512,7 +476,7 @@
 "reuniao": "Produtividade 501",
 "desc": "Completar cadeados faltantes do bloqueio múltiplo",
 "status": "Not started",
-"dias": 83,
+"dias": 84,
 "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796467"
 }
 ]
