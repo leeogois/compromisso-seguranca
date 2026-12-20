@@ -34,6 +34,18 @@
   ],
   "alertas": [
    {
+    "tipo": "fora",
+    "doc": "CRJ-508910",
+    "nome": "RETORNÁVEIS - PALETIZADORA - PROCEDIMENT",
+    "due": "2027-01-29",
+    "comp": "2026-12-20",
+    "status": "failed",
+    "nota": "82",
+    "exec": "",
+    "link": "D4F63DF5-AF77-4BA2-BFE35562213597C2",
+    "kpi": "Safety Commitment"
+   },
+   {
     "tipo": "kpi",
     "doc": "CRJ-505646",
     "nome": "L505 - Inspeção Qualitativa de Motores",
@@ -1134,11 +1146,36 @@
  "IAN OLIVIER KUSAKAWA SHIBA": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-30",
+    "doc": "CRJ-507933",
+    "nomeDoc": "GENTE E GESTÃO - PILAR GESTÃO - METODOLO",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 75.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "736DC3E7-1166-40F7-B980F6B1E07D9DA9"
+   },
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-31",
+    "doc": "CRJ-508742",
+    "nomeDoc": "SALA DE CIP 511/512 - Limpeza do piso da",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 45.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "F17B7E7D-8996-4E31-BBF96E1F1BCCCFC5"
+   }
+  ],
   "alertas": [
    {
     "tipo": "kpi",
@@ -1151,6 +1188,18 @@
     "exec": "Joel Klimascheviski Da Silva",
     "link": "AB37F44F-85D1-4647-ABF0777B68977E99",
     "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507399",
+    "nome": "512 - Limpeza e Inspeção do Sem fim 01 e",
+    "due": "2026-12-21",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "D43C0D3C-B673-4A10-B785CBAACD2E14EC",
+    "kpi": ""
    }
   ]
  },
@@ -2261,7 +2310,7 @@
  "RODRIGO DE OLIVEIRA SILVA": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
+   "executado": 2,
    "saidas": 0,
    "acoesIAL": 0
   },
@@ -2277,6 +2326,18 @@
     "acoes": 0,
     "exec": "",
     "link": "FFA54560-4795-4271-801BE4A0D0BE3411"
+   },
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-19",
+    "doc": "CRJ-400443",
+    "nomeDoc": "L506 - ENCHEDORA - SIDEL - FINAL DE PROD",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "75B6A4E3-CC76-4AE5-982920B278B93A56"
    }
   ],
   "alertas": []

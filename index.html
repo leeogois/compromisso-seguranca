@@ -241,13 +241,13 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,19);
+const HOJE = new Date(2026,11,20);
 const PRAZOS = {dto1:10, dto2:20};
 const TESTE = '';
-const ATUALIZADO = '19/12/2026 08:55';
+const ATUALIZADO = '20/12/2026 20:35';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 19/12 08:55';
+const FONTE_SEMANA = 'Interaction Log · 20/12 20:35';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -307,7 +307,8 @@ const DADOS = [
   "subarea": "ENG. PACK",
   "mon": {
    "feitos": [
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-20"
    ],
    "comAcoes": 1,
    "totalAcoes": 6,
@@ -320,6 +321,18 @@ const DADOS = [
   "acoes80": [],
   "acoes90Ind": 0,
   "dtoAlertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-508910",
+    "nome": "RETORNÁVEIS - PALETIZADORA - PROCEDIMENT",
+    "due": "2027-01-29",
+    "comp": "2026-12-20",
+    "status": "failed",
+    "nota": "82",
+    "exec": "",
+    "link": "D4F63DF5-AF77-4BA2-BFE35562213597C2",
+    "kpi": "Safety Commitment"
+   },
    {
     "tipo": "kpi",
     "doc": "CRJ-505646",
@@ -625,7 +638,7 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 177,
+    "dias": 179,
     "status": "Não iniciada",
     "desc": "Workstation desorganizada, carrinho de ferramentas desorganizado, chão molhado",
     "reuniao": "Produtividade 502",
@@ -636,22 +649,11 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 177,
+    "dias": 179,
     "status": "Não iniciada",
     "desc": "Chão molhado durante PCM",
     "reuniao": "Produtividade 502",
     "link": "https://interactionlog.ab-inbev.com/my-meetings/25065?action=12918158"
-   },
-   {
-    "papel": "Criador",
-    "outro": "Rogerio Gomes da Silva (responsável)",
-    "criacao": "24/09/2026",
-    "venc": "10/12/2026",
-    "dias": 85,
-    "status": "Não iniciada",
-    "desc": "Garrafas caídas dentro da área da paletizadora, paletes espalhados no entorno",
-    "reuniao": "Produtividade L543",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/52733?action=13787078"
    }
   ],
   "acoes90Ind": 0,
@@ -728,22 +730,11 @@ const DADOS = [
     "outro": "Laercio da Silva (criou)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 289,
+    "dias": 291,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
     "link": "https://interactionlog.ab-inbev.com/my-meetings/47807?action=11820225"
-   },
-   {
-    "papel": "Responsável",
-    "outro": "Paulo Cesar Santos de Almeida (criou)",
-    "criacao": "22/09/2026",
-    "venc": "10/12/2026",
-    "dias": 87,
-    "status": "Não iniciada",
-    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542.",
-    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
    }
   ],
   "acoes90Ind": 0,
@@ -877,7 +868,7 @@ const DADOS = [
     "outro": "Elieber Barros Rosa (responsável)",
     "criacao": "12/03/2026",
     "venc": "13/03/2026",
-    "dias": 281,
+    "dias": 283,
     "status": "Fechamento solicitado",
     "desc": "Isolar área de descarte da talha elétrica até corrigirmos o problema elétrico e conseguirmos descer o carrinho. (VER E AGIR)",
     "reuniao": "Comitê ergonômico - MP ergonomia CRJ",
@@ -983,7 +974,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "03/07/2026",
     "venc": "17/07/2026",
-    "dias": 168,
+    "dias": 170,
     "status": "Fechamento solicitado",
     "desc": "Realizar desobstrução do ralo no interior da sala de lubrificantes de esteiras de transporte da Ret 2.",
     "reuniao": "Segurança Facilities",
@@ -1170,7 +1161,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "31/07/2026",
     "venc": "07/08/2026",
-    "dias": 140,
+    "dias": 142,
     "status": "Não iniciada",
     "desc": "Reposição de alguns itens de manutenção",
     "reuniao": "Semanal OWC",
@@ -1217,8 +1208,8 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 8,
-   "recon": 2
+   "atos": 9,
+   "recon": 3
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -1380,7 +1371,7 @@ const DADOS = [
   },
   "guardian": {
    "atos": 2,
-   "recon": 5
+   "recon": 6
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -1438,19 +1429,7 @@ const DADOS = [
    "atos": 2,
    "recon": 3
   },
-  "acoes80": [
-   {
-    "papel": "Criador e responsável",
-    "outro": "—",
-    "criacao": "24/09/2026",
-    "venc": "30/11/2026",
-    "dias": 84,
-    "status": "Fechamento solicitado",
-    "desc": "Repor os cadeados de bloqueio da desencaixotadora",
-    "reuniao": "Produtividade 503",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/19992?action=13796305"
-   }
-  ],
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -1641,8 +1620,8 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 2,
-   "recon": 2
+   "atos": 3,
+   "recon": 3
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -1959,11 +1938,36 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-30",
+    "doc": "CRJ-507933",
+    "nomeDoc": "GENTE E GESTÃO - PILAR GESTÃO - METODOLO",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 75.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "736DC3E7-1166-40F7-B980F6B1E07D9DA9"
+   },
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-31",
+    "doc": "CRJ-508742",
+    "nomeDoc": "SALA DE CIP 511/512 - Limpeza do piso da",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 45.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "F17B7E7D-8996-4E31-BBF96E1F1BCCCFC5"
+   }
+  ],
   "subarea": "OWC",
   "mon": {
    "feitos": [
@@ -1993,6 +1997,18 @@ const DADOS = [
     "exec": "Joel Klimascheviski Da Silva",
     "link": "AB37F44F-85D1-4647-ABF0777B68977E99",
     "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507399",
+    "nome": "512 - Limpeza e Inspeção do Sem fim 01 e",
+    "due": "2026-12-21",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "D43C0D3C-B673-4A10-B785CBAACD2E14EC",
+    "kpi": ""
    }
   ]
  },
@@ -2284,7 +2300,7 @@ const DADOS = [
     "outro": "Anderson Miranda dos Santos (responsável)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 289,
+    "dias": 291,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
@@ -2674,53 +2690,20 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 0,
-   "recon": 1
+   "atos": 2,
+   "recon": 3
   },
   "acoes80": [
-   {
-    "papel": "Criador e responsável",
-    "outro": "—",
-    "criacao": "24/09/2026",
-    "venc": "10/12/2026",
-    "dias": 84,
-    "status": "Não iniciada",
-    "desc": "Revisar procedimento de LOTOTO do transporte de paletes",
-    "reuniao": "Produtividade 501",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796463"
-   },
-   {
-    "papel": "Criador e responsável",
-    "outro": "—",
-    "criacao": "24/09/2026",
-    "venc": "10/12/2026",
-    "dias": 84,
-    "status": "Não iniciada",
-    "desc": "Revisar procedimento de LOTOTO do magazine de paletes",
-    "reuniao": "Produtividade 501",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796464"
-   },
    {
     "papel": "Criador",
     "outro": "Jose Ricardo Bruno Machado (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 84,
+    "dias": 86,
     "status": "Em andamento",
     "desc": "Repor proteção de ventoinhas dos transportes de paletes",
     "reuniao": "Produtividade 501",
     "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796466"
-   },
-   {
-    "papel": "Criador e responsável",
-    "outro": "—",
-    "criacao": "24/09/2026",
-    "venc": "10/12/2026",
-    "dias": 84,
-    "status": "Não iniciada",
-    "desc": "Completar cadeados faltantes do bloqueio múltiplo",
-    "reuniao": "Produtividade 501",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/19990?action=13796467"
    }
   ],
   "acoes90Ind": 0,
@@ -2801,8 +2784,8 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 0,
-   "recon": 1
+   "atos": 1,
+   "recon": 3
   },
   "acoes80": [
    {
@@ -2810,7 +2793,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 183,
+    "dias": 185,
     "status": "Não iniciada",
     "desc": "Excesso de garrafeiras quebradas sendo abastecidas pela Logística, sem o terceiro para retirada; comunicado ao Sup. da Log",
     "reuniao": "Produtividade 502",
@@ -2821,7 +2804,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 183,
+    "dias": 185,
     "status": "Não iniciada",
     "desc": "Comunicar em troca de turno o baixo relato no GUARDIAN pela operação",
     "reuniao": "Produtividade 502",
@@ -2832,7 +2815,7 @@ const DADOS = [
     "outro": "Alcimar de Castro Marques (responsável)",
     "criacao": "24/06/2026",
     "venc": "26/06/2026",
-    "dias": 177,
+    "dias": 179,
     "status": "Fechamento solicitado",
     "desc": "Garantir a operacionalidade da Despal2",
     "reuniao": "Produtividade 502",
@@ -3118,19 +3101,7 @@ const DADOS = [
    "atos": 2,
    "recon": 4
   },
-  "acoes80": [
-   {
-    "papel": "Criador",
-    "outro": "Anderson Miranda dos Santos (responsável)",
-    "criacao": "22/09/2026",
-    "venc": "10/12/2026",
-    "dias": 87,
-    "status": "Não iniciada",
-    "desc": "Colocar corrimão no inspetor de garrafa vazia na 542.",
-    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13765077"
-   }
-  ],
+  "acoes80": [],
   "acoes90Ind": 0,
   "dtoAlertas": [
    {
@@ -3209,7 +3180,7 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 0,
+   "atos": 1,
    "recon": 0
   },
   "acoes80": [
@@ -3218,7 +3189,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "28/05/2026",
     "venc": "04/06/2026",
-    "dias": 204,
+    "dias": 206,
     "status": "Fechamento solicitado",
     "desc": "Direcionar time para reformar os guarda-corpos do fundo de linha da 514",
     "reuniao": "Facilities - Cervejaria Rio de Janeiro",
@@ -3536,7 +3507,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "28/07/2026",
     "venc": "30/07/2026",
-    "dias": 143,
+    "dias": 145,
     "status": "Não iniciada",
     "desc": "Fazer marcação nas áreas dos corrimãos da enchedora 512",
     "reuniao": "Semanal OWC",
@@ -3568,22 +3539,10 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 0,
+   "atos": 1,
    "recon": 0
   },
-  "acoes80": [
-   {
-    "papel": "Criador",
-    "outro": "Andre Monteiro Souza (responsável)",
-    "criacao": "24/09/2026",
-    "venc": "10/12/2026",
-    "dias": 85,
-    "status": "Em andamento",
-    "desc": "Instalar fixação nas portas frontais da ROT 01",
-    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
-    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13794534"
-   }
-  ],
+  "acoes80": [],
   "acoes90Ind": 0
  },
  {
@@ -3672,7 +3631,7 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 1,
+   "executado": 2,
    "saidas": 0,
    "acoesIAL": 0
   },
@@ -3688,6 +3647,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "",
     "link": "FFA54560-4795-4271-801BE4A0D0BE3411"
+   },
+   {
+    "data": "2026-12-19",
+    "limite": "2026-12-19",
+    "doc": "CRJ-400443",
+    "nomeDoc": "L506 - ENCHEDORA - SIDEL - FINAL DE PROD",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "75B6A4E3-CC76-4AE5-982920B278B93A56"
    }
   ],
   "subarea": "RET 2",

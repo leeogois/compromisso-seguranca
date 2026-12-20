@@ -1,4 +1,4 @@
-# Acadia · avaliações com data limite entre 01/10/2026 e 28/02/2027 (2 meses para trás e 2 para frente) (evaluator = pessoa) · coletado 19/12/2026 08:45
+# Acadia · avaliações com data limite entre 01/10/2026 e 28/02/2027 (2 meses para trás e 2 para frente) (evaluator = pessoa) · coletado 20/12/2026 20:30
 # Só as linhas relevantes para dezembro: data limite em dez, concluída em dez ou não finalizada.
 # Colunas: idx pessoa (ordem de pessoas.json) | documento (sem CRJ-) | nome do documento | tipo (p=processo d=documento e=funcionário) | executor | data limite MMDD ou AAAAMMDD | conclusão MMDD ou AAAAMMDD | status (p=passed f=failed i=incomplete) | nota | id Acadia | KPI (Safety Commitment = TRI + cTRI ou SIF)
 0|509269|505 - LAVADORA DE GARRAFAS - BL - 2 - 01|d||20261230|20261212|f|55|2F633F2B-258F-4F60-91D3E292FCA80483|Safety Commitment
@@ -186,3 +186,8 @@
 45|505150|L521 - TROCA DOS REPAROS DO CILINDRO PNE|e|LEANDRO FERREIRA ESTEVAM LUZ|20261231||i|0|AB48C000-97AE-474C-859B1EDA7A8A8C93|
 45|505305|RETORNÁVEIS - PROCEDIMENTO DE ACESSO A T|p|FELIPE PINHEIRO BALMANT|20261231|20261215|f|56|8B846BD2-13D5-48AE-9DBF18DCDBAD53F1|Safety Commitment
 46|502121|LINHA 512 - EMPACOTADORA KHS - SHUTDOWN|d||20261231|20261216|f|75|E0163B60-85E0-4CB3-9410A2B92BA51889|Safety Commitment
+0|508910|RETORNÁVEIS - PALETIZADORA - PROCEDIMENT|d||20270129|20261220|f|82|D4F63DF5-AF77-4BA2-BFE35562213597C2|Safety Commitment
+21|507399|512 - Limpeza e Inspeção do Sem fim 01 e|d||20261221||i|0|D43C0D3C-B673-4A10-B785CBAACD2E14EC|
+21|507933|GENTE E GESTÃO - PILAR GESTÃO - METODOLO|d||20261230|20261219|f|75|736DC3E7-1166-40F7-B980F6B1E07D9DA9|Safety Commitment
+21|508742|SALA DE CIP 511/512 - Limpeza do piso da|d||20261231|20261219|f|45|F17B7E7D-8996-4E31-BBF96E1F1BCCCFC5|Safety Commitment
+43|400443|L506 - ENCHEDORA - SIDEL - FINAL DE PROD|d||20261219|20261219|p|100|75B6A4E3-CC76-4AE5-982920B278B93A56|Safety Commitment
