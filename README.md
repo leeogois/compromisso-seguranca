@@ -89,6 +89,8 @@ Pessoas que saíram da lista: Leonardo Gois Lascane, que estava na lista inicial
   - o **Power BI** continua sendo usado para as semanas passadas, para o "com ação criada" e para as **ações em atraso**.
   - **O "com ação criada" da semana atual só é confirmado depois que o Power BI atualiza.** Até lá, o painel mostra esse monitoramento como "confirma na segunda" e não o marca como sem ação.
   - **Validação feita em 16/12:** na semana de 07 a 13/12, o Interaction Log trouxe as mesmas pessoas e datas do Power BI.
+- **Ranking na segunda-feira:** vale a semana anterior (S-1), porque a semana nova acabou de abrir e ninguém deve perder a pontuação do monitoramento (decisão de 21/12/2026). De terça a domingo vale a semana atual. No Individual aparece "S-1 ✓ (vale no ranking hoje)".
+- **`MON_ACAO_ATE`** (no `index.html`): último dia coberto pelo "com ação" do Power BI (`mon_pessoa.json`). Monitoramentos depois dessa data aparecem como "ainda sem confirmação no Power BI", e não como sem ação. Atualize essa data sempre que atualizar o `mon_pessoa.json`.
 - Um monitoramento sem ação criada **não conta** como semana cumprida. A base usada é "Monitoreos con Acciones Creadas", em comparação com os realizados.
 - **Ações abertas há mais de 80 dias:** entram as ações em que a pessoa é **responsável** ou **criadora**. Conta como aberta o status Not started, In progress ou Requested to close. **Para as ações, use Año Mes = Selecionar tudo** (com o mês atual a tabela só traz ações que vencem no mês). O link de cada ação é o cadeado da coluna *IAL Link* (vai direto para a ação no Interaction Log).
   - **🔴 Crítica:** aberta há **mais de 90 dias**. Fica em destaque, com fundo vermelho escuro, e é a prioridade máxima.
@@ -171,6 +173,7 @@ Link base do app: `https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1
 | 17/12/2026 | **🧪 Teste DTO pelo Acadia** (`teste-acadia.html`): DTO lido do relatório de avaliações do Acadia (API `/api/v1/reports/actions/evaluations`, filtro data limite 01/10–31/12, avaliador = nome + sobrenome). Conta só avaliação concluída com **data limite no mês**. Alertas: feito no mês com data limite de outro mês (não conta) e DTO não finalizado. Sem filtro de KPI. Dados em `coleta/acadia_raw.txt` e `coleta/dto_acadia.json`; gerar com `OUT=teste-acadia.html DTO_FILE=dto_acadia.json TESTE='...' python3 coleta/atualizar.py`. Para voltar: o painel oficial (`index.html`) não foi alterado; versão anterior = commit `5a9082e` |
 | 17/12/2026 | **Gerencial – bloco "⏰ Ações atrasadas"**: totais (críticas, atenção, pessoas, mais antiga), barra por tempo (>180, 121–180, 91–120, 81–90 dias), "Quem mais deve" (top 5) e "Por reunião" (top 5). A lista abre em 3 visões: por pessoa, por reunião e por tempo, cada ação com link do Interaction Log |
 | 17/12/2026 | Regra nova: ações da reunião **Farol RET 1** deixam de entrar no painel a partir da próxima atualização |
+| 21/12/2026 | **Segunda-feira vale a S-1 no ranking de monitoramento**; `MON_ACAO_ATE` evita marcar como "sem ação" o que o Power BI ainda não confirmou; semanas passadas de dezembro conferidas pelo Interaction Log |
 | 16/12/2026 | Ações: crítica com mais de 90 dias em destaque, atenção de 81 a 90 dias, sem código, com reunião e link do Interaction Log; dias atualizados em 16/12 |
 
 ---

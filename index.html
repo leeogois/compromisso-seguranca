@@ -241,13 +241,13 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,20);
+const HOJE = new Date(2026,11,21);
 const PRAZOS = {dto1:10, dto2:20};
 const TESTE = '';
-const ATUALIZADO = '20/12/2026 20:35';
+const ATUALIZADO = '21/12/2026 09:10';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 20/12 20:35';
+const FONTE_SEMANA = 'Interaction Log · 21/12 09:10';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -256,6 +256,8 @@ const nCrit = p => p.acoes80.filter(ehCrit).length + (p.acoes90Ind||0);
 const nAten = p => p.acoes80.filter(a=>!ehCrit(a)).length;
 const META_GUARDIAN = {atos:2, recon:2};
 
+// Último dia coberto pelo 'com ação' do Power BI (mon_pessoa.json). Monitoramentos depois disso ficam 'a confirmar'.
+const MON_ACAO_ATE = "2026-12-13";
 // Semanas do mês (seg–dom), como no Power BI
 const SEMANAS = [
   {n:1, ini:"2026-12-01", fim:"2026-12-06"},
@@ -622,7 +624,8 @@ const DADOS = [
   "subarea": "RET 1",
   "mon": {
    "feitos": [
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-20"
    ],
    "comAcoes": 1,
    "totalAcoes": null,
@@ -680,8 +683,8 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 2,
-   "saidas": 2,
+   "executado": 3,
+   "saidas": 3,
    "acoesIAL": 0
   },
   "dtos": [
@@ -708,13 +711,26 @@ const DADOS = [
     "acoes": 0,
     "exec": "Bruno Yan Reis Dos Santos",
     "link": "377219F4-7161-4308-AFCBF0AA0495A5F3"
+   },
+   {
+    "data": "2026-12-20",
+    "limite": "2026-12-31",
+    "doc": "ZBS-504540",
+    "nomeDoc": "ABI SAFE SAZ - Pilar Segurança - Treinam",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 93.0,
+    "acoes": 0,
+    "exec": "Diego Santos De Souza",
+    "link": "DA8D6612-78F3-482C-9581B435F2D22477"
    }
   ],
   "subarea": "ENG. PACK",
   "mon": {
    "feitos": [
     "2026-12-06",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-20"
    ],
    "comAcoes": 2,
    "totalAcoes": 2,
@@ -3951,11 +3967,12 @@ function calc(p){
   const vencidas=sem.filter(s=>s.st==='ok'||s.st==='bad');           // semanas já fechadas ou feitas
   const monOk=sem.filter(s=>s.st==='ok').length;
   const semCorrIni = (SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim))||{}).ini || '9999';
-  const feitosFechados = p.mon.feitos.filter(d=>d<semCorrIni);          // semana atual ainda não tem 'com ação' no Power BI
+  const feitosFechados = p.mon.feitos.filter(d=>d<semCorrIni && d<=MON_ACAO_ATE); // depois de MON_ACAO_ATE o Power BI ainda não confirmou o 'com ação'
   const semAcao=Math.max(feitosFechados.length-p.mon.comAcoes,0);
   const monCump=Math.max(monOk-semAcao,0);                           // semana só conta se teve ação
-  // Monitoramento = compromisso SEMANAL: só a semana corrente conta (feito = 100%, não feito = 0%)
-  const semCorr = sem.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+  // Monitoramento = compromisso SEMANAL: só a semana de referência conta (feito = 100%, não feito = 0%)
+  // Segunda-feira: vale a semana anterior (S-1), porque a semana nova acabou de abrir (decisão do Leonardo em 21/12/2026)
+  const semCorr = sem.find(s=>s.n===semanaRef().n);
   const monPct = semCorr ? (semCorr.st==='ok'?100:0) : 100;
   const dtoNE = p.owd===null;
   // DTO: só conta o que já venceu ou já foi feito (DTO ainda no prazo não penaliza)
@@ -4015,14 +4032,14 @@ function renderInd(){
     <div class="card">
       <div class="commit">
         <div><h3>1 por semana · com ação</h3><p>${p.mon.rotina}</p></div>
-        <span class="badge ${c.monPct>=100?'ok':'bad'}">${c.monPct>=100?'Semana atual ✓':'Semana atual pendente'}</span>
+        <span class="badge ${c.monPct>=100?'ok':'bad'}">${ehSegunda()?(c.monPct>=100?'S-1 ✓ (vale no ranking hoje)':'S-1 não feita (vale no ranking hoje)'):(c.monPct>=100?'Semana atual ✓':'Semana atual pendente')}</span>
       </div>
       <div class="weeks">
         ${c.sem.map(s=>`<div class="wk ${s.st}"><b>S${s.n}</b><span class="ic">${s.ic}</span>${s.txt}</div>`).join('')}
       </div>
       <div class="owd">
         <div><b>${p.mon.feitos.length}</b><small>Realizados</small></div>
-        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${nComAc}/${nFech}</b><small>Com ação criada${semanaPend?' <br>(+'+semanaPend+' da semana atual, confirma na seg.)':''}</small></div>
+        <div><b style="color:${acoesOk===null?'var(--muted)':acoesOk?'var(--ok)':'var(--bad)'}">${nComAc}/${nFech}</b><small>Com ação criada${semanaPend?' <br>(+'+semanaPend+' ainda sem confirmação no Power BI)':''}</small></div>
         <div><b>${p.mon.totalAcoes ?? '—'}</b><small>Ações criadas</small></div>
       </div>
       ${c.semAcao?`<p style="font-size:12px;color:var(--bad);margin-top:8px">⚠️ ${c.semAcao} monitoramento(s) sem ação criada – não conta como semana cumprida.</p>`:''}
@@ -4099,9 +4116,9 @@ function blocoAlertasDTO(head){
 // ====== RANKING ======
 let CRIT = 'geral';
 const CRITERIOS = {
-  geral:{lb:'Geral', sub:'média de DTO (2 no mês) + monitoramento (semana atual) + Guardian (meta do mês)'},
+  geral:{lb:'Geral', sub:'média de DTO (2 no mês) + monitoramento (semana atual; na segunda vale a S-1) + Guardian (meta do mês)'},
   dtoPct:{lb:'DTO', sub:'2 DTOs no mês · cada um vale 50%'},
-  monPct:{lb:'Monitoramento', sub:'monitoramento da semana atual · feito = 100%'},
+  monPct:{lb:'Monitoramento', sub:'monitoramento da semana atual (na segunda-feira vale a semana anterior, S-1) · feito = 100%'},
   gPct:{lb:'Guardian', sub:'2 atos + 2 reconhecimentos no mês · cada relato vale 25%'}
 };
 function setCrit(k){ CRIT=k; renderRank(); }
@@ -4206,6 +4223,11 @@ const semCor = s => ({ok:'var(--ok)',bad:'var(--bad)',info:'var(--info)',off:'va
 const nomeCurto = n => { const a=n.split(' '); return a[0]+' '+a[a.length-1]; };
 const time = () => filtrados().map(p=>({p,c:calc(p)}));
 const semanaAtual = () => SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim));
+// Semana que vale no ranking: na segunda-feira, a anterior (S-1); nos outros dias, a atual
+function ehSegunda(){ return HOJE.getDay()===1 && semanaRef()!==semanaAtual(); }
+function semanaRef(){ const sa=SEMANAS.find(s=>D(s.ini)<=HOJE && HOJE<=D(s.fim))||{};
+  if(HOJE.getDay()!==1) return sa;
+  const ant=[...SEMANAS].reverse().find(s=>s.fim < sa.ini); return ant||sa; }
 const dd = n => String(n).padStart(2,'0');
 
 // Listas para o "toque para ver quem está devendo"

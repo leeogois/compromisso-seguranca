@@ -95,12 +95,15 @@ Relatório: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a
 - Mesma página, **Año Mes = mês atual** (ex.: Ene/27).
 - Tabela de pessoas (a de cima): t[4] nome, t[7] esperados, t[8] realizados, t[11] monitoramentos com ação, t[12] total de ações criadas, t[18] ações abertas há mais de 90 dias.
 - Formato: `[{"n":"NOME","esp":"2","real":"2","comAc":2,"tot":3,"a90":0}]`, só para as pessoas de `pessoas.json`.
+- Depois de atualizar, ajuste `const MON_ACAO_ATE` no `index.html` para o último domingo coberto pelo Power BI.
+- Dica: com Año Mes = Todos, a tabela de pessoas tem a coluna Mes Año; dá para filtrar as linhas `Dic/26` sem mexer no filtro (mas a varredura é lenta, ~5 min).
 
 ### 2c. Detalles por persona (segunda e 1º dia útil do mês) → `mon_pbi.json`
 
 - Página **Detalles por persona**: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/8b318a6a71cb23059e8b?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi
 - Filtros: Planta **F. RIO JANEIRO**, Año Mes **mês atual**. Lista dos monitoramentos com status **Done**.
 - Formato: `[["NOME","dd/mm/aaaa"], ...]`, só para as pessoas de `pessoas.json`.
+- Alternativa (validada em 16/12 e 21/12): Interaction Log, Formulários Unidade, do dia 1 até o domingo anterior, 100 por página. Na página Detalles por persona, o filtro Planta às vezes volta para LA PAZ e a busca não funciona.
 
 ## 3. DTO – Acadia (todo dia) → `acadia_raw.txt` → `dto_acadia.json`
 

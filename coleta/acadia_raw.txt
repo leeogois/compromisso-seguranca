@@ -1,4 +1,4 @@
-# Acadia · avaliações com data limite entre 01/10/2026 e 28/02/2027 (2 meses para trás e 2 para frente) (evaluator = pessoa) · coletado 20/12/2026 20:30
+# Acadia · avaliações com data limite entre 01/10/2026 e 28/02/2027 (2 meses para trás e 2 para frente) (evaluator = pessoa) · coletado 21/12/2026 09:10
 # Só as linhas relevantes para dezembro: data limite em dez, concluída em dez ou não finalizada.
 # Colunas: idx pessoa (ordem de pessoas.json) | documento (sem CRJ-) | nome do documento | tipo (p=processo d=documento e=funcionário) | executor | data limite MMDD ou AAAAMMDD | conclusão MMDD ou AAAAMMDD | status (p=passed f=failed i=incomplete) | nota | id Acadia | KPI (Safety Commitment = TRI + cTRI ou SIF)
 0|509269|505 - LAVADORA DE GARRAFAS - BL - 2 - 01|d||20261230|20261212|f|55|2F633F2B-258F-4F60-91D3E292FCA80483|Safety Commitment
@@ -191,3 +191,4 @@
 21|507933|GENTE E GESTÃO - PILAR GESTÃO - METODOLO|d||20261230|20261219|f|75|736DC3E7-1166-40F7-B980F6B1E07D9DA9|Safety Commitment
 21|508742|SALA DE CIP 511/512 - Limpeza do piso da|d||20261231|20261219|f|45|F17B7E7D-8996-4E31-BBF96E1F1BCCCFC5|Safety Commitment
 43|400443|L506 - ENCHEDORA - SIDEL - FINAL DE PROD|d||20261219|20261219|p|100|75B6A4E3-CC76-4AE5-982920B278B93A56|Safety Commitment
+5|ZBS-504540|ABI SAFE SAZ - Pilar Segurança - Treinam|e|DIEGO SANTOS DE SOUZA|20261231|20261220|f|93|DA8D6612-78F3-482C-9581B435F2D22477|Safety Commitment

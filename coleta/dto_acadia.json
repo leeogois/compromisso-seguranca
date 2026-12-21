@@ -278,8 +278,8 @@
  "ANDERSON MIRANDA DOS SANTOS": {
   "owd": {
    "previstos": 2,
-   "executado": 2,
-   "saidas": 2,
+   "executado": 3,
+   "saidas": 3,
    "acoesIAL": 0
   },
   "dtos": [
@@ -306,6 +306,18 @@
     "acoes": 0,
     "exec": "Bruno Yan Reis Dos Santos",
     "link": "377219F4-7161-4308-AFCBF0AA0495A5F3"
+   },
+   {
+    "data": "2026-12-20",
+    "limite": "2026-12-31",
+    "doc": "ZBS-504540",
+    "nomeDoc": "ABI SAFE SAZ - Pilar Segurança - Treinam",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 93.0,
+    "acoes": 0,
+    "exec": "Diego Santos De Souza",
+    "link": "DA8D6612-78F3-482C-9581B435F2D22477"
    }
   ],
   "alertas": [
