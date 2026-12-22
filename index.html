@@ -241,13 +241,13 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,21);
+const HOJE = new Date(2026,11,22);
 const PRAZOS = {dto1:10, dto2:20};
 const TESTE = '';
-const ATUALIZADO = '21/12/2026 09:10';
+const ATUALIZADO = '22/12/2026 07:15';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 21/12 09:10';
+const FONTE_SEMANA = 'Interaction Log · 22/12 07:15';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -257,7 +257,7 @@ const nAten = p => p.acoes80.filter(a=>!ehCrit(a)).length;
 const META_GUARDIAN = {atos:2, recon:2};
 
 // Último dia coberto pelo 'com ação' do Power BI (mon_pessoa.json). Monitoramentos depois disso ficam 'a confirmar'.
-const MON_ACAO_ATE = "2026-12-13";
+const MON_ACAO_ATE = "2026-12-20";
 // Semanas do mês (seg–dom), como no Power BI
 const SEMANAS = [
   {n:1, ini:"2026-12-01", fim:"2026-12-06"},
@@ -312,13 +312,13 @@ const DADOS = [
     "2026-12-10",
     "2026-12-20"
    ],
-   "comAcoes": 1,
-   "totalAcoes": 6,
+   "comAcoes": 2,
+   "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 2,
-   "recon": 2
+   "atos": 3,
+   "recon": 8
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -382,7 +382,7 @@ const DADOS = [
     "2026-12-09",
     "2026-12-17"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 5,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -452,8 +452,8 @@ const DADOS = [
     "2026-12-10",
     "2026-12-16"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 5,
+   "comAcoes": 3,
+   "totalAcoes": 10,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -544,15 +544,16 @@ const DADOS = [
    "feitos": [
     "2026-12-03",
     "2026-12-09",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-22"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 15,
+   "comAcoes": 3,
+   "totalAcoes": 16,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 3,
-   "recon": 1
+   "atos": 5,
+   "recon": 2
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -560,7 +561,7 @@ const DADOS = [
    {
     "tipo": "kpi",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "2026-11-15",
     "status": "failed",
@@ -603,7 +604,7 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 1,
+   "executado": 2,
    "saidas": 1,
    "acoesIAL": 0
   },
@@ -619,6 +620,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "Rogerio Gomes Da Silva",
     "link": "BF5A321A-325B-4EAA-9DB4675AFA5FF987"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-30",
+    "doc": "CRJ-509431",
+    "nomeDoc": "L543 - EMPACOTADORA - GPI - BLOQUEIO DE",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "EC795AB1-507A-4811-A93703E2C20C2F58"
    }
   ],
   "subarea": "RET 1",
@@ -641,7 +654,7 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 179,
+    "dias": 180,
     "status": "Não iniciada",
     "desc": "Workstation desorganizada, carrinho de ferramentas desorganizado, chão molhado",
     "reuniao": "Produtividade 502",
@@ -652,7 +665,7 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 179,
+    "dias": 180,
     "status": "Não iniciada",
     "desc": "Chão molhado durante PCM",
     "reuniao": "Produtividade 502",
@@ -662,16 +675,16 @@ const DADOS = [
   "acoes90Ind": 0,
   "dtoAlertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-508399",
     "nome": "L542 - Pasteurizador - Limpeza do Filtro",
     "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-21",
+    "status": "passed",
+    "nota": "100",
     "exec": "",
     "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627",
-    "kpi": ""
+    "kpi": "GLY: LEF"
    }
   ]
  },
@@ -704,7 +717,7 @@ const DADOS = [
     "data": "2026-12-13",
     "limite": "2026-12-13",
     "doc": "CRJ-400874",
-    "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE C",
+    "nomeDoc": "RET 2 - ENCHEDORA - PREPARAR SALA DE CIP",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 83.0,
@@ -732,7 +745,7 @@ const DADOS = [
     "2026-12-13",
     "2026-12-20"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -746,7 +759,7 @@ const DADOS = [
     "outro": "Laercio da Silva (criou)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 291,
+    "dias": 292,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
@@ -814,8 +827,8 @@ const DADOS = [
     "2026-12-10",
     "2026-12-16"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 2,
+   "comAcoes": 3,
+   "totalAcoes": 4,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -854,7 +867,7 @@ const DADOS = [
     "data": "2026-12-17",
     "limite": "2026-12-29",
     "doc": "CRJ-501729",
-    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP",
+    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN - CIP (",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 75.0,
@@ -870,8 +883,8 @@ const DADOS = [
     "2026-12-10",
     "2026-12-17"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 6,
+   "comAcoes": 3,
+   "totalAcoes": 8,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -884,10 +897,10 @@ const DADOS = [
     "outro": "Elieber Barros Rosa (responsável)",
     "criacao": "12/03/2026",
     "venc": "13/03/2026",
-    "dias": 283,
+    "dias": 284,
     "status": "Fechamento solicitado",
     "desc": "Isolar área de descarte da talha elétrica até corrigirmos o problema elétrico e conseguirmos descer o carrinho. (VER E AGIR)",
-    "reuniao": "Comitê ergonômico - MP ergonomia CRJ",
+    "reuniao": "Comitê ergonômico - MP ergonomia CRJ'",
     "link": "https://interactionlog.ab-inbev.com/my-meetings/47066?action=11912089"
    }
   ],
@@ -976,8 +989,8 @@ const DADOS = [
     "2026-12-09",
     "2026-12-17"
    ],
-   "comAcoes": 2,
-   "totalAcoes": null,
+   "comAcoes": 3,
+   "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -990,7 +1003,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "03/07/2026",
     "venc": "17/07/2026",
-    "dias": 170,
+    "dias": 171,
     "status": "Fechamento solicitado",
     "desc": "Realizar desobstrução do ralo no interior da sala de lubrificantes de esteiras de transporte da Ret 2.",
     "reuniao": "Segurança Facilities",
@@ -1094,7 +1107,7 @@ const DADOS = [
     "2026-12-09",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 16,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1132,7 +1145,7 @@ const DADOS = [
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
@@ -1163,7 +1176,7 @@ const DADOS = [
     "2026-12-11",
     "2026-12-17"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1177,7 +1190,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "31/07/2026",
     "venc": "07/08/2026",
-    "dias": 142,
+    "dias": 143,
     "status": "Não iniciada",
     "desc": "Reposição de alguns itens de manutenção",
     "reuniao": "Semanal OWC",
@@ -1219,7 +1232,7 @@ const DADOS = [
     "2026-12-09",
     "2026-12-18"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1285,9 +1298,10 @@ const DADOS = [
    "feitos": [
     "2026-12-01",
     "2026-12-07",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-21"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1300,18 +1314,6 @@ const DADOS = [
   "dtoAlertas": [
    {
     "tipo": "kpi",
-    "doc": "CRJ-2096",
-    "nome": "L562 - Empacotadora Packmatic - TROCA DA",
-    "due": "2026-12-30",
-    "comp": "2026-12-17",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Cinara Ferreira",
-    "link": "764D4586-EA08-4875-B6E7BA07C48B8D92",
-    "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
     "doc": "CRJ-502988",
     "nome": "L562 - Paletizadora Krones - LUBRIFICAÇÃ",
     "due": "2026-12-30",
@@ -1320,6 +1322,18 @@ const DADOS = [
     "nota": "55",
     "exec": "Elizabeth Pimentel Goncalves Matsumoto",
     "link": "386C72B7-F86A-4619-942DA70B797F8A0D",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-2096",
+    "nome": "L562 - Empacotadora Packmatic - TROCA DA",
+    "due": "2026-12-30",
+    "comp": "2026-12-17",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Cinara Ferreira",
+    "link": "764D4586-EA08-4875-B6E7BA07C48B8D92",
     "kpi": "OSE: GLY"
    }
   ]
@@ -1381,7 +1395,7 @@ const DADOS = [
     "2026-12-10",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1389,7 +1403,30 @@ const DADOS = [
    "atos": 2,
    "recon": 6
   },
-  "acoes80": [],
+  "acoes80": [
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "01/10/2026",
+    "venc": "17/11/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Criar planos para limpeza química dos transportes.",
+    "reuniao": "semanal de segurança e meio ambiente Ret1",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/42198?action=13866832"
+   },
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "01/10/2026",
+    "venc": "05/11/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Disponibilizar Mais um lavajato para a equipe de transporte.",
+    "reuniao": "semanal de segurança e meio ambiente Ret1",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/42198?action=13866833"
+   }
+  ],
   "acoes90Ind": 0
  },
  {
@@ -1421,7 +1458,7 @@ const DADOS = [
     "data": "2026-12-11",
     "limite": "2026-12-11",
     "doc": "CRJ-505870",
-    "nomeDoc": "SEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOS",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
@@ -1435,10 +1472,11 @@ const DADOS = [
    "feitos": [
     "2026-12-04",
     "2026-12-11",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-21"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 1,
+   "comAcoes": 3,
+   "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1493,8 +1531,8 @@ const DADOS = [
     "2026-12-10",
     "2026-12-16"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 6,
+   "comAcoes": 3,
+   "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1549,7 +1587,7 @@ const DADOS = [
     "2026-12-08",
     "2026-12-14"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1631,8 +1669,8 @@ const DADOS = [
     "2026-12-09",
     "2026-12-18"
    ],
-   "comAcoes": 2,
-   "totalAcoes": null,
+   "comAcoes": 3,
+   "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1701,13 +1739,13 @@ const DADOS = [
     "2026-12-09",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 2,
-   "recon": 1
+   "atos": 3,
+   "recon": 3
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -1715,7 +1753,7 @@ const DADOS = [
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
@@ -1817,9 +1855,10 @@ const DADOS = [
    "feitos": [
     "2026-12-02",
     "2026-12-09",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-22"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 4,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1835,11 +1874,11 @@ const DADOS = [
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
-    "comp": "2026-12-15",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Diogo Henrique Carvalho Trombine",
-    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
+    "comp": "2026-12-08",
+    "status": "failed",
+    "nota": "96",
+    "exec": "Bruno De Salles Barbosa Maia",
+    "link": "0DB3D105-D68A-4D87-99CDEBFE6ACD66EE",
     "kpi": "OSE: GLY"
    },
    {
@@ -1847,11 +1886,11 @@ const DADOS = [
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
-    "comp": "2026-12-08",
-    "status": "failed",
-    "nota": "96",
-    "exec": "Bruno De Salles Barbosa Maia",
-    "link": "0DB3D105-D68A-4D87-99CDEBFE6ACD66EE",
+    "comp": "2026-12-15",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Diogo Henrique Carvalho Trombine",
+    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
     "kpi": "OSE: GLY"
    },
    {
@@ -1921,7 +1960,7 @@ const DADOS = [
     "data": "2026-12-08",
     "limite": "2026-12-31",
     "doc": "CRJ-505870",
-    "nomeDoc": "SEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOS",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERI",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
@@ -1991,7 +2030,7 @@ const DADOS = [
     "2026-12-12",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 4,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -2073,7 +2112,7 @@ const DADOS = [
     "2026-12-10",
     "2026-12-14"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 14,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -2166,13 +2205,13 @@ const DADOS = [
     "2026-12-09",
     "2026-12-17"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 0,
-   "recon": 0
+   "atos": 2,
+   "recon": 2
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -2206,7 +2245,7 @@ const DADOS = [
     "data": "2026-12-14",
     "limite": "2026-12-31",
     "doc": "CRJ-508889",
-    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  - D",
+    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA - DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
@@ -2242,7 +2281,19 @@ const DADOS = [
    "atos": 6,
    "recon": 2
   },
-  "acoes80": [],
+  "acoes80": [
+   {
+    "papel": "Responsável",
+    "outro": "Catia Maria Pontes Bezerra (criou)",
+    "criacao": "01/10/2026",
+    "venc": "11/12/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Fechar calhas elétricas próximo a Geroza",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13864356"
+   }
+  ],
   "acoes90Ind": 0
  },
  {
@@ -2302,8 +2353,8 @@ const DADOS = [
     "2026-12-09",
     "2026-12-16"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 4,
+   "comAcoes": 3,
+   "totalAcoes": 5,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2316,7 +2367,7 @@ const DADOS = [
     "outro": "Anderson Miranda dos Santos (responsável)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 291,
+    "dias": 292,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
@@ -2356,9 +2407,10 @@ const DADOS = [
    "feitos": [
     "2026-12-02",
     "2026-12-09",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-22"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -2443,18 +2495,6 @@ const DADOS = [
    },
    {
     "tipo": "kpi",
-    "doc": "CRJ-505994",
-    "nome": "OWR - SALA DE CIP - CIP DOS TANQUES",
-    "due": "2026-12-31",
-    "comp": "2026-12-07",
-    "status": "passed",
-    "nota": "100",
-    "exec": "",
-    "link": "DFCAC6BB-E15B-4D75-A7B3246455D4C40C",
-    "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
     "doc": "CRJ-503188",
     "nome": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BRA",
     "due": "2026-12-31",
@@ -2463,6 +2503,18 @@ const DADOS = [
     "nota": "100",
     "exec": "Wesley Borges De Souza",
     "link": "7B2C501C-5E27-48F0-B7708716F351EE7D",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-505994",
+    "nome": "OWR - SALA DE CIP - CIP DOS TANQUES",
+    "due": "2026-12-31",
+    "comp": "2026-12-07",
+    "status": "passed",
+    "nota": "100",
+    "exec": "",
+    "link": "DFCAC6BB-E15B-4D75-A7B3246455D4C40C",
     "kpi": "OSE: GLY"
    }
   ]
@@ -2535,7 +2587,7 @@ const DADOS = [
     "data": "2026-12-02",
     "limite": "2026-12-31",
     "doc": "CRJ-509419",
-    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PROC",
+    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR - PROCE",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
@@ -2575,8 +2627,8 @@ const DADOS = [
     "2026-12-09",
     "2026-12-18"
    ],
-   "comAcoes": 2,
-   "totalAcoes": null,
+   "comAcoes": 3,
+   "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2608,8 +2660,8 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -2624,6 +2676,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "Amarildo Correa Da Silva",
     "link": "8C18DD64-3467-4420-AC1427BD82F492A8"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-30",
+    "doc": "CRJ-508965",
+    "nomeDoc": "511/512 - REALIZAÇÃO DE ASSEPSIA",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 40.0,
+    "acoes": 0,
+    "exec": "Eric Patrick Araujo Motta Menezes",
+    "link": "2A46ECE7-3043-44A1-9B78C0EA7960F09E"
    }
   ],
   "subarea": "OWC",
@@ -2633,7 +2697,7 @@ const DADOS = [
     "2026-12-11",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -2673,7 +2737,7 @@ const DADOS = [
     "data": "2026-12-18",
     "limite": "2026-12-31",
     "doc": "CRJ-508947",
-    "nomeDoc": "L501 - DESPALETIZADORA/PALETIZADORA  - D",
+    "nomeDoc": "L501 - DESPALETIZADORA/PALETIZADORA - DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
@@ -2685,7 +2749,7 @@ const DADOS = [
     "data": "2026-12-18",
     "limite": "2026-12-31",
     "doc": "CRJ-508604",
-    "nomeDoc": "SEG - MANUSEIO DE VIDROS",
+    "nomeDoc": "CRJSEG - MANUSEIO DE VIDROS",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 93.0,
@@ -2702,7 +2766,7 @@ const DADOS = [
     "2026-12-18"
    ],
    "comAcoes": 2,
-   "totalAcoes": null,
+   "totalAcoes": 5,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2715,7 +2779,7 @@ const DADOS = [
     "outro": "Jose Ricardo Bruno Machado (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 86,
+    "dias": 87,
     "status": "Em andamento",
     "desc": "Repor proteção de ventoinhas dos transportes de paletes",
     "reuniao": "Produtividade 501",
@@ -2739,7 +2803,7 @@ const DADOS = [
    {
     "tipo": "nf",
     "doc": "CRJ-400817",
-    "nome": "l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l FECHAMENTO DE LINHAS DE PR",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
@@ -2765,18 +2829,6 @@ const DADOS = [
   "dtos": [
    {
     "data": "2026-12-08",
-    "limite": "2026-12-15",
-    "doc": "CRJ-502757",
-    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN",
-    "kpi": "Safety Commitment",
-    "status": "passed",
-    "nota": 100.0,
-    "acoes": 0,
-    "exec": "Carlos Magno De Santana Fagundes",
-    "link": "AD768BED-38BE-4A0B-A9D9FD797C7655AA"
-   },
-   {
-    "data": "2026-12-08",
     "limite": "2026-12-14",
     "doc": "CRJ-507791",
     "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E C",
@@ -2786,6 +2838,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "Wilson De Oliveira Barradas",
     "link": "1C707F6E-13EE-4B62-BD1CB1D14DB6754D"
+   },
+   {
+    "data": "2026-12-08",
+    "limite": "2026-12-15",
+    "doc": "CRJ-502757",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "Carlos Magno De Santana Fagundes",
+    "link": "AD768BED-38BE-4A0B-A9D9FD797C7655AA"
    }
   ],
   "subarea": "RET 1",
@@ -2795,8 +2859,8 @@ const DADOS = [
     "2026-12-08",
     "2026-12-18"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 6,
+   "comAcoes": 3,
+   "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2809,7 +2873,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 185,
+    "dias": 186,
     "status": "Não iniciada",
     "desc": "Excesso de garrafeiras quebradas sendo abastecidas pela Logística, sem o terceiro para retirada; comunicado ao Sup. da Log",
     "reuniao": "Produtividade 502",
@@ -2820,7 +2884,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 185,
+    "dias": 186,
     "status": "Não iniciada",
     "desc": "Comunicar em troca de turno o baixo relato no GUARDIAN pela operação",
     "reuniao": "Produtividade 502",
@@ -2831,7 +2895,7 @@ const DADOS = [
     "outro": "Alcimar de Castro Marques (responsável)",
     "criacao": "24/06/2026",
     "venc": "26/06/2026",
-    "dias": 179,
+    "dias": 180,
     "status": "Fechamento solicitado",
     "desc": "Garantir a operacionalidade da Despal2",
     "reuniao": "Produtividade 502",
@@ -2933,9 +2997,10 @@ const DADOS = [
    "feitos": [
     "2026-12-02",
     "2026-12-08",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-21"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -2948,6 +3013,18 @@ const DADOS = [
   "dtoAlertas": [
    {
     "tipo": "kpi",
+    "doc": "CRJ-200001",
+    "nome": "565-Enchedora-Insp. réguas de alívio e c",
+    "due": "2026-12-31",
+    "comp": "2026-12-10",
+    "status": "failed",
+    "nota": "80",
+    "exec": "Robson Da Silva",
+    "link": "A90660D5-7F87-4212-A47C47C022AD9550",
+    "kpi": "Consumer Complaints"
+   },
+   {
+    "tipo": "kpi",
     "doc": "CRJ-500464",
     "nome": "REFRI - L561/L562 - Paletizadora - Inspe",
     "due": "2026-12-31",
@@ -2957,18 +3034,6 @@ const DADOS = [
     "exec": "Jose Ricardo Farias",
     "link": "3B050B17-9137-45DE-9DDF0079D9D31F8E",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
-    "doc": "CRJ-200001",
-    "nome": "565-Enchedora-Insp. réguas de alívio e",
-    "due": "2026-12-31",
-    "comp": "2026-12-10",
-    "status": "failed",
-    "nota": "80",
-    "exec": "Robson Da Silva",
-    "link": "A90660D5-7F87-4212-A47C47C022AD9550",
-    "kpi": "Consumer Complaints"
    }
   ]
  },
@@ -3086,10 +3151,10 @@ const DADOS = [
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOT",
     "kpi": "Safety Commitment",
     "status": "failed",
-    "nota": 80.0,
+    "nota": 87.0,
     "acoes": 0,
-    "exec": "Diego Santos Da Silva",
-    "link": "575738FA-4327-40BC-806035CA9FAE0F55"
+    "exec": "Luis Paulo Bispo Dos Santos",
+    "link": "E593619B-F519-474A-A51FE00015D87DF5"
    },
    {
     "data": "2026-12-17",
@@ -3098,10 +3163,10 @@ const DADOS = [
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOT",
     "kpi": "Safety Commitment",
     "status": "failed",
-    "nota": 87.0,
+    "nota": 80.0,
     "acoes": 0,
-    "exec": "Luis Paulo Bispo Dos Santos",
-    "link": "E593619B-F519-474A-A51FE00015D87DF5"
+    "exec": "Diego Santos Da Silva",
+    "link": "575738FA-4327-40BC-806035CA9FAE0F55"
    }
   ],
   "subarea": "RET 2",
@@ -3109,7 +3174,7 @@ const DADOS = [
    "feitos": [
     "2026-12-17"
    ],
-   "comAcoes": 0,
+   "comAcoes": 1,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3191,13 +3256,13 @@ const DADOS = [
     "2026-12-10",
     "2026-12-16"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 1,
-   "recon": 0
+   "atos": 2,
+   "recon": 2
   },
   "acoes80": [
    {
@@ -3205,7 +3270,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "28/05/2026",
     "venc": "04/06/2026",
-    "dias": 206,
+    "dias": 207,
     "status": "Fechamento solicitado",
     "desc": "Direcionar time para reformar os guarda-corpos do fundo de linha da 514",
     "reuniao": "Facilities - Cervejaria Rio de Janeiro",
@@ -3217,7 +3282,7 @@ const DADOS = [
    {
     "tipo": "kpi",
     "doc": "CRJ-508727",
-    "nome": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO D",
+    "nome": "L514 - ENCHEDORA - LIMPEZA E INSPEÇÃO DO",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "failed",
@@ -3306,9 +3371,10 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-09",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3320,16 +3386,16 @@ const DADOS = [
   "acoes90Ind": 0,
   "dtoAlertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-400817",
-    "nome": "l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l FECHAMENTO DE LINHAS DE PR",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-21",
+    "status": "failed",
+    "nota": "96",
     "exec": "",
     "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
-    "kpi": ""
+    "kpi": "GLY: Disponibilidade"
    }
   ]
  },
@@ -3402,15 +3468,27 @@ const DADOS = [
     "2026-12-09",
     "2026-12-18"
    ],
-   "comAcoes": 2,
-   "totalAcoes": null,
+   "comAcoes": 3,
+   "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
    "atos": 2,
    "recon": 5
   },
-  "acoes80": [],
+  "acoes80": [
+   {
+    "papel": "Responsável",
+    "outro": "Renato Paulinha Machado Assis (criou)",
+    "criacao": "01/10/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Realizar compra de escada para acesso ao transporte de caixas.",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13866237"
+   }
+  ],
   "acoes90Ind": 0
  },
  {
@@ -3430,7 +3508,7 @@ const DADOS = [
     "data": "2026-11-18",
     "limite": "2026-12-18",
     "doc": "CRJ-507311",
-    "nomeDoc": "562 Paletizadora - 2016H-Insp comp coloc",
+    "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp c",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
@@ -3458,7 +3536,7 @@ const DADOS = [
     "2026-12-09",
     "2026-12-18"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3523,7 +3601,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "28/07/2026",
     "venc": "30/07/2026",
-    "dias": 145,
+    "dias": 146,
     "status": "Não iniciada",
     "desc": "Fazer marcação nas áreas dos corrimãos da enchedora 512",
     "reuniao": "Semanal OWC",
@@ -3540,17 +3618,43 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-25",
+    "doc": "CRJ-500133",
+    "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCEDI",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "2908731B-9D42-4CD1-9923FE79DFD9F0EC"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-26",
+    "doc": "CRJ-400296",
+    "nomeDoc": "L505 - INSPETOR ELETRÔNICO - HEUFT - PRO",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 76.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "76F07927-B574-4474-ADE2609D261BBD89"
+   }
+  ],
   "subarea": "RET 1",
   "mon": {
    "feitos": [
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-21"
    ],
-   "comAcoes": 0,
+   "comAcoes": 1,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3558,7 +3662,19 @@ const DADOS = [
    "atos": 1,
    "recon": 0
   },
-  "acoes80": [],
+  "acoes80": [
+   {
+    "papel": "Criador",
+    "outro": "Renan de Oliveira dos Santos (responsável)",
+    "criacao": "01/10/2026",
+    "venc": "10/12/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Realizar compra de escada para acesso ao transporte de caixas.",
+    "reuniao": "Semanal de Segurança e MAMB Retornaveis",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/40636?action=13866237"
+   }
+  ],
   "acoes90Ind": 0
  },
  {
@@ -3603,10 +3719,11 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-11",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-21"
    ],
-   "comAcoes": 1,
-   "totalAcoes": 2,
+   "comAcoes": 2,
+   "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": null,
@@ -3689,8 +3806,8 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 1,
-   "recon": 0
+   "atos": 2,
+   "recon": 1
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -3740,7 +3857,7 @@ const DADOS = [
     "2026-12-09",
     "2026-12-17"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3773,8 +3890,8 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -3789,6 +3906,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "Felipe Pinheiro Balmant",
     "link": "8B846BD2-13D5-48AE-9DBF18DCDBAD53F1"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-31",
+    "doc": "CRJ-400512",
+    "nomeDoc": "L521 - ALINHAMENTO DA 1ª e 2ª CAMADA DE",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 61.0,
+    "acoes": 0,
+    "exec": "Thaylaine Vitoria Perrut De Abreu",
+    "link": "77B82B7F-52D3-439D-A53B89DA48EB1980"
    }
   ],
   "subarea": "RET 1",
@@ -3796,10 +3925,11 @@ const DADOS = [
    "feitos": [
     "2026-12-03",
     "2026-12-10",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-21"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 4,
+   "comAcoes": 3,
+   "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -3809,18 +3939,6 @@ const DADOS = [
   "acoes80": [],
   "acoes90Ind": 0,
   "dtoAlertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-400512",
-    "nome": "L521 - ALINHAMENTO DA 1ª e 2ª CAMADA DE",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "Thaylaine Vitoria Perrut De Abreu",
-    "link": "77B82B7F-52D3-439D-A53B89DA48EB1980",
-    "kpi": ""
-   },
    {
     "tipo": "nf",
     "doc": "CRJ-509510",
@@ -3867,8 +3985,8 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -3883,6 +4001,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "",
     "link": "E0163B60-85E0-4CB3-9410A2B92BA51889"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-31",
+    "doc": "CRJ-506282",
+    "nomeDoc": "INSPEÇÃO DE SISTEMAS DE VAPOR, CONDENSAD",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 55.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "806E3E2F-A3DE-4321-AC02A8FD9C0BDC1A"
    }
   ],
   "subarea": "ENG. PACK",
@@ -3890,9 +4020,10 @@ const DADOS = [
    "feitos": [
     "2026-12-04",
     "2026-12-09",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-21"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 5,
    "rotina": "Monitoramento Segurança Liderança"
   },

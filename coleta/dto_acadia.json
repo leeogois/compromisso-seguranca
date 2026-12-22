@@ -204,7 +204,7 @@
    {
     "tipo": "kpi",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "2026-11-15",
     "status": "failed",
@@ -242,7 +242,7 @@
  "ANDERSON CARVALHO MARINS": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
+   "executado": 2,
    "saidas": 1,
    "acoesIAL": 0
   },
@@ -258,20 +258,32 @@
     "acoes": 0,
     "exec": "Rogerio Gomes Da Silva",
     "link": "BF5A321A-325B-4EAA-9DB4675AFA5FF987"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-30",
+    "doc": "CRJ-509431",
+    "nomeDoc": "L543 - EMPACOTADORA - GPI - BLOQUEIO DE",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "EC795AB1-507A-4811-A93703E2C20C2F58"
    }
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-508399",
     "nome": "L542 - Pasteurizador - Limpeza do Filtro",
     "due": "2026-12-23",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-21",
+    "status": "passed",
+    "nota": "100",
     "exec": "",
     "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627",
-    "kpi": ""
+    "kpi": "GLY: LEF"
    }
   ]
  },
@@ -299,7 +311,7 @@
     "data": "2026-12-13",
     "limite": "2026-12-13",
     "doc": "CRJ-400874",
-    "nomeDoc": "RET 2 - ENCHEDORA  -  PREPARAR SALA DE C",
+    "nomeDoc": "RET 2 - ENCHEDORA - PREPARAR SALA DE CIP",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 83.0,
@@ -394,7 +406,7 @@
     "data": "2026-12-17",
     "limite": "2026-12-29",
     "doc": "CRJ-501729",
-    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN  - CIP",
+    "nomeDoc": "L543 - PASTEURIZADOR - SANMARTIN - CIP (",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 75.0,
@@ -587,7 +599,7 @@
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
@@ -679,18 +691,6 @@
   "alertas": [
    {
     "tipo": "kpi",
-    "doc": "CRJ-2096",
-    "nome": "L562 - Empacotadora Packmatic - TROCA DA",
-    "due": "2026-12-30",
-    "comp": "2026-12-17",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Cinara Ferreira",
-    "link": "764D4586-EA08-4875-B6E7BA07C48B8D92",
-    "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
     "doc": "CRJ-502988",
     "nome": "L562 - Paletizadora Krones - LUBRIFICAÇÃ",
     "due": "2026-12-30",
@@ -699,6 +699,18 @@
     "nota": "55",
     "exec": "Elizabeth Pimentel Goncalves Matsumoto",
     "link": "386C72B7-F86A-4619-942DA70B797F8A0D",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-2096",
+    "nome": "L562 - Empacotadora Packmatic - TROCA DA",
+    "due": "2026-12-30",
+    "comp": "2026-12-17",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Cinara Ferreira",
+    "link": "764D4586-EA08-4875-B6E7BA07C48B8D92",
     "kpi": "OSE: GLY"
    }
   ]
@@ -774,7 +786,7 @@
     "data": "2026-12-11",
     "limite": "2026-12-11",
     "doc": "CRJ-505870",
-    "nomeDoc": "SEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOS",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERI",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
@@ -965,7 +977,7 @@
    {
     "tipo": "nf",
     "doc": "CRJ-501023",
-    "nome": "L541 - Insp Garrafas -   Procedimento de",
+    "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
     "comp": "",
     "status": "incomplete",
@@ -1063,11 +1075,11 @@
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
-    "comp": "2026-12-15",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Diogo Henrique Carvalho Trombine",
-    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
+    "comp": "2026-12-08",
+    "status": "failed",
+    "nota": "96",
+    "exec": "Bruno De Salles Barbosa Maia",
+    "link": "0DB3D105-D68A-4D87-99CDEBFE6ACD66EE",
     "kpi": "OSE: GLY"
    },
    {
@@ -1075,11 +1087,11 @@
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
     "due": "2026-12-30",
-    "comp": "2026-12-08",
-    "status": "failed",
-    "nota": "96",
-    "exec": "Bruno De Salles Barbosa Maia",
-    "link": "0DB3D105-D68A-4D87-99CDEBFE6ACD66EE",
+    "comp": "2026-12-15",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Diogo Henrique Carvalho Trombine",
+    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
     "kpi": "OSE: GLY"
    },
    {
@@ -1144,7 +1156,7 @@
     "data": "2026-12-08",
     "limite": "2026-12-31",
     "doc": "CRJ-505870",
-    "nomeDoc": "SEG - TREINAMENTO DE SUBSTÂNCIAS PERIGOS",
+    "nomeDoc": "CRJSEG - TREINAMENTO DE SUBSTÂNCIAS PERI",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
@@ -1346,7 +1358,7 @@
     "data": "2026-12-14",
     "limite": "2026-12-31",
     "doc": "CRJ-508889",
-    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA  - D",
+    "nomeDoc": "L505 - DESPALETIZADORA/PALETIZADORA - DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 88.0,
@@ -1512,18 +1524,6 @@
    },
    {
     "tipo": "kpi",
-    "doc": "CRJ-505994",
-    "nome": "OWR - SALA DE CIP - CIP DOS TANQUES",
-    "due": "2026-12-31",
-    "comp": "2026-12-07",
-    "status": "passed",
-    "nota": "100",
-    "exec": "",
-    "link": "DFCAC6BB-E15B-4D75-A7B3246455D4C40C",
-    "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
     "doc": "CRJ-503188",
     "nome": "SBO24 - CIL - INSPEÇÃO E LIMPEZA DOS BRA",
     "due": "2026-12-31",
@@ -1532,6 +1532,18 @@
     "nota": "100",
     "exec": "Wesley Borges De Souza",
     "link": "7B2C501C-5E27-48F0-B7708716F351EE7D",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-505994",
+    "nome": "OWR - SALA DE CIP - CIP DOS TANQUES",
+    "due": "2026-12-31",
+    "comp": "2026-12-07",
+    "status": "passed",
+    "nota": "100",
+    "exec": "",
+    "link": "DFCAC6BB-E15B-4D75-A7B3246455D4C40C",
     "kpi": "OSE: GLY"
    }
   ]
@@ -1582,7 +1594,7 @@
     "data": "2026-12-02",
     "limite": "2026-12-31",
     "doc": "CRJ-509419",
-    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR  - PROC",
+    "nomeDoc": "L506 - SEGURANÇA - PASTEURIZADOR - PROCE",
     "kpi": "Safety Commitment",
     "status": "passed",
     "nota": 100.0,
@@ -1633,8 +1645,8 @@
  "LUIS ANTONIO GONCALVES DA SILVA FILHO": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -1649,6 +1661,18 @@
     "acoes": 0,
     "exec": "Amarildo Correa Da Silva",
     "link": "8C18DD64-3467-4420-AC1427BD82F492A8"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-30",
+    "doc": "CRJ-508965",
+    "nomeDoc": "511/512 - REALIZAÇÃO DE ASSEPSIA",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 40.0,
+    "acoes": 0,
+    "exec": "Eric Patrick Araujo Motta Menezes",
+    "link": "2A46ECE7-3043-44A1-9B78C0EA7960F09E"
    }
   ],
   "alertas": []
@@ -1677,7 +1701,7 @@
     "data": "2026-12-18",
     "limite": "2026-12-31",
     "doc": "CRJ-508947",
-    "nomeDoc": "L501 - DESPALETIZADORA/PALETIZADORA  - D",
+    "nomeDoc": "L501 - DESPALETIZADORA/PALETIZADORA - DE",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
@@ -1689,7 +1713,7 @@
     "data": "2026-12-18",
     "limite": "2026-12-31",
     "doc": "CRJ-508604",
-    "nomeDoc": "SEG - MANUSEIO DE VIDROS",
+    "nomeDoc": "CRJSEG - MANUSEIO DE VIDROS",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 93.0,
@@ -1714,7 +1738,7 @@
    {
     "tipo": "nf",
     "doc": "CRJ-400817",
-    "nome": "l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l FECHAMENTO DE LINHAS DE PR",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
@@ -1735,18 +1759,6 @@
   "dtos": [
    {
     "data": "2026-12-08",
-    "limite": "2026-12-15",
-    "doc": "CRJ-502757",
-    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN",
-    "kpi": "Safety Commitment",
-    "status": "passed",
-    "nota": 100.0,
-    "acoes": 0,
-    "exec": "Carlos Magno De Santana Fagundes",
-    "link": "AD768BED-38BE-4A0B-A9D9FD797C7655AA"
-   },
-   {
-    "data": "2026-12-08",
     "limite": "2026-12-14",
     "doc": "CRJ-507791",
     "nomeDoc": "L506 - LAVADORA SANMARTIN - RETIRADA E C",
@@ -1756,6 +1768,18 @@
     "acoes": 0,
     "exec": "Wilson De Oliveira Barradas",
     "link": "1C707F6E-13EE-4B62-BD1CB1D14DB6754D"
+   },
+   {
+    "data": "2026-12-08",
+    "limite": "2026-12-15",
+    "doc": "CRJ-502757",
+    "nomeDoc": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "Carlos Magno De Santana Fagundes",
+    "link": "AD768BED-38BE-4A0B-A9D9FD797C7655AA"
    }
   ],
   "alertas": [
@@ -1845,6 +1869,18 @@
   "alertas": [
    {
     "tipo": "kpi",
+    "doc": "CRJ-200001",
+    "nome": "565-Enchedora-Insp. réguas de alívio e c",
+    "due": "2026-12-31",
+    "comp": "2026-12-10",
+    "status": "failed",
+    "nota": "80",
+    "exec": "Robson Da Silva",
+    "link": "A90660D5-7F87-4212-A47C47C022AD9550",
+    "kpi": "Consumer Complaints"
+   },
+   {
+    "tipo": "kpi",
     "doc": "CRJ-500464",
     "nome": "REFRI - L561/L562 - Paletizadora - Inspe",
     "due": "2026-12-31",
@@ -1854,18 +1890,6 @@
     "exec": "Jose Ricardo Farias",
     "link": "3B050B17-9137-45DE-9DDF0079D9D31F8E",
     "kpi": "OSE: GLY"
-   },
-   {
-    "tipo": "kpi",
-    "doc": "CRJ-200001",
-    "nome": "565-Enchedora-Insp. réguas de alívio e",
-    "due": "2026-12-31",
-    "comp": "2026-12-10",
-    "status": "failed",
-    "nota": "80",
-    "exec": "Robson Da Silva",
-    "link": "A90660D5-7F87-4212-A47C47C022AD9550",
-    "kpi": "Consumer Complaints"
    }
   ]
  },
@@ -1942,10 +1966,10 @@
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOT",
     "kpi": "Safety Commitment",
     "status": "failed",
-    "nota": 80.0,
+    "nota": 87.0,
     "acoes": 0,
-    "exec": "Diego Santos Da Silva",
-    "link": "575738FA-4327-40BC-806035CA9FAE0F55"
+    "exec": "Luis Paulo Bispo Dos Santos",
+    "link": "E593619B-F519-474A-A51FE00015D87DF5"
    },
    {
     "data": "2026-12-17",
@@ -1954,10 +1978,10 @@
     "nomeDoc": "L542 - INSPETOR ELETRÔNICO - HEUFT - LOT",
     "kpi": "Safety Commitment",
     "status": "failed",
-    "nota": 87.0,
+    "nota": 80.0,
     "acoes": 0,
-    "exec": "Luis Paulo Bispo Dos Santos",
-    "link": "E593619B-F519-474A-A51FE00015D87DF5"
+    "exec": "Diego Santos Da Silva",
+    "link": "575738FA-4327-40BC-806035CA9FAE0F55"
    }
   ],
   "alertas": [
@@ -2024,7 +2048,7 @@
    {
     "tipo": "kpi",
     "doc": "CRJ-508727",
-    "nome": "L514 - ENCHEDORA - LIMPEZA  E INSPEÇÃO D",
+    "nome": "L514 - ENCHEDORA - LIMPEZA E INSPEÇÃO DO",
     "due": "2026-12-30",
     "comp": "2026-12-15",
     "status": "failed",
@@ -2106,16 +2130,16 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-400817",
-    "nome": "l LINHA l  FECHAMENTO DE LINHAS DE PRODU",
+    "nome": "CRJ l LINHA l FECHAMENTO DE LINHAS DE PR",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-21",
+    "status": "failed",
+    "nota": "96",
     "exec": "",
     "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
-    "kpi": ""
+    "kpi": "GLY: Disponibilidade"
    }
   ]
  },
@@ -2190,7 +2214,7 @@
     "data": "2026-11-18",
     "limite": "2026-12-18",
     "doc": "CRJ-507311",
-    "nomeDoc": "562 Paletizadora - 2016H-Insp comp coloc",
+    "nomeDoc": "CRJ 562 Paletizadora - 2016H-Insp comp c",
     "kpi": "Safety Commitment",
     "status": "failed",
     "nota": 87.0,
@@ -2252,11 +2276,36 @@
  "RENATO PAULINHA MACHADO ASSIS": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-25",
+    "doc": "CRJ-500133",
+    "nomeDoc": "L505 - ENCAIXOTADORA - KETTNER - PROCEDI",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "2908731B-9D42-4CD1-9923FE79DFD9F0EC"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-26",
+    "doc": "CRJ-400296",
+    "nomeDoc": "L505 - INSPETOR ELETRÔNICO - HEUFT - PRO",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 76.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "76F07927-B574-4474-ADE2609D261BBD89"
+   }
+  ],
   "alertas": []
  },
  "ROBERT LEONARDO CARREIRO DE BARROS": {
@@ -2405,8 +2454,8 @@
  "THAIS WILHELM CALDAS": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -2421,21 +2470,21 @@
     "acoes": 0,
     "exec": "Felipe Pinheiro Balmant",
     "link": "8B846BD2-13D5-48AE-9DBF18DCDBAD53F1"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-31",
+    "doc": "CRJ-400512",
+    "nomeDoc": "L521 - ALINHAMENTO DA 1ª e 2ª CAMADA DE",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 61.0,
+    "acoes": 0,
+    "exec": "Thaylaine Vitoria Perrut De Abreu",
+    "link": "77B82B7F-52D3-439D-A53B89DA48EB1980"
    }
   ],
   "alertas": [
-   {
-    "tipo": "nf",
-    "doc": "CRJ-400512",
-    "nome": "L521 - ALINHAMENTO DA 1ª e 2ª CAMADA DE",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "Thaylaine Vitoria Perrut De Abreu",
-    "link": "77B82B7F-52D3-439D-A53B89DA48EB1980",
-    "kpi": ""
-   },
    {
     "tipo": "nf",
     "doc": "CRJ-509510",
@@ -2477,8 +2526,8 @@
  "VINICIUS LOURENCO BARDI": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -2493,6 +2542,18 @@
     "acoes": 0,
     "exec": "",
     "link": "E0163B60-85E0-4CB3-9410A2B92BA51889"
+   },
+   {
+    "data": "2026-12-21",
+    "limite": "2026-12-31",
+    "doc": "CRJ-506282",
+    "nomeDoc": "INSPEÇÃO DE SISTEMAS DE VAPOR, CONDENSAD",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 55.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "806E3E2F-A3DE-4321-AC02A8FD9C0BDC1A"
    }
   ],
   "alertas": []

@@ -44,7 +44,7 @@ As tabelas só mostram as linhas visíveis. Para ler a tabela inteira, role o `.
 
 ```js
 // v = o visual da tabela; chave(t, c) devolve [id, objeto] ou null; parar(t) opcional
-async function varrer(v, chave, maxIt = 400, parar) {
+async function varrer(v, chave, maxIt = 900, parar) {
   const mv = v.querySelector('.mid-viewport'), M = new Map();
   for (let p = 0; p < 2; p++) {
     mv.scrollTop = 0; mv.dispatchEvent(new Event('scroll')); await new Promise(r => setTimeout(r, 900));
@@ -113,6 +113,7 @@ Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só
 - Ler pela API do próprio relatório (só leitura), na página do Acadia:
   `GET /api/v1/reports/actions/evaluations?page=N&pagesize=100&filter=status-eql:active,locked+duedate-gte:AAAAMM01000000000+duedate-lte:AAAAMMDD235959999+<filtro>&fields=documentnumber,documentname,templatename,evaluationtype,evaluator_firstname,evaluator_lastname,evaluator_username,executor_firstname,executor_lastname,distributiondate,duedate,completiondate,evaluationstatus,score,url`
   - **Data limite (duedate): de 2 meses para trás até 2 meses para frente** (ex.: dezembro/26 → 01/10/2026 a 28/02/2027). Assim aparece quem fez no mês um DTO com data limite futura (alerta, não conta).
+  - **Os filtros são unidos por `%2B`** (o `+` codificado). Com `+` puro o Acadia ignora tudo depois do primeiro filtro e traz a empresa toda (22/12/2026). Conferir `criteria.filter` e `criteria.total` na resposta.
   - `<filtro>`: hoje é `evaluator_lastname-eql:SOBRENOME` (um por pessoa, testando as divisões nome/sobrenome e conferindo o primeiro nome). Dica do Leonardo: dá para filtrar pela **localização Rio de Janeiro** (uuid C227F8D5-185A-4A7B-935669C6229718A0). Na API, `location-eql`, `documentlocation-eql`, `location_id-eql` e `evaluator_location-eql` são ignorados (17/12): descobrir o nome do filtro aplicando-o na tela e olhando a requisição.
   - Sem filtro, o relatório traz a empresa toda (~140 mil linhas): **nunca rodar sem filtro de pessoa/local**.
 - Gravar em `acadia_raw.txt` só as linhas relevantes para o mês (data limite no mês, concluída no mês, ou não finalizada com data limite até o fim do mês), datas como AAAAMMDD, no formato descrito no cabeçalho do arquivo (idx da pessoa em `pessoas.json`).
@@ -126,6 +127,7 @@ Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só
 - Filtros: F. RIO JANEIRO, mês atual, **Tipo de usuario = Todos**. Várias pessoas não são do tipo Supervisor (Analista, Punta Estrella, Operación etc.).
 - Tabela por usuário (a última tabela da página), em ordem alfabética: t[0] nome, t[1] tipo, t[2] atos inseguros, t[5] reconhecimentos.
 - Formato: `{"NOME": {"atos":3,"recon":2,"tipo":"Supervisor/Coordinador Área"}}`. Quem não aparece fica de fora, e o painel mostra "n/e". Hoje não aparecem: Pamella, Renato Mangia e Robert Leonardo.
+- A tabela tem ~2.400 linhas: confira se a varredura chegou ao fim (última letra do alfabeto).
 
 ## 5. Montar, conferir e publicar
 
