@@ -613,12 +613,38 @@
  "CAROL CRISTINE DA SILVA": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 1,
+   "saidas": 1,
    "acoesIAL": 0
   },
-  "dtos": [],
-  "alertas": []
+  "dtos": [
+   {
+    "data": "2026-12-23",
+    "limite": "2026-12-24",
+    "doc": "CRJ-501510",
+    "nomeDoc": "L514- PASTEURIZADOR- LIMPEZA DAS PENEIRA",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 67.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "98DDA455-7A06-4889-92A87FBD93342250"
+   }
+  ],
+  "alertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-501510",
+    "nome": "L514- PASTEURIZADOR- LIMPEZA DAS PENEIRA",
+    "due": "2027-01-23",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "67",
+    "exec": "Luiz Paulo Neves Chagas",
+    "link": "7578D36E-B42A-496B-B1FC15C7DE0C917A",
+    "kpi": "Safety Commitment"
+   }
+  ]
  },
  "CAUAN ZEVIANI HONORIO": {
   "owd": {
@@ -641,7 +667,20 @@
     "link": "A6AF46DC-3DCC-4F5A-9A2F573E29ADF711"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-507040",
+    "nome": "PACKAGING RETORNÁVEIS - PROCEDIMENTO DE",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Lisandro Da Silva Rocha",
+    "link": "DCBABC0F-F7EB-4035-B5C8F1B1EE451564",
+    "kpi": ""
+   }
+  ]
  },
  "CLAUDIO JOSE DA SILVA ALVAREZ": {
   "owd": {
@@ -874,8 +913,8 @@
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
-    "exec": "Israel Rosa Da Silva",
-    "link": "33E56895-EACF-4EEE-B395257ACBC95043",
+    "exec": "",
+    "link": "BF3CD744-A5D1-4E73-8D9BB7CD7794B492",
     "kpi": "OSE: GLY"
    },
    {
@@ -886,8 +925,8 @@
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
-    "exec": "",
-    "link": "BF3CD744-A5D1-4E73-8D9BB7CD7794B492",
+    "exec": "Israel Rosa Da Silva",
+    "link": "33E56895-EACF-4EEE-B395257ACBC95043",
     "kpi": "OSE: GLY"
    }
   ]
@@ -1053,8 +1092,8 @@
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Bruno De Souza Lioi",
-    "link": "E5D7C418-D4FD-481B-9BBB2266C0CF55BA"
+    "exec": "Jose Esterdie Machado Junior",
+    "link": "C08519DB-C810-4A50-89FA5056CB346678"
    },
    {
     "data": "2026-12-15",
@@ -1065,8 +1104,8 @@
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Jose Esterdie Machado Junior",
-    "link": "C08519DB-C810-4A50-89FA5056CB346678"
+    "exec": "Bruno De Souza Lioi",
+    "link": "E5D7C418-D4FD-481B-9BBB2266C0CF55BA"
    }
   ],
   "alertas": [
@@ -1090,8 +1129,8 @@
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Diogo Henrique Carvalho Trombine",
-    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
+    "exec": "Cleverland Da Silva Monteiro",
+    "link": "2F76587A-8495-41B0-9EFEF24DBE34427B",
     "kpi": "OSE: GLY"
    },
    {
@@ -1114,8 +1153,8 @@
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Cleverland Da Silva Monteiro",
-    "link": "2F76587A-8495-41B0-9EFEF24DBE34427B",
+    "exec": "Diogo Henrique Carvalho Trombine",
+    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
     "kpi": "OSE: GLY"
    },
    {
@@ -1332,7 +1371,32 @@
     "link": "BC7686A0-E0D8-42DC-8605C4516587368F"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-508455",
+    "nome": "E&F - Teste de estanqueidade - Ar compri",
+    "due": "2026-12-29",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "86",
+    "exec": "",
+    "link": "6D241B3E-4397-480F-86F5A93424CBDF2F",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502492",
+    "nome": "512 - RINSER CENTRALIZADA DE GRAXA",
+    "due": "2026-12-30",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "86",
+    "exec": "",
+    "link": "7B62655C-95D2-4E40-A88A4D7591639CC8",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  "JOAO RAFAEL MOURA SARTE": {
   "owd": {
@@ -1551,11 +1615,24 @@
  "LEONARDO HENRIQUE DA SILVA ALARCAO": {
   "owd": {
    "previstos": 2,
-   "executado": 0,
-   "saidas": 0,
+   "executado": 1,
+   "saidas": 1,
    "acoesIAL": 0
   },
-  "dtos": [],
+  "dtos": [
+   {
+    "data": "2026-12-22",
+    "limite": "2026-12-31",
+    "doc": "CRJ-501443",
+    "nomeDoc": "L514 - Enchedora - Scrubbing",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 85.0,
+    "acoes": 0,
+    "exec": "Jair Jose Da Silva Junior",
+    "link": "77ED6F91-5EDB-4469-A2B963605AA3F745"
+   }
+  ],
   "alertas": []
  },
  "LISANDRO DA SILVA ROCHA": {
@@ -1639,6 +1716,18 @@
     "exec": "Estevao Rodrigues Da Silva",
     "link": "D0DBE072-C199-4B92-A91E0C84F8575B74",
     "kpi": "GLY: Disponibilidade"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-504984",
+    "nome": "L506 - LAVADORA DE GARRAFAS - SAN MARTIN",
+    "due": "2026-12-22",
+    "comp": "2026-12-22",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Felipe Ferreira Couto",
+    "link": "004D816B-FB2D-45EE-97A8507BAB48C3D0",
+    "kpi": ""
    }
   ]
  },
@@ -2348,10 +2437,10 @@
     "nome": "511 e 512 - ESTANQUEIDADE",
     "due": "2026-12-31",
     "comp": "2026-12-14",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Wendell Pereira Tasso",
-    "link": "409188C8-FC12-41EA-8872B284D4A46274",
+    "status": "failed",
+    "nota": "70",
+    "exec": "Gabriel Macedo Mendes Moreira",
+    "link": "CC8A55D8-9616-4947-91A210A19440566B",
     "kpi": "OSE: GLY"
    },
    {
@@ -2360,10 +2449,10 @@
     "nome": "511 e 512 - ESTANQUEIDADE",
     "due": "2026-12-31",
     "comp": "2026-12-14",
-    "status": "failed",
-    "nota": "70",
-    "exec": "Gabriel Macedo Mendes Moreira",
-    "link": "CC8A55D8-9616-4947-91A210A19440566B",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Wendell Pereira Tasso",
+    "link": "409188C8-FC12-41EA-8872B284D4A46274",
     "kpi": "OSE: GLY"
    }
   ]
@@ -2438,16 +2527,16 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-507497",
     "nome": "L511 - ENCHEDORA - Lubrificação manual d",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "40",
     "exec": "",
     "link": "2738E709-922E-47BD-B47D12E2473FFAB9",
-    "kpi": ""
+    "kpi": "OSE: GLY"
    }
   ]
  },
