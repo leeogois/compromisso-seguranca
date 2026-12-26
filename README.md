@@ -27,7 +27,7 @@ O painel tem um **filtro de Área** no topo: **Packaging** (todas) · **ENG Pack
 **REFRI** (5): Claudio Jose Da Silva Alvarez, Fabiano Lemos De Melo, Higor Sampaio Rodrigues, Leandro Leite Ferraz, Marcelo Lazari Alves
 
 **Observações de cadastro:**
-- **Não encontrados no Guardian (F. Rio Janeiro):** Pamella, Renato Mangia e Robert Leonardo Carreiro de Barros.
+- **Não encontrado no Guardian (F. Rio Janeiro):** Renato Mangia. Pamella e Robert Leonardo passaram a aparecer em 26/12/2026.
 - **No Guardian, várias pessoas não são do tipo Supervisor:**
   - Analista: Carlos Alberto, Carol Cristine, Davi e Higor;
   - Punta Estrella: Laercio e Paulo Francisco;

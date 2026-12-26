@@ -56,14 +56,26 @@
     "exec": "",
     "link": "A3C20301-86F0-4CCE-87E06161BF72D56A",
     "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-508229",
+    "nome": "L505 - Inspeção interna da Lavadora de G",
+    "due": "2026-12-30",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "79",
+    "exec": "",
+    "link": "7E21405D-F516-4D58-888813C5302C7F6D",
+    "kpi": "OSE: GLY"
    }
   ]
  },
  "ADRIANO DE FREITAS PESSOA": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -78,9 +90,33 @@
     "acoes": 0,
     "exec": "Gabriel Dos Santos Marcolino",
     "link": "173BBB59-B9D2-44F6-A271E7253448CDB0"
+   },
+   {
+    "data": "2026-12-23",
+    "limite": "2026-12-31",
+    "doc": "CRJ-508965",
+    "nomeDoc": "511/512 - REALIZAÇÃO DE ASSEPSIA",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 76.0,
+    "acoes": 0,
+    "exec": "Gabriel Dos Santos Marcolino",
+    "link": "9F78FDF4-2E1B-49AC-91D235176C7B5D5A"
    }
   ],
   "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502312",
+    "nome": "LUBRIFIL - PROCEDIMENTO DE LUBRIFICAÇÃO",
+    "due": "2026-12-31",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "85",
+    "exec": "Anderson Luiz Santos Lisboa",
+    "link": "9EA656C3-7A26-487E-AD7D3884D39948D3",
+    "kpi": "OSE: GLY"
+   },
    {
     "tipo": "nf",
     "doc": "CRJ-502561",
@@ -344,6 +380,18 @@
     "exec": "",
     "link": "FACFBE82-4E4E-461E-B1F87F766F2215FB",
     "kpi": "BQI"
+   },
+   {
+    "tipo": "nf",
+    "doc": "ZBS-503673",
+    "nome": "ABI SAFE SAZ - Território Seguro: Fundam",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "810327E9-F5A5-44B7-9DA282183CBAD42C",
+    "kpi": ""
    }
   ]
  },
@@ -457,8 +505,8 @@
  "CARLOS ALBERTO LUCIO DA ROCHA": {
   "owd": {
    "previstos": 2,
-   "executado": 2,
-   "saidas": 2,
+   "executado": 3,
+   "saidas": 3,
    "acoesIAL": 0
   },
   "dtos": [
@@ -485,6 +533,18 @@
     "acoes": 0,
     "exec": "Yhan Frank Dos Santos Benedito",
     "link": "E9EB8FD9-2C90-43E6-AC08BC78D0B7F1BE"
+   },
+   {
+    "data": "2026-12-24",
+    "limite": "2026-12-31",
+    "doc": "CRJ-506722",
+    "nomeDoc": "QUALIDADE (QRM) - BOOK DE FALHAS DE INSU",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 94.0,
+    "acoes": 0,
+    "exec": "Fabiano Cariello De Moraes",
+    "link": "7F5073F5-597C-49CB-9C8A75C5A56BD126"
    }
   ],
   "alertas": [
@@ -522,18 +582,6 @@
     "nota": "0",
     "exec": "Rodrigo Siqueira Da Silva",
     "link": "DB4D4643-4B40-48A7-BE3FC20F612E3055",
-    "kpi": ""
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-506722",
-    "nome": "QUALIDADE (QRM) - BOOK DE FALHAS DE INSU",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "Fabiano Cariello De Moraes",
-    "link": "7F5073F5-597C-49CB-9C8A75C5A56BD126",
     "kpi": ""
    }
   ]
@@ -643,6 +691,42 @@
     "exec": "Luiz Paulo Neves Chagas",
     "link": "7578D36E-B42A-496B-B1FC15C7DE0C917A",
     "kpi": "Safety Commitment"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-508719",
+    "nome": "L514 - PASTEURIZADOR - LUBRIFICAÇÃO",
+    "due": "2026-12-30",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "77",
+    "exec": "Luiz Paulo Neves Chagas",
+    "link": "4D63F09D-EB2B-4A1B-BD8FA14D04146C58",
+    "kpi": "GLY: LEF"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-505104",
+    "nome": "OWC - Corrreto uso de tampas de acordo c",
+    "due": "2026-12-30",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "50",
+    "exec": "",
+    "link": "EA5CA6BB-7F49-4660-874DEBEF5FDDD4FF",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502057",
+    "nome": "L514 - EMPACOTADORA - REFERENCIAMENTO DE",
+    "due": "2026-12-30",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "73",
+    "exec": "Thiago Guimaraes Pereira",
+    "link": "6AD5AB06-426B-4335-B1B6DAF141C75F32",
+    "kpi": "OSE: GLY"
    }
   ]
  },
@@ -757,8 +841,8 @@
  "DAVI DE SOUZA DIAS": {
   "owd": {
    "previstos": 2,
-   "executado": 3,
-   "saidas": 3,
+   "executado": 4,
+   "saidas": 4,
    "acoesIAL": 0
   },
   "dtos": [
@@ -797,6 +881,18 @@
     "acoes": 0,
     "exec": "Paulo Fernando Santana Rocha",
     "link": "0DA48807-2913-424E-A1F4DF43B2E675A4"
+   },
+   {
+    "data": "2026-12-23",
+    "limite": "2026-12-31",
+    "doc": "CRJ-500289",
+    "nomeDoc": "TRANSPORTE - INSPEÇÃO DE ROTA TRANSPORTE",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 65.0,
+    "acoes": 0,
+    "exec": "Lucas Cardoso Heringer",
+    "link": "AB436CB6-E7F7-4931-82738C274664B7EB"
    }
   ],
   "alertas": []
@@ -913,8 +1009,8 @@
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
-    "exec": "",
-    "link": "BF3CD744-A5D1-4E73-8D9BB7CD7794B492",
+    "exec": "Israel Rosa Da Silva",
+    "link": "33E56895-EACF-4EEE-B395257ACBC95043",
     "kpi": "OSE: GLY"
    },
    {
@@ -925,8 +1021,8 @@
     "comp": "2026-12-10",
     "status": "failed",
     "nota": "83",
-    "exec": "Israel Rosa Da Silva",
-    "link": "33E56895-EACF-4EEE-B395257ACBC95043",
+    "exec": "",
+    "link": "BF3CD744-A5D1-4E73-8D9BB7CD7794B492",
     "kpi": "OSE: GLY"
    }
   ]
@@ -976,6 +1072,18 @@
     "exec": "",
     "link": "0D12F3DF-A0DD-413B-9A9CB7F5C108FE5D",
     "kpi": "GLY: LEF"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508326",
+    "nome": "L505 - ENCHEDORA - SIDEL - PREPARAR ENCH",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "9B38F417-5103-495E-9A9DA6DEC2DD97D3",
+    "kpi": ""
    }
   ]
  },
@@ -1014,16 +1122,28 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-501023",
     "nome": "L541 - Insp Garrafas - Procedimento de I",
     "due": "2026-12-11",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "77",
     "exec": "Alexandre Oliveira Cardoso",
     "link": "2A42C12C-5A4C-4FB8-B627386D2E8EE05D",
-    "kpi": ""
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-500869",
+    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
+    "due": "2026-12-31",
+    "comp": "2026-12-24",
+    "status": "failed",
+    "nota": "70",
+    "exec": "Alexandre Oliveira Cardoso",
+    "link": "F91B6098-4C34-4A5A-AEAC0CA4574D3C86",
+    "kpi": "OSE: GLY"
    },
    {
     "tipo": "nf",
@@ -1036,18 +1156,6 @@
     "exec": "David Maycon Da Silva",
     "link": "3EFE4417-16D0-4F56-80E8BAE5FC6264D5",
     "kpi": "Safety Commitment"
-   },
-   {
-    "tipo": "nf",
-    "doc": "CRJ-500869",
-    "nome": "L541 - INSPETOR - Book de CIL - Semanais",
-    "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "Alexandre Oliveira Cardoso",
-    "link": "F91B6098-4C34-4A5A-AEAC0CA4574D3C86",
-    "kpi": ""
    }
   ]
  },
@@ -1092,8 +1200,8 @@
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Jose Esterdie Machado Junior",
-    "link": "C08519DB-C810-4A50-89FA5056CB346678"
+    "exec": "Bruno De Souza Lioi",
+    "link": "E5D7C418-D4FD-481B-9BBB2266C0CF55BA"
    },
    {
     "data": "2026-12-15",
@@ -1104,8 +1212,8 @@
     "status": "passed",
     "nota": 100.0,
     "acoes": 0,
-    "exec": "Bruno De Souza Lioi",
-    "link": "E5D7C418-D4FD-481B-9BBB2266C0CF55BA"
+    "exec": "Jose Esterdie Machado Junior",
+    "link": "C08519DB-C810-4A50-89FA5056CB346678"
    }
   ],
   "alertas": [
@@ -1129,8 +1237,8 @@
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Cleverland Da Silva Monteiro",
-    "link": "2F76587A-8495-41B0-9EFEF24DBE34427B",
+    "exec": "Diogo Henrique Carvalho Trombine",
+    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
     "kpi": "OSE: GLY"
    },
    {
@@ -1153,8 +1261,8 @@
     "comp": "2026-12-15",
     "status": "passed",
     "nota": "100",
-    "exec": "Diogo Henrique Carvalho Trombine",
-    "link": "930CE7A0-02B9-4B00-8467979A3220B5D5",
+    "exec": "Cleverland Da Silva Monteiro",
+    "link": "2F76587A-8495-41B0-9EFEF24DBE34427B",
     "kpi": "OSE: GLY"
    },
    {
@@ -1300,6 +1408,18 @@
    }
   ],
   "alertas": [
+   {
+    "tipo": "fora",
+    "doc": "CRJ-500271",
+    "nome": "L514 - PASTEURIZADOR - CIP DO PZ",
+    "due": "2027-01-30",
+    "comp": "2026-12-23",
+    "status": "failed",
+    "nota": "83",
+    "exec": "",
+    "link": "812B6328-442F-47FB-9A191D443DE12DF6",
+    "kpi": "Safety Commitment"
+   },
    {
     "tipo": "kpi",
     "doc": "CRJ-501443",
@@ -1826,6 +1946,18 @@
    },
    {
     "tipo": "nf",
+    "doc": "CRJ-505673",
+    "nome": "PASTEURIZADOR - DETERMINAÇÃO DO COLD SPO",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Felipe Neres Da Silva",
+    "link": "9F18E857-FE21-4130-9622FE5BCC1E399C",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
     "doc": "CRJ-400817",
     "nome": "CRJ l LINHA l FECHAMENTO DE LINHAS DE PR",
     "due": "2026-12-31",
@@ -2008,8 +2140,8 @@
  "PAMELLA CRISTINA GONZAGA NASCIMENTO NAZARETH": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -2024,6 +2156,18 @@
     "acoes": 0,
     "exec": "",
     "link": "F6849341-FD82-4E77-AA3EE95E7CA8D5A9"
+   },
+   {
+    "data": "2026-12-23",
+    "limite": "2026-12-25",
+    "doc": "CRJ-507976",
+    "nomeDoc": "L501 - INSPETOR ELETRÔNICO - PROCEDIMENT",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 87.0,
+    "acoes": 0,
+    "exec": "",
+    "link": "598C5C9B-AC79-408A-989CA2C500AD8D0E"
    }
   ],
   "alertas": []
@@ -2437,10 +2581,10 @@
     "nome": "511 e 512 - ESTANQUEIDADE",
     "due": "2026-12-31",
     "comp": "2026-12-14",
-    "status": "failed",
-    "nota": "70",
-    "exec": "Gabriel Macedo Mendes Moreira",
-    "link": "CC8A55D8-9616-4947-91A210A19440566B",
+    "status": "passed",
+    "nota": "100",
+    "exec": "Wendell Pereira Tasso",
+    "link": "409188C8-FC12-41EA-8872B284D4A46274",
     "kpi": "OSE: GLY"
    },
    {
@@ -2449,10 +2593,10 @@
     "nome": "511 e 512 - ESTANQUEIDADE",
     "due": "2026-12-31",
     "comp": "2026-12-14",
-    "status": "passed",
-    "nota": "100",
-    "exec": "Wendell Pereira Tasso",
-    "link": "409188C8-FC12-41EA-8872B284D4A46274",
+    "status": "failed",
+    "nota": "70",
+    "exec": "Gabriel Macedo Mendes Moreira",
+    "link": "CC8A55D8-9616-4947-91A210A19440566B",
     "kpi": "OSE: GLY"
    }
   ]

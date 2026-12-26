@@ -126,7 +126,7 @@ Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só
 - **Guardian Reporte by Adoption**: https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/7106faa0-cb22-4de0-a8d1-1b659de24281/ReportSection?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi
 - Filtros: F. RIO JANEIRO, mês atual, **Tipo de usuario = Todos**. Várias pessoas não são do tipo Supervisor (Analista, Punta Estrella, Operación etc.).
 - Tabela por usuário (a última tabela da página), em ordem alfabética: t[0] nome, t[1] tipo, t[2] atos inseguros, t[5] reconhecimentos.
-- Formato: `{"NOME": {"atos":3,"recon":2,"tipo":"Supervisor/Coordinador Área"}}`. Quem não aparece fica de fora, e o painel mostra "n/e". Hoje não aparecem: Pamella, Renato Mangia e Robert Leonardo.
+- Formato: `{"NOME": {"atos":3,"recon":2,"tipo":"Supervisor/Coordinador Área"}}`. Quem não aparece fica de fora, e o painel mostra "n/e". Hoje não aparece: Renato Mangia (Pamella e Robert Leonardo passaram a aparecer em 26/12/2026).
 - A tabela tem ~2.400 linhas: confira se a varredura chegou ao fim (última letra do alfabeto).
 
 ## 5. Montar, conferir e publicar
