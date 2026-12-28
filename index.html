@@ -241,13 +241,13 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,26);
+const HOJE = new Date(2026,11,28);
 const PRAZOS = {dto1:10, dto2:20};
 const TESTE = '';
-const ATUALIZADO = '26/12/2026 09:12';
+const ATUALIZADO = '28/12/2026 09:21';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 26/12 09:12';
+const FONTE_SEMANA = 'Interaction Log · 28/12 09:21';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -257,7 +257,7 @@ const nAten = p => p.acoes80.filter(a=>!ehCrit(a)).length;
 const META_GUARDIAN = {atos:2, recon:2};
 
 // Último dia coberto pelo 'com ação' do Power BI (mon_pessoa.json). Monitoramentos depois disso ficam 'a confirmar'.
-const MON_ACAO_ATE = "2026-12-20";
+const MON_ACAO_ATE = "2026-12-26";
 // Semanas do mês (seg–dom), como no Power BI
 const SEMANAS = [
   {n:1, ini:"2026-12-01", fim:"2026-12-06"},
@@ -313,8 +313,8 @@ const DADOS = [
     "2026-12-20",
     "2026-12-24"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 7,
+   "comAcoes": 3,
+   "totalAcoes": 10,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -408,8 +408,8 @@ const DADOS = [
     "2026-12-17",
     "2026-12-23"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 5,
+   "comAcoes": 4,
+   "totalAcoes": 8,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -491,8 +491,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-24"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 10,
+   "comAcoes": 4,
+   "totalAcoes": 15,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -586,12 +586,12 @@ const DADOS = [
     "2026-12-17",
     "2026-12-22"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 16,
+   "comAcoes": 4,
+   "totalAcoes": 23,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 6,
+   "atos": 7,
    "recon": 2
   },
   "acoes80": [],
@@ -680,7 +680,7 @@ const DADOS = [
     "2026-12-20",
     "2026-12-24"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -694,7 +694,7 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 184,
+    "dias": 186,
     "status": "Não iniciada",
     "desc": "Workstation desorganizada, carrinho de ferramentas desorganizado, chão molhado",
     "reuniao": "Produtividade 502",
@@ -705,7 +705,7 @@ const DADOS = [
     "outro": "Larissa Marcela de Leca Ribeiro (responsável)",
     "criacao": "24/06/2026",
     "venc": "25/06/2026",
-    "dias": 184,
+    "dias": 186,
     "status": "Não iniciada",
     "desc": "Chão molhado durante PCM",
     "reuniao": "Produtividade 502",
@@ -783,7 +783,8 @@ const DADOS = [
    "feitos": [
     "2026-12-06",
     "2026-12-13",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-27"
    ],
    "comAcoes": 3,
    "totalAcoes": 2,
@@ -799,7 +800,7 @@ const DADOS = [
     "outro": "Laercio da Silva (criou)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 296,
+    "dias": 298,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
@@ -880,7 +881,7 @@ const DADOS = [
     "2026-12-16",
     "2026-12-23"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 4,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -937,7 +938,7 @@ const DADOS = [
     "2026-12-17",
     "2026-12-23"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 8,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -951,7 +952,7 @@ const DADOS = [
     "outro": "Elieber Barros Rosa (responsável)",
     "criacao": "12/03/2026",
     "venc": "13/03/2026",
-    "dias": 288,
+    "dias": 290,
     "status": "Fechamento solicitado",
     "desc": "Isolar área de descarte da talha elétrica até corrigirmos o problema elétrico e conseguirmos descer o carrinho. (VER E AGIR)",
     "reuniao": "Comitê ergonômico - MP ergonomia CRJ'",
@@ -1056,7 +1057,7 @@ const DADOS = [
     "2026-12-17",
     "2026-12-24"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1070,7 +1071,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "03/07/2026",
     "venc": "17/07/2026",
-    "dias": 175,
+    "dias": 177,
     "status": "Fechamento solicitado",
     "desc": "Realizar desobstrução do ralo no interior da sala de lubrificantes de esteiras de transporte da Ret 2.",
     "reuniao": "Segurança Facilities",
@@ -1163,8 +1164,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-24"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 16,
+   "comAcoes": 4,
+   "totalAcoes": 24,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1246,8 +1247,8 @@ const DADOS = [
     "2026-12-17",
     "2026-12-23"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 6,
+   "comAcoes": 4,
+   "totalAcoes": 10,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1260,7 +1261,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "31/07/2026",
     "venc": "07/08/2026",
-    "dias": 147,
+    "dias": 149,
     "status": "Não iniciada",
     "desc": "Reposição de alguns itens de manutenção",
     "reuniao": "Semanal OWC",
@@ -1353,7 +1354,7 @@ const DADOS = [
     "2026-12-18",
     "2026-12-22"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1436,8 +1437,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-21"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 2,
+   "comAcoes": 4,
+   "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1543,7 +1544,7 @@ const DADOS = [
     "2026-12-16",
     "2026-12-22"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1557,7 +1558,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "01/10/2026",
     "venc": "17/11/2026",
-    "dias": 85,
+    "dias": 87,
     "status": "Não iniciada",
     "desc": "Criar planos para limpeza química dos transportes.",
     "reuniao": "semanal de segurança e meio ambiente Ret1",
@@ -1568,11 +1569,33 @@ const DADOS = [
     "outro": "—",
     "criacao": "01/10/2026",
     "venc": "05/11/2026",
-    "dias": 85,
+    "dias": 87,
     "status": "Não iniciada",
     "desc": "Disponibilizar Mais um lavajato para a equipe de transporte.",
     "reuniao": "semanal de segurança e meio ambiente Ret1",
     "link": "https://interactionlog.ab-inbev.com/my-meetings/42198?action=13866833"
+   },
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "07/10/2026",
+    "venc": "15/11/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Disponibilizar e treinar André nos procedimentos de serviço a quente como lixadeiras.",
+    "reuniao": "semanal de segurança e meio ambiente Ret1",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/42198?action=13915048"
+   },
+   {
+    "papel": "Criador e responsável",
+    "outro": "—",
+    "criacao": "07/10/2026",
+    "venc": "15/11/2026",
+    "dias": 81,
+    "status": "Não iniciada",
+    "desc": "Disponibilizar macacões para o time de parceiros no transporte.",
+    "reuniao": "semanal de segurança e meio ambiente Ret1",
+    "link": "https://interactionlog.ab-inbev.com/my-meetings/42198?action=13915049"
    }
   ],
   "acoes90Ind": 0
@@ -1623,7 +1646,7 @@ const DADOS = [
     "2026-12-17",
     "2026-12-21"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1680,7 +1703,7 @@ const DADOS = [
     "2026-12-16",
     "2026-12-24"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1737,7 +1760,7 @@ const DADOS = [
     "2026-12-14",
     "2026-12-24"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -1820,8 +1843,8 @@ const DADOS = [
     "2026-12-18",
     "2026-12-22"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 1,
+   "comAcoes": 4,
+   "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -1903,12 +1926,12 @@ const DADOS = [
     "2026-12-16",
     "2026-12-23"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 9,
+   "comAcoes": 4,
+   "totalAcoes": 17,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 3,
+   "atos": 4,
    "recon": 3
   },
   "acoes80": [],
@@ -2022,8 +2045,8 @@ const DADOS = [
     "2026-12-15",
     "2026-12-22"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 4,
+   "comAcoes": 4,
+   "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2192,10 +2215,11 @@ const DADOS = [
    "feitos": [
     "2026-12-01",
     "2026-12-12",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-27"
    ],
    "comAcoes": 3,
-   "totalAcoes": 4,
+   "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2277,8 +2301,8 @@ const DADOS = [
     "2026-12-14",
     "2026-12-23"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 14,
+   "comAcoes": 4,
+   "totalAcoes": 17,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2383,8 +2407,8 @@ const DADOS = [
     "2026-12-17",
     "2026-12-23"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 3,
+   "comAcoes": 3,
+   "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2475,10 +2499,11 @@ const DADOS = [
    "feitos": [
     "2026-12-04",
     "2026-12-12",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-27"
    ],
    "comAcoes": 1,
-   "totalAcoes": null,
+   "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2547,7 +2572,7 @@ const DADOS = [
     "2026-12-24"
    ],
    "comAcoes": 3,
-   "totalAcoes": 5,
+   "totalAcoes": 12,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2560,7 +2585,7 @@ const DADOS = [
     "outro": "Anderson Miranda dos Santos (responsável)",
     "criacao": "03/03/2026",
     "venc": "31/08/2026",
-    "dias": 296,
+    "dias": 298,
     "status": "Não iniciada",
     "desc": "Adquirir maleta para célula C.",
     "reuniao": "Semanal de Manutenção 542",
@@ -2603,8 +2628,8 @@ const DADOS = [
     "2026-12-18",
     "2026-12-22"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 2,
+   "comAcoes": 3,
+   "totalAcoes": 3,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2743,8 +2768,8 @@ const DADOS = [
    "feitos": [
     "2026-12-22"
    ],
-   "comAcoes": 0,
-   "totalAcoes": null,
+   "comAcoes": 1,
+   "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2918,8 +2943,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-23"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 7,
+   "comAcoes": 4,
+   "totalAcoes": 15,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -2987,12 +3012,12 @@ const DADOS = [
     "2026-12-18",
     "2026-12-25"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 5,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 2,
+   "atos": 3,
    "recon": 3
   },
   "acoes80": [
@@ -3001,7 +3026,7 @@ const DADOS = [
     "outro": "Jose Ricardo Bruno Machado (responsável)",
     "criacao": "24/09/2026",
     "venc": "10/12/2026",
-    "dias": 91,
+    "dias": 93,
     "status": "Fechamento solicitado",
     "desc": "Repor proteção de ventoinhas dos transportes de paletes",
     "reuniao": "Produtividade 501",
@@ -3012,7 +3037,7 @@ const DADOS = [
     "outro": "Jose Ricardo Bruno Machado (responsável)",
     "criacao": "01/10/2026",
     "venc": "11/12/2026",
-    "dias": 84,
+    "dias": 86,
     "status": "Não iniciada",
     "desc": "retirar material de descarte da lateral da paletizadora",
     "reuniao": "Produtividade 501",
@@ -3043,7 +3068,7 @@ const DADOS = [
     "nota": "0",
     "exec": "Felipe Neres Da Silva",
     "link": "9F18E857-FE21-4130-9622FE5BCC1E399C",
-    "kpi": ""
+    "kpi": "Consumer Complaints"
    },
    {
     "tipo": "nf",
@@ -3105,7 +3130,7 @@ const DADOS = [
     "2026-12-18",
     "2026-12-24"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3119,7 +3144,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 190,
+    "dias": 192,
     "status": "Não iniciada",
     "desc": "Excesso de garrafeiras quebradas sendo abastecidas pela Logística, sem o terceiro para retirada; comunicado ao Sup. da Log",
     "reuniao": "Produtividade 502",
@@ -3130,7 +3155,7 @@ const DADOS = [
     "outro": "Thiago da Silva Bernardo (responsável)",
     "criacao": "18/06/2026",
     "venc": "19/06/2026",
-    "dias": 190,
+    "dias": 192,
     "status": "Não iniciada",
     "desc": "Comunicar em troca de turno o baixo relato no GUARDIAN pela operação",
     "reuniao": "Produtividade 502",
@@ -3141,7 +3166,7 @@ const DADOS = [
     "outro": "Alcimar de Castro Marques (responsável)",
     "criacao": "24/06/2026",
     "venc": "26/06/2026",
-    "dias": 184,
+    "dias": 186,
     "status": "Fechamento solicitado",
     "desc": "Garantir a operacionalidade da Despal2",
     "reuniao": "Produtividade 502",
@@ -3246,13 +3271,13 @@ const DADOS = [
     "2026-12-17",
     "2026-12-21"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 5,
-   "recon": 4
+   "atos": 8,
+   "recon": 7
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -3315,7 +3340,7 @@ const DADOS = [
     "2026-12-02",
     "2026-12-22"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3371,13 +3396,13 @@ const DADOS = [
     "2026-12-09",
     "2026-12-23"
    ],
-   "comAcoes": 2,
-   "totalAcoes": null,
+   "comAcoes": 3,
+   "totalAcoes": 6,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
    "atos": 2,
-   "recon": 0
+   "recon": 1
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -3438,7 +3463,7 @@ const DADOS = [
     "2026-12-17",
     "2026-12-22"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3521,8 +3546,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-24"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 9,
+   "comAcoes": 4,
+   "totalAcoes": 14,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -3535,7 +3560,7 @@ const DADOS = [
     "outro": "Klaus Teixeira Schmitt Avila (responsável)",
     "criacao": "28/05/2026",
     "venc": "04/06/2026",
-    "dias": 211,
+    "dias": 213,
     "status": "Fechamento solicitado",
     "desc": "Direcionar time para reformar os guarda-corpos do fundo de linha da 514",
     "reuniao": "Facilities - Cervejaria Rio de Janeiro",
@@ -3639,7 +3664,7 @@ const DADOS = [
     "2026-12-18",
     "2026-12-21"
    ],
-   "comAcoes": 2,
+   "comAcoes": 3,
    "totalAcoes": 2,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3734,13 +3759,13 @@ const DADOS = [
     "2026-12-18",
     "2026-12-22"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 1,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
    "atos": 3,
-   "recon": 5
+   "recon": 7
   },
   "acoes80": [],
   "acoes90Ind": 0
@@ -3856,7 +3881,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "28/07/2026",
     "venc": "30/07/2026",
-    "dias": 150,
+    "dias": 152,
     "status": "Não iniciada",
     "desc": "Fazer marcação nas áreas dos corrimãos da enchedora 512",
     "reuniao": "Semanal OWC",
@@ -3909,7 +3934,7 @@ const DADOS = [
     "2026-12-17",
     "2026-12-21"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -3965,8 +3990,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-21"
    ],
-   "comAcoes": 2,
-   "totalAcoes": 3,
+   "comAcoes": 3,
+   "totalAcoes": 9,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
@@ -4045,9 +4070,10 @@ const DADOS = [
    "feitos": [
     "2026-12-04",
     "2026-12-11",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-26"
    ],
-   "comAcoes": 1,
+   "comAcoes": 2,
    "totalAcoes": null,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -4061,7 +4087,7 @@ const DADOS = [
     "outro": "—",
     "criacao": "04/10/2026",
     "venc": "10/12/2026",
-    "dias": 82,
+    "dias": 84,
     "status": "Não iniciada",
     "desc": "Fazer comunicado sobre colocação de insumo ao lado do chuveiro de emergencia da lavadora.",
     "reuniao": "Reunião de Produtividade L506",
@@ -4113,14 +4139,15 @@ const DADOS = [
    "feitos": [
     "2026-12-03",
     "2026-12-09",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-26"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 9,
+   "comAcoes": 4,
+   "totalAcoes": 14,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 4,
+   "atos": 5,
    "recon": 2
   },
   "acoes80": [],
@@ -4186,7 +4213,7 @@ const DADOS = [
     "2026-12-15",
     "2026-12-21"
    ],
-   "comAcoes": 3,
+   "comAcoes": 4,
    "totalAcoes": 7,
    "rotina": "Monitoramento Segurança Liderança"
   },
@@ -4281,8 +4308,8 @@ const DADOS = [
     "2026-12-16",
     "2026-12-21"
    ],
-   "comAcoes": 3,
-   "totalAcoes": 5,
+   "comAcoes": 4,
+   "totalAcoes": 10,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
