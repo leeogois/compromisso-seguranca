@@ -134,5 +134,5 @@ Desde 17/12/2026 a base de DTO é o **Acadia** (atualiza na hora; o Power BI só
 1. `python3 coleta/atualizar.py "aaaa-mm-dd hh:mm"`, com a data e hora da coleta (Brasília).
 2. Conferir a saída: 47 pessoas, e nenhum dado que caiu do nada para zero (por exemplo, Guardian de todo mundo zerado indica que a coleta falhou). Se algo parecer errado, **não publicar** e avisar.
 3. Commit e push em `main` do repositório `Leeogois/compromisso-seguranca`, com a mensagem "Atualização automática dd/mm/aaaa hh:mm".
-4. Copiar `index.html` para a pasta Downloads do Leonardo (`C:\Users\99821090\Downloads\index.html` e `painel_compromissos_seguranca.html`).
+4. **Não enviar o HTML pela conversa do Claude nem copiar para o Downloads** (29/12/2026): o app tenta abrir a prévia em claude.ai e a rede da empresa gera um alerta. O Leonardo usa só o link do site.
 5. Mandar um resumo curto: o que foi atualizado, o que não foi e por quê.

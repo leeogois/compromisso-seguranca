@@ -320,6 +320,30 @@
     "exec": "",
     "link": "5A6A2E5C-80C6-4E38-B355EDE4929C8627",
     "kpi": "GLY: LEF"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-509449",
+    "nome": "L543 - EMPACOTADORA - CIL - LIMPEZA E I",
+    "due": "2026-12-30",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "93",
+    "exec": "",
+    "link": "22BB5546-52B3-4834-80DFB1BA4F9A6512",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-507500",
+    "nome": "L543 - PASTEURIZADOR - SANMARTIN - PROC",
+    "due": "2026-12-30",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "91",
+    "exec": "",
+    "link": "E64A3E3E-D5D3-4442-96336ED5B0D68D8A",
+    "kpi": "BQI"
    }
   ]
  },
@@ -371,18 +395,6 @@
   "alertas": [
    {
     "tipo": "nf",
-    "doc": "ZBS-500695",
-    "nome": "SAZ - Diretrizes / Aprendizados Glass In",
-    "due": "2026-12-16",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "",
-    "link": "FACFBE82-4E4E-461E-B1F87F766F2215FB",
-    "kpi": "BQI"
-   },
-   {
-    "tipo": "nf",
     "doc": "ZBS-503673",
     "nome": "ABI SAFE SAZ - Território Seguro: Fundam",
     "due": "2026-12-31",
@@ -391,6 +403,18 @@
     "nota": "0",
     "exec": "",
     "link": "810327E9-F5A5-44B7-9DA282183CBAD42C",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "ZBS-500695",
+    "nome": "SAZ - Directrices / Aprendizajes Glass",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "B79BF622-7439-4A38-A26B01859F6E3C7B",
     "kpi": ""
    }
   ]
@@ -727,14 +751,26 @@
     "exec": "Thiago Guimaraes Pereira",
     "link": "6AD5AB06-426B-4335-B1B6DAF141C75F32",
     "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-502366",
+    "nome": "L514 - PALETIZADORA - Limpeza e Inspeçã",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Roberto Ferreira Da Silva",
+    "link": "E214B631-1F9F-4D44-B263B36CC4CB41AC",
+    "kpi": "Safety Commitment"
    }
   ]
  },
  "CAUAN ZEVIANI HONORIO": {
   "owd": {
    "previstos": 2,
-   "executado": 1,
-   "saidas": 1,
+   "executado": 2,
+   "saidas": 2,
    "acoesIAL": 0
   },
   "dtos": [
@@ -749,20 +785,56 @@
     "acoes": 0,
     "exec": "Gabriel Do Nascimento Costa",
     "link": "A6AF46DC-3DCC-4F5A-9A2F573E29ADF711"
+   },
+   {
+    "data": "2026-12-28",
+    "limite": "2026-12-31",
+    "doc": "CRJ-507040",
+    "nomeDoc": "PACKAGING RETORNÁVEIS -  PROCEDIMENTO D",
+    "kpi": "Safety Commitment",
+    "status": "failed",
+    "nota": 84.0,
+    "acoes": 0,
+    "exec": "Lisandro Da Silva Rocha",
+    "link": "DCBABC0F-F7EB-4035-B5C8F1B1EE451564"
    }
   ],
   "alertas": [
    {
-    "tipo": "nf",
-    "doc": "CRJ-507040",
-    "nome": "PACKAGING RETORNÁVEIS - PROCEDIMENTO DE",
+    "tipo": "kpi",
+    "doc": "CRJ-504039",
+    "nome": "L506 - PALETIZADORA - SANMARTIN - LIMPE",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "Lisandro Da Silva Rocha",
-    "link": "DCBABC0F-F7EB-4035-B5C8F1B1EE451564",
-    "kpi": ""
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "84",
+    "exec": "Leandro Da Silva Cypriano",
+    "link": "D57FE687-CDEF-4E63-AA96E13094272070",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-504039",
+    "nome": "L506 - PALETIZADORA - SANMARTIN - LIMPE",
+    "due": "2026-12-31",
+    "comp": "2026-12-28",
+    "status": "passed",
+    "nota": "100",
+    "exec": "",
+    "link": "E40A669C-2EA1-48C7-BBC95CB77DE6F20C",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502023",
+    "nome": "L506 - PALETIZADORA - SANMARTIN - PROCE",
+    "due": "2026-12-31",
+    "comp": "2026-12-28",
+    "status": "passed",
+    "nota": "100",
+    "exec": "",
+    "link": "701D8C11-E666-4B69-A2B60A1BCD29212D",
+    "kpi": "OSE: GLY"
    }
   ]
  },
@@ -965,7 +1037,32 @@
     "link": "46EEA233-FEB9-422B-A015673F6E223E6F"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-500449",
+    "nome": "L501 - ROTULADORA - KRONES - INICIO DE",
+    "due": "2026-12-30",
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "96",
+    "exec": "",
+    "link": "AD89787B-674D-4625-9FF7B0ADEAD1AAD6",
+    "kpi": "Consumer Complaints"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502935",
+    "nome": "501-Rotuladora 1 - Inspeção de sensores",
+    "due": "2026-12-30",
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "59",
+    "exec": "",
+    "link": "A7C2B45A-9591-4252-8C8B8A0DDA6C26A7",
+    "kpi": "GLY: LEF"
+   }
+  ]
  },
  "FABIANO LEMOS DE MELO": {
   "owd": {
@@ -1363,14 +1460,14 @@
    {
     "tipo": "nf",
     "doc": "CRJ-507399",
-    "nome": "512 - Limpeza e Inspeção do Sem fim 01 e",
+    "nome": "512 - Limpeza e Inspeção do Sem fim 01",
     "due": "2026-12-21",
     "comp": "",
     "status": "incomplete",
     "nota": "0",
     "exec": "",
     "link": "D43C0D3C-B673-4A10-B785CBAACD2E14EC",
-    "kpi": ""
+    "kpi": "OSE: GLY"
    }
   ]
  },
@@ -1563,7 +1660,20 @@
     "link": "09FF021F-0CB4-467F-A65FCA6212561B60"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400403",
+    "nome": "L505 - ENCHEDORA - SIDEL - INICIO DE PR",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Gabriel Carneiro De Lima",
+    "link": "96D48C5D-AF37-43D2-8399A202525B9018",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  "LAERCIO DA SILVA": {
   "owd": {
@@ -2170,7 +2280,32 @@
     "link": "598C5C9B-AC79-408A-989CA2C500AD8D0E"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-508763",
+    "nome": "501 - LAVADORA DE GARRAFAS - CRONOGRAMA",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "79",
+    "exec": "",
+    "link": "A8DA2123-AFFB-444C-A4E35E889ED2C9EE",
+    "kpi": "Consumer Complaints"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-503121",
+    "nome": "L501 - INSPETOR ELETRÔNICO - LIMPEZA  E",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "73",
+    "exec": "",
+    "link": "539DA7D9-C494-4BFD-ADDB08AAE53DF9E3",
+    "kpi": "Consumer Complaints"
+   }
+  ]
  },
  "PAULO CESAR SANTOS DE ALMEIDA": {
   "owd": {
@@ -2219,28 +2354,28 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-503586",
     "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "93",
     "exec": "Pablo Alves Silveira De Souza",
     "link": "43C228E8-1244-492F-BB9EED7D37F2543B",
-    "kpi": ""
+    "kpi": "OSE: GLY"
    },
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-503586",
     "nome": "RETORNAVEIS - LIMPEZA DO DATADOR",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "93",
     "exec": "Diego Santos Da Silva",
     "link": "6A1441B0-E9F2-4AD6-8721418453A190FB",
-    "kpi": ""
+    "kpi": "OSE: GLY"
    }
   ]
  },
@@ -2433,7 +2568,56 @@
     "link": "467B62D1-E456-4665-9C49F79585587F76"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-508866",
+    "nome": "501 - Rotuladora - Ajuste  da régua de",
+    "due": "2026-12-31",
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "67",
+    "exec": "",
+    "link": "8B1C45A1-68D2-47DD-90E662C514D94082",
+    "kpi": "VILC"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-503040",
+    "nome": "L501 - ENCAIXOTADORA - CIL: LIMPEZA/INS",
+    "due": "2026-12-31",
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "86",
+    "exec": "",
+    "link": "58BAE99D-6A39-4AEC-AA0115EA74161627",
+    "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-508866",
+    "nome": "501 - Rotuladora - Ajuste  da régua de",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "3F2393C5-5F77-46BC-85488317A2B2CE96",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-503040",
+    "nome": "L501 - ENCAIXOTADORA - CIL: LIMPEZA/INS",
+    "due": "2026-12-31",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Gabriel Antunes Xavier",
+    "link": "2F35335E-80E9-4513-BCA3DB2C4DAD15DE",
+    "kpi": ""
+   }
+  ]
  },
  "RENAN DOS SANTOS CAVALLEIRO": {
   "owd": {
@@ -2681,6 +2865,18 @@
     "exec": "",
     "link": "2738E709-922E-47BD-B47D12E2473FFAB9",
     "kpi": "OSE: GLY"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-502158",
+    "nome": "L511- Lubrificação - Empacotadora - Red",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "47",
+    "exec": "Patrick Gabriel Da Silva Leite",
+    "link": "172FC600-D677-4B39-B0AF9152E118C7C2",
+    "kpi": "OSE: GLY"
    }
   ]
  },
@@ -2719,16 +2915,16 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
-    "doc": "CRJ-509510",
-    "nome": "L521 - CCP Keg Monitor/ Barril Teste",
+    "tipo": "kpi",
+    "doc": "CRJ-505150",
+    "nome": "L521 - TROCA DOS REPAROS DO CILINDRO PN",
     "due": "2026-12-31",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
-    "exec": "",
-    "link": "2B09A46D-2B73-4F21-AB9226A38778F254",
-    "kpi": ""
+    "comp": "2026-12-28",
+    "status": "failed",
+    "nota": "60",
+    "exec": "Leandro Ferreira Estevam Luz",
+    "link": "AB48C000-97AE-474C-859B1EDA7A8A8C93",
+    "kpi": "GLY: Disponibilidade"
    },
    {
     "tipo": "nf",
@@ -2744,15 +2940,15 @@
    },
    {
     "tipo": "nf",
-    "doc": "CRJ-505150",
-    "nome": "L521 - TROCA DOS REPAROS DO CILINDRO PNE",
+    "doc": "CRJ-509510",
+    "nome": "L521 - CCP Keg Monitor/ Barril Teste",
     "due": "2026-12-31",
     "comp": "",
     "status": "incomplete",
     "nota": "0",
-    "exec": "Leandro Ferreira Estevam Luz",
-    "link": "AB48C000-97AE-474C-859B1EDA7A8A8C93",
-    "kpi": ""
+    "exec": "",
+    "link": "2B09A46D-2B73-4F21-AB9226A38778F254",
+    "kpi": "BQI: Micro Index / Consumer Complaints"
    }
   ]
  },
