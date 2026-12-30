@@ -241,13 +241,13 @@
 
 <script>
 // ====== DADOS REAIS (Power BI, extraídos em 15/12/2026) ======
-const HOJE = new Date(2026,11,29);
+const HOJE = new Date(2026,11,30);
 const PRAZOS = {dto1:10, dto2:20};
 const TESTE = '';
-const ATUALIZADO = '29/12/2026 09:07';
+const ATUALIZADO = '30/12/2026 07:09';
 // Semana ATUAL do monitoramento vem do Interaction Log (Formulários Unidade), que é ao vivo;
 // o Power BI só atualiza no começo da semana (semanas passadas, ações com ação criada, ações em atraso).
-const FONTE_SEMANA = 'Interaction Log · 29/12 09:07';
+const FONTE_SEMANA = 'Interaction Log · 30/12 07:09';
 const LIMITE_DIAS_ACAO = 80;
 const LIMITE_CRITICO = 90;      // ação crítica: aberta há MAIS de 90 dias
 const LINK_PBI_ACOES = 'https://app.powerbi.com/groups/me/apps/a6b2adcf-d95d-4afc-ba1b-8b62a83232ee/reports/e9977fea-252b-4a40-b88f-5fcdc12c3fd1/0b606bebe9b4defbc22e?ctid=cef04b19-7776-4a94-b89b-375c77a8f936&experience=power-bi';
@@ -432,6 +432,18 @@ const DADOS = [
     "kpi": "OSE: GLY"
    },
    {
+    "tipo": "kpi",
+    "doc": "DGG-500010",
+    "nome": "Dashboard Operacional: Manual do Usuário",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "89",
+    "exec": "Allan Da Silva Pimenta",
+    "link": "42A290B9-C3F7-40FB-9534B52CCDA4DBB6",
+    "kpi": "OSE: GLY"
+   },
+   {
     "tipo": "nf",
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
@@ -584,7 +596,8 @@ const DADOS = [
     "2026-12-03",
     "2026-12-09",
     "2026-12-17",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-30"
    ],
    "comAcoes": 4,
    "totalAcoes": 23,
@@ -678,7 +691,8 @@ const DADOS = [
    "feitos": [
     "2026-12-04",
     "2026-12-20",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-30"
    ],
    "comAcoes": 2,
    "totalAcoes": null,
@@ -903,18 +917,45 @@ const DADOS = [
     "2026-12-03",
     "2026-12-10",
     "2026-12-16",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-29"
    ],
    "comAcoes": 4,
    "totalAcoes": 4,
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 7,
+   "atos": 8,
    "recon": 4
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-506136",
+    "nome": "Inspeção de Estanqueidade",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "32",
+    "exec": "",
+    "link": "62EDEB47-31B0-4A9E-ABE4EBD8C3EE8FCF",
+    "kpi": "TPE: Total Purchased Energy"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-400445",
+    "nome": "L506 - ENCHEDORA - SIDEL -  REALIZAR CIP",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "60",
+    "exec": "",
+    "link": "AC560A8B-0324-46C5-B4A5ADF40786C1CF",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  {
   "nome": "Caique Bortoluci Bastos",
@@ -960,7 +1001,8 @@ const DADOS = [
     "2026-12-03",
     "2026-12-10",
     "2026-12-17",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-29"
    ],
    "comAcoes": 4,
    "totalAcoes": 8,
@@ -1277,7 +1319,7 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 3,
+   "atos": 4,
    "recon": 2
   },
   "acoes80": [
@@ -1409,7 +1451,7 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 10,
+   "atos": 13,
    "recon": 4
   },
   "acoes80": [],
@@ -1879,7 +1921,7 @@ const DADOS = [
   },
   "guardian": {
    "atos": 6,
-   "recon": 6
+   "recon": 8
   },
   "acoes80": [],
   "acoes90Ind": 0,
@@ -2156,7 +2198,8 @@ const DADOS = [
     "2026-12-02",
     "2026-12-09",
     "2026-12-15",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-30"
    ],
    "comAcoes": 4,
    "totalAcoes": 9,
@@ -2356,13 +2399,13 @@ const DADOS = [
     "kpi": "OSE: GLY"
    },
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-507399",
     "nome": "512 - Limpeza e Inspeção do Sem fim 01",
     "due": "2026-12-21",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "73",
     "exec": "",
     "link": "D43C0D3C-B673-4A10-B785CBAACD2E14EC",
     "kpi": "OSE: GLY"
@@ -2628,13 +2671,13 @@ const DADOS = [
   "acoes90Ind": 0,
   "dtoAlertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-400403",
     "nome": "L505 - ENCHEDORA - SIDEL - INICIO DE PR",
     "due": "2026-12-30",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "52",
     "exec": "Gabriel Carneiro De Lima",
     "link": "96D48C5D-AF37-43D2-8399A202525B9018",
     "kpi": "OSE: GLY"
@@ -2754,7 +2797,8 @@ const DADOS = [
     "2026-12-02",
     "2026-12-09",
     "2026-12-18",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-29"
    ],
    "comAcoes": 3,
    "totalAcoes": 3,
@@ -2915,7 +2959,7 @@ const DADOS = [
   "mes": "2026-12",
   "owd": {
    "previstos": 2,
-   "executado": 5,
+   "executado": 6,
    "saidas": 0,
    "acoesIAL": 0
   },
@@ -2979,6 +3023,18 @@ const DADOS = [
     "acoes": 0,
     "exec": "",
     "link": "672A43BD-DE31-4820-94CBCBE9E7E807BB"
+   },
+   {
+    "data": "2026-12-29",
+    "limite": "2026-12-31",
+    "doc": "CRJ-501935",
+    "nomeDoc": "L506 - DESPALETIZADORA - SAN MARTINS - P",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "Luiz Henrique Da Conceicao Correa",
+    "link": "F77B9ED3-6BA0-4C0C-91309C816A03A87A"
    }
   ],
   "subarea": "ENG. PACK",
@@ -3256,7 +3312,8 @@ const DADOS = [
     "2026-12-02",
     "2026-12-08",
     "2026-12-18",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-30"
    ],
    "comAcoes": 4,
    "totalAcoes": 11,
@@ -3466,7 +3523,8 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-02",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-29"
    ],
    "comAcoes": 2,
    "totalAcoes": 7,
@@ -3477,7 +3535,21 @@ const DADOS = [
    "recon": 2
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-514300",
+    "nome": "L514 - MESA DIVISORA - MANUTENÇÃO PREVEN",
+    "due": "2026-12-30",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "53",
+    "exec": "Luis Antonio Dias Spilare",
+    "link": "AF4E60DC-CC40-47EC-80D395B6A67DD197",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  {
   "nome": "Pamella Cristina Gonzaga Nascimento Nazareth",
@@ -3840,6 +3912,18 @@ const DADOS = [
     "exec": "",
     "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
     "kpi": "GLY: Disponibilidade"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400264",
+    "nome": "L505 - ENCHEDORA  SIDEL - REALIZAR AJUST",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Leonardo Alexandre Selerge De Moraes",
+    "link": "CCA2F997-0851-41D5-BCBE1401C57BD14B",
+    "kpi": ""
    }
   ]
  },
@@ -4025,7 +4109,7 @@ const DADOS = [
    "rotina": "Monitoramento Segurança Liderança"
   },
   "guardian": {
-   "atos": 1,
+   "atos": 2,
    "recon": 4
   },
   "acoes80": [],
@@ -4136,7 +4220,8 @@ const DADOS = [
   "mon": {
    "feitos": [
     "2026-12-17",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-29"
    ],
    "comAcoes": 2,
    "totalAcoes": null,
@@ -4147,7 +4232,33 @@ const DADOS = [
    "recon": 2
   },
   "acoes80": [],
-  "acoes90Ind": 0
+  "acoes90Ind": 0,
+  "dtoAlertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505212",
+    "nome": "501 - LAVADORA DE GARRAFAS - LIMPEZA DA",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "22B1B737-BAEE-4E59-B62AC490CF7BA404",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "ZBS-500972",
+    "nome": "SAZ QA-FS: ENCHEDORA - FUNCIONAMENTO DOS",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "F146E565-1F14-4420-B1E65DC2CC031D7A",
+    "kpi": ""
+   }
+  ]
  },
  {
   "nome": "Robert Leonardo Carreiro de Barros",
@@ -4192,7 +4303,8 @@ const DADOS = [
    "feitos": [
     "2026-12-11",
     "2026-12-16",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-29"
    ],
    "comAcoes": 3,
    "totalAcoes": 9,
@@ -4344,7 +4456,8 @@ const DADOS = [
     "2026-12-03",
     "2026-12-09",
     "2026-12-17",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-29"
    ],
    "comAcoes": 4,
    "totalAcoes": 14,

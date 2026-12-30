@@ -118,6 +118,18 @@
     "kpi": "OSE: GLY"
    },
    {
+    "tipo": "kpi",
+    "doc": "DGG-500010",
+    "nome": "Dashboard Operacional: Manual do Usuário",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "89",
+    "exec": "Allan Da Silva Pimenta",
+    "link": "42A290B9-C3F7-40FB-9534B52CCDA4DBB6",
+    "kpi": "OSE: GLY"
+   },
+   {
     "tipo": "nf",
     "doc": "CRJ-502561",
     "nome": "L511 - Cronogramas de Limpeza - GUIA COM",
@@ -452,7 +464,32 @@
     "link": "70BF6362-A907-447F-82FD9290081F3546"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-506136",
+    "nome": "Inspeção de Estanqueidade",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "32",
+    "exec": "",
+    "link": "62EDEB47-31B0-4A9E-ABE4EBD8C3EE8FCF",
+    "kpi": "TPE: Total Purchased Energy"
+   },
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-400445",
+    "nome": "L506 - ENCHEDORA - SIDEL -  REALIZAR CIP",
+    "due": "2026-12-31",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "60",
+    "exec": "",
+    "link": "AC560A8B-0324-46C5-B4A5ADF40786C1CF",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  "CAIQUE BORTOLUCI BASTOS": {
   "owd": {
@@ -1458,13 +1495,13 @@
     "kpi": "OSE: GLY"
    },
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-507399",
     "nome": "512 - Limpeza e Inspeção do Sem fim 01",
     "due": "2026-12-21",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "73",
     "exec": "",
     "link": "D43C0D3C-B673-4A10-B785CBAACD2E14EC",
     "kpi": "OSE: GLY"
@@ -1662,13 +1699,13 @@
   ],
   "alertas": [
    {
-    "tipo": "nf",
+    "tipo": "kpi",
     "doc": "CRJ-400403",
     "nome": "L505 - ENCHEDORA - SIDEL - INICIO DE PR",
     "due": "2026-12-30",
-    "comp": "",
-    "status": "incomplete",
-    "nota": "0",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "52",
     "exec": "Gabriel Carneiro De Lima",
     "link": "96D48C5D-AF37-43D2-8399A202525B9018",
     "kpi": "OSE: GLY"
@@ -1868,7 +1905,7 @@
  "LISANDRO DA SILVA ROCHA": {
   "owd": {
    "previstos": 2,
-   "executado": 5,
+   "executado": 6,
    "saidas": 0,
    "acoesIAL": 0
   },
@@ -1932,6 +1969,18 @@
     "acoes": 0,
     "exec": "",
     "link": "672A43BD-DE31-4820-94CBCBE9E7E807BB"
+   },
+   {
+    "data": "2026-12-29",
+    "limite": "2026-12-31",
+    "doc": "CRJ-501935",
+    "nomeDoc": "L506 - DESPALETIZADORA - SAN MARTINS - P",
+    "kpi": "Safety Commitment",
+    "status": "passed",
+    "nota": 100.0,
+    "acoes": 0,
+    "exec": "Luiz Henrique Da Conceicao Correa",
+    "link": "F77B9ED3-6BA0-4C0C-91309C816A03A87A"
    }
   ],
   "alertas": [
@@ -2245,7 +2294,20 @@
     "link": "725569A9-E0BB-4847-A605E24EC56D2A4D"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "kpi",
+    "doc": "CRJ-514300",
+    "nome": "L514 - MESA DIVISORA - MANUTENÇÃO PREVEN",
+    "due": "2026-12-30",
+    "comp": "2026-12-29",
+    "status": "failed",
+    "nota": "53",
+    "exec": "Luis Antonio Dias Spilare",
+    "link": "AF4E60DC-CC40-47EC-80D395B6A67DD197",
+    "kpi": "OSE: GLY"
+   }
+  ]
  },
  "PAMELLA CRISTINA GONZAGA NASCIMENTO NAZARETH": {
   "owd": {
@@ -2508,6 +2570,18 @@
     "exec": "",
     "link": "1653B083-782D-41CA-82CC043DBFE6BE05",
     "kpi": "GLY: Disponibilidade"
+   },
+   {
+    "tipo": "nf",
+    "doc": "CRJ-400264",
+    "nome": "L505 - ENCHEDORA  SIDEL - REALIZAR AJUST",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "Leonardo Alexandre Selerge De Moraes",
+    "link": "CCA2F997-0851-41D5-BCBE1401C57BD14B",
+    "kpi": ""
    }
   ]
  },
@@ -2723,7 +2797,32 @@
     "link": "76F07927-B574-4474-ADE2609D261BBD89"
    }
   ],
-  "alertas": []
+  "alertas": [
+   {
+    "tipo": "nf",
+    "doc": "CRJ-505212",
+    "nome": "501 - LAVADORA DE GARRAFAS - LIMPEZA DA",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "22B1B737-BAEE-4E59-B62AC490CF7BA404",
+    "kpi": ""
+   },
+   {
+    "tipo": "nf",
+    "doc": "ZBS-500972",
+    "nome": "SAZ QA-FS: ENCHEDORA - FUNCIONAMENTO DOS",
+    "due": "2026-12-30",
+    "comp": "",
+    "status": "incomplete",
+    "nota": "0",
+    "exec": "",
+    "link": "F146E565-1F14-4420-B1E65DC2CC031D7A",
+    "kpi": ""
+   }
+  ]
  },
  "ROBERT LEONARDO CARREIRO DE BARROS": {
   "owd": {

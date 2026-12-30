@@ -30,7 +30,7 @@
   "tipo": "Operación/Téc. Área"
  },
  "BRUNO DE OLIVEIRA DIAS": {
-  "atos": 7,
+  "atos": 8,
   "recon": 4,
   "tipo": "Supervisor/Coordinador Área"
  },
@@ -50,12 +50,12 @@
   "tipo": "Supervisor/Coordinador Área"
  },
  "CAROL CRISTINE DA SILVA": {
-  "atos": 3,
+  "atos": 4,
   "recon": 2,
   "tipo": "Analista"
  },
  "CAUAN ZEVIANI HONORIO": {
-  "atos": 10,
+  "atos": 13,
   "recon": 4,
   "tipo": "Supervisor/Coordinador Área"
  },
@@ -81,7 +81,7 @@
  },
  "FABIANO LEMOS DE MELO": {
   "atos": 6,
-  "recon": 6,
+  "recon": 8,
   "tipo": "Supervisor/Coordinador Área"
  },
  "FRANCISCO ANDERSON MORAES GOMES": {
@@ -195,7 +195,7 @@
   "tipo": "Supervisor/Coordinador Área"
  },
  "RENAN DOS SANTOS CAVALLEIRO": {
-  "atos": 1,
+  "atos": 2,
   "recon": 4,
   "tipo": "Supervisor/Coordinador Área"
  },
